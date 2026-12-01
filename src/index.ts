@@ -9,8 +9,9 @@ export type {
   FacebookGraphResponse,
   FacebookPageDiscovery,
   FacebookPagesMediaUpload,
+  FacebookPagesOperation,
+  FacebookPagesOperationStore,
   FacebookPagesProvider,
-  FacebookPagesReceiptPort,
   FacebookPagesTransport,
 } from './types/facebookPages.js';
 export type {

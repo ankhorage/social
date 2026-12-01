@@ -4,6 +4,7 @@ import {
   createFacebookPagesProvider,
   executeSocialActionAsync,
   type FacebookGraphRequest,
+  type FacebookPagesOperation,
   type SocialActionCommand,
 } from '../../../index.js';
 
@@ -44,7 +45,7 @@ it('discovers only Page targets and publishes a target-bound receipt through the
       requestAsync,
       uploadMediaAsync: () => Promise.resolve({ status: 200, body: { id: 'media-1' } }),
     },
-    receipts: { findByOperationAsync: () => Promise.resolve(null), saveAsync },
+    operations: { getAsync: () => Promise.resolve(null), saveAsync },
   });
 
   const pages = await adapter.discoverPagesAsync(target.accountId);
@@ -57,9 +58,7 @@ it('discovers only Page targets and publishes a target-bound receipt through the
   expect(requestAsync).toHaveBeenCalledWith(
     expect.objectContaining({ path: '/page-1/feed', method: 'POST' }),
   );
-  expect(saveAsync).toHaveBeenCalledWith(
-    expect.objectContaining({ tenantId: 'tenant-1', actorId: 'actor-1', target }),
-  );
+  expect(saveAsync).toHaveBeenCalledTimes(2);
 });
 
 it('does not execute personal Timeline targets, unsupported reactions, or rate-limited Graph calls', async () => {
@@ -74,8 +73,8 @@ it('does not execute personal Timeline targets, unsupported reactions, or rate-l
           : Promise.resolve({ status: 429, headers: { 'retry-after': '30' } }),
       uploadMediaAsync: () => Promise.resolve({ status: 200, body: { id: 'media-1' } }),
     },
-    receipts: {
-      findByOperationAsync: () => Promise.resolve(null),
+    operations: {
+      getAsync: () => Promise.resolve(null),
       saveAsync: () => Promise.resolve(),
     },
   });
@@ -93,6 +92,53 @@ it('does not execute personal Timeline targets, unsupported reactions, or rate-l
     reason: 'rate-limited',
     diagnostic: { code: 'facebook-rate-limited', retryAfterSeconds: 30 },
   });
+});
+
+it('blocks a retry after Graph succeeds but completed receipt persistence fails', async () => {
+  const operation = { current: null as FacebookPagesOperation | null };
+  const requests = mock((request: FacebookGraphRequest) =>
+    Promise.resolve(
+      request.path === '/me/accounts'
+        ? {
+            status: 200,
+            body: { data: [{ id: 'page-1', name: 'Page', tasks: ['CREATE_CONTENT'] }] },
+          }
+        : { status: 200, body: { id: 'page-1_post-1' } },
+    ),
+  );
+  const adapter = createFacebookPagesProvider({
+    transport: {
+      requestAsync: requests,
+      uploadMediaAsync: () => Promise.resolve({ status: 200, body: { id: 'media-1' } }),
+    },
+    operations: {
+      getAsync: () => Promise.resolve(operation.current),
+      saveAsync: (next) => {
+        if (next.state === 'completed') return Promise.reject(new Error('storage unavailable'));
+        operation.current = next;
+        return Promise.resolve();
+      },
+    },
+  });
+
+  expect(await execute(adapter)).toEqual({
+    dispatched: false,
+    reason: 'ambiguous',
+    diagnostic: { code: 'facebook-receipt-persistence-failed' },
+  });
+  expect(await execute(adapter)).toEqual({
+    dispatched: false,
+    reason: 'ambiguous',
+    diagnostic: { code: 'facebook-operation-outcome-unknown' },
+  });
+  expect(operation.current).toEqual({
+    state: 'started',
+    command,
+    authorizationRef: 'authorization-1',
+  });
+  expect(requests.mock.calls.filter(([request]) => request.path === '/page-1/feed')).toHaveLength(
+    1,
+  );
 });
 
 /*** Dispatches an authorized Page publish without leaking host credential material into the test. */

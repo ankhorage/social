@@ -1,4 +1,9 @@
-import type { SocialProviderPort, SocialReceipt, SocialTargetRef } from './social.js';
+import type {
+  SocialActionCommand,
+  SocialProviderPort,
+  SocialReceipt,
+  SocialTargetRef,
+} from './social.js';
 import type { SocialAnalyticsAdapter } from './socialAnalytics.js';
 
 /*** A host-owned authenticated Graph API boundary. It never exposes a token to Social. */
@@ -34,16 +39,29 @@ export interface FacebookPagesMediaUpload {
   readonly contentType: string;
 }
 
-/*** Durable provider receipt persistence, deliberately outside Social's neutral dispatch layer. */
-export interface FacebookPagesReceiptPort {
-  readonly findByOperationAsync: (input: {
-    readonly operationKey: string;
-    readonly tenantId: string;
-    readonly actorId: string;
-    readonly target: SocialTargetRef;
-    readonly authorizationRef: string;
-  }) => Promise<SocialReceipt | null>;
-  readonly saveAsync: (receipt: SocialReceipt) => Promise<void>;
+/*** A durable Facebook operation record that prevents a missing receipt from authorizing another effect. */
+export type FacebookPagesOperation =
+  | {
+      readonly state: 'started';
+      readonly command: SocialActionCommand;
+      readonly authorizationRef: string;
+    }
+  | {
+      readonly state: 'completed';
+      readonly command: SocialActionCommand;
+      readonly authorizationRef: string;
+      readonly receipt: SocialReceipt;
+    }
+  | {
+      readonly state: 'rejected';
+      readonly command: SocialActionCommand;
+      readonly authorizationRef: string;
+    };
+
+/*** Stores exact Facebook operation state at the provider boundary before an external effect begins. */
+export interface FacebookPagesOperationStore {
+  readonly getAsync: (command: SocialActionCommand) => Promise<FacebookPagesOperation | null>;
+  readonly saveAsync: (operation: FacebookPagesOperation) => Promise<void>;
 }
 
 /*** One discovered Facebook Page and its current task eligibility. */
