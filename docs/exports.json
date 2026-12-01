@@ -146,6 +146,40 @@
     "structuredRows": []
   },
   {
+    "name": "createPinterestProvider",
+    "title": null,
+    "description": "Creates a Pinterest API v5 adapter without implementing OAuth, durable storage, or media upload.",
+    "isReadme": false,
+    "see": [],
+    "security": [],
+    "kind": "value",
+    "modulePath": "src/features/pinterest/adapters/createPinterestProvider.ts",
+    "sourceLocation": {
+      "filePath": "src/features/pinterest/adapters/createPinterestProvider.ts",
+      "line": 24,
+      "column": 14
+    },
+    "exportPaths": ["src/index.ts"],
+    "relatedSymbols": ["PinterestProvider", "PinterestProviderOptions"],
+    "signatures": [
+      {
+        "label": "(options: PinterestProviderOptions) => PinterestProvider",
+        "parameters": [
+          {
+            "name": "options",
+            "type": "PinterestProviderOptions",
+            "required": true,
+            "description": null
+          }
+        ],
+        "returnType": "PinterestProvider",
+        "returnDescription": null
+      }
+    ],
+    "members": [],
+    "structuredRows": []
+  },
+  {
     "name": "executeSocialActionAsync",
     "title": null,
     "description": "Preflight, authorize, reconcile, and execute one provider-neutral social effect.",
@@ -1528,6 +1562,452 @@
         "kind": "property",
         "type": "Readonly<Record<string, string | undefined>>",
         "required": true,
+        "description": null
+      },
+      {
+        "name": "status",
+        "kind": "property",
+        "type": "number",
+        "required": true,
+        "description": null
+      }
+    ],
+    "structuredRows": []
+  },
+  {
+    "name": "PinterestAccessTier",
+    "title": null,
+    "description": "Pinterest access tiers with deliberately conservative public-publication semantics.",
+    "isReadme": false,
+    "see": [],
+    "security": [],
+    "kind": "unknown",
+    "modulePath": "src/types/pinterest.ts",
+    "sourceLocation": {
+      "filePath": "src/types/pinterest.ts",
+      "line": 82,
+      "column": 1
+    },
+    "exportPaths": ["src/index.ts"],
+    "relatedSymbols": [],
+    "signatures": [],
+    "members": [],
+    "structuredRows": []
+  },
+  {
+    "name": "PinterestDestination",
+    "title": null,
+    "description": "A Pinterest Board or Board Section returned from the authenticated v5 discovery endpoints.",
+    "isReadme": false,
+    "see": [],
+    "security": [],
+    "kind": "type",
+    "modulePath": "src/types/pinterest.ts",
+    "sourceLocation": {
+      "filePath": "src/types/pinterest.ts",
+      "line": 85,
+      "column": 1
+    },
+    "exportPaths": ["src/index.ts"],
+    "relatedSymbols": ["SocialTargetRef"],
+    "signatures": [],
+    "members": [
+      {
+        "name": "eligibleForPublicPublication",
+        "kind": "property",
+        "type": "boolean",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "target",
+        "kind": "property",
+        "type": "SocialTargetRef",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "visibility",
+        "kind": "property",
+        "type": "\"public\" | \"protected\" | \"secret\" | \"unknown\"",
+        "required": true,
+        "description": null
+      }
+    ],
+    "structuredRows": []
+  },
+  {
+    "name": "PinterestMediaResolverPort",
+    "title": null,
+    "description": "A host-owned mapping from opaque Social media references to Pinterest-supported media sources.",
+    "isReadme": false,
+    "see": [],
+    "security": [],
+    "kind": "type",
+    "modulePath": "src/types/pinterest.ts",
+    "sourceLocation": {
+      "filePath": "src/types/pinterest.ts",
+      "line": 38,
+      "column": 1
+    },
+    "exportPaths": ["src/index.ts"],
+    "relatedSymbols": ["SocialMediaRef"],
+    "signatures": [],
+    "members": [
+      {
+        "name": "resolveAsync",
+        "kind": "property",
+        "type": "(media: SocialMediaRef) => Promise<{ readonly kind: \"image\"; readonly url: string; } | { readonly kind: \"video\"; readonly mediaId: string; readonly coverImageUrl: string; } | { readonly kind: \"unavailable\"; }>",
+        "required": true,
+        "description": null
+      }
+    ],
+    "structuredRows": []
+  },
+  {
+    "name": "PinterestOperation",
+    "title": null,
+    "description": "A durable Pinterest operation whose exact trusted identity prevents receipt cross-contamination.",
+    "isReadme": false,
+    "see": [],
+    "security": [],
+    "kind": "unknown",
+    "modulePath": "src/types/pinterest.ts",
+    "sourceLocation": {
+      "filePath": "src/types/pinterest.ts",
+      "line": 49,
+      "column": 1
+    },
+    "exportPaths": ["src/index.ts"],
+    "relatedSymbols": [],
+    "signatures": [],
+    "members": [],
+    "structuredRows": []
+  },
+  {
+    "name": "PinterestOperationClaim",
+    "title": null,
+    "description": "The result of atomically claiming an exact Pinterest operation identity.",
+    "isReadme": false,
+    "see": [],
+    "security": [],
+    "kind": "unknown",
+    "modulePath": "src/types/pinterest.ts",
+    "sourceLocation": {
+      "filePath": "src/types/pinterest.ts",
+      "line": 68,
+      "column": 1
+    },
+    "exportPaths": ["src/index.ts"],
+    "relatedSymbols": [],
+    "signatures": [],
+    "members": [],
+    "structuredRows": []
+  },
+  {
+    "name": "PinterestOperationStore",
+    "title": null,
+    "description": "Persists exact Pinterest operation state before any write and receipt state after known outcomes.",
+    "isReadme": false,
+    "see": [],
+    "security": [],
+    "kind": "type",
+    "modulePath": "src/types/pinterest.ts",
+    "sourceLocation": {
+      "filePath": "src/types/pinterest.ts",
+      "line": 73,
+      "column": 1
+    },
+    "exportPaths": ["src/index.ts"],
+    "relatedSymbols": ["PinterestOperation", "PinterestOperationClaim", "SocialActionCommand"],
+    "signatures": [],
+    "members": [
+      {
+        "name": "claimAsync",
+        "kind": "property",
+        "type": "(operation: Extract<PinterestOperation, { readonly state: \"started\"; }>) => Promise<PinterestOperationClaim>",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "getAsync",
+        "kind": "property",
+        "type": "(command: SocialActionCommand) => Promise<PinterestOperation | null>",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "saveAsync",
+        "kind": "property",
+        "type": "(operation: PinterestOperation) => Promise<void>",
+        "required": true,
+        "description": null
+      }
+    ],
+    "structuredRows": []
+  },
+  {
+    "name": "PinterestProvider",
+    "title": null,
+    "description": "A Pinterest adapter composes the existing action and analytics ports with provider discovery.",
+    "isReadme": false,
+    "see": [],
+    "security": [],
+    "kind": "type",
+    "modulePath": "src/types/pinterest.ts",
+    "sourceLocation": {
+      "filePath": "src/types/pinterest.ts",
+      "line": 101,
+      "column": 1
+    },
+    "exportPaths": ["src/index.ts"],
+    "relatedSymbols": [
+      "PinterestDestination",
+      "SocialActionCommand",
+      "SocialAnalyticsCapability",
+      "SocialAnalyticsQuery",
+      "SocialAnalyticsRetrieval",
+      "SocialProviderCapability",
+      "SocialProviderExecutionDecision",
+      "SocialReconciliationDecision",
+      "SocialTargetRef"
+    ],
+    "signatures": [],
+    "members": [
+      {
+        "name": "discoverDestinationsAsync",
+        "kind": "property",
+        "type": "(input: { readonly accountId: string; readonly authorizationRef: string; }) => Promise<readonly PinterestDestination[]>",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "executeAsync",
+        "kind": "property",
+        "type": "(command: SocialActionCommand, authorizationRef: string) => Promise<SocialProviderExecutionDecision>",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "getCapabilitiesAsync",
+        "kind": "property",
+        "type": "(query: SocialAnalyticsQuery) => Promise<readonly SocialAnalyticsCapability[]>",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "getCapabilityAsync",
+        "kind": "property",
+        "type": "(target: SocialTargetRef) => Promise<SocialProviderCapability | null>",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "provider",
+        "kind": "property",
+        "type": "string",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "reconcileAsync",
+        "kind": "property",
+        "type": "(command: SocialActionCommand, authorizationRef: string) => Promise<SocialReconciliationDecision>",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "retrieveAsync",
+        "kind": "property",
+        "type": "(query: SocialAnalyticsQuery) => Promise<readonly SocialAnalyticsRetrieval[]>",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "retrievePinterestAnalyticsAsync",
+        "kind": "property",
+        "type": "(input: { readonly query: SocialAnalyticsQuery; readonly authorizationRef: string; readonly window: { readonly startedAt: string; readonly endedAt: string; }; }) => Promise<readonly SocialAnalyticsRetrieval[]>",
+        "required": true,
+        "description": null
+      }
+    ],
+    "structuredRows": []
+  },
+  {
+    "name": "PinterestProviderOptions",
+    "title": null,
+    "description": "Options for a Pinterest v5 provider adapter using host-owned authorization and media boundaries.",
+    "isReadme": false,
+    "see": [],
+    "security": [],
+    "kind": "type",
+    "modulePath": "src/types/pinterest.ts",
+    "sourceLocation": {
+      "filePath": "src/types/pinterest.ts",
+      "line": 92,
+      "column": 1
+    },
+    "exportPaths": ["src/index.ts"],
+    "relatedSymbols": [
+      "PinterestAccessTier",
+      "PinterestMediaResolverPort",
+      "PinterestOperationStore",
+      "PinterestTransport"
+    ],
+    "signatures": [],
+    "members": [
+      {
+        "name": "accessTier",
+        "kind": "property",
+        "type": "PinterestAccessTier",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "mediaResolver",
+        "kind": "property",
+        "type": "PinterestMediaResolverPort",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "now",
+        "kind": "property",
+        "type": "() => string",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "operations",
+        "kind": "property",
+        "type": "PinterestOperationStore",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "transport",
+        "kind": "property",
+        "type": "PinterestTransport",
+        "required": true,
+        "description": null
+      }
+    ],
+    "structuredRows": []
+  },
+  {
+    "name": "PinterestTransport",
+    "title": null,
+    "description": "An authenticated transport supplied by the host rather than an OAuth or SDK implementation.",
+    "isReadme": false,
+    "see": [],
+    "security": [],
+    "kind": "type",
+    "modulePath": "src/types/pinterest.ts",
+    "sourceLocation": {
+      "filePath": "src/types/pinterest.ts",
+      "line": 31,
+      "column": 1
+    },
+    "exportPaths": ["src/index.ts"],
+    "relatedSymbols": ["PinterestTransportRequest", "PinterestTransportResponse"],
+    "signatures": [],
+    "members": [
+      {
+        "name": "requestAsync",
+        "kind": "property",
+        "type": "(request: PinterestTransportRequest) => Promise<PinterestTransportResponse>",
+        "required": true,
+        "description": null
+      }
+    ],
+    "structuredRows": []
+  },
+  {
+    "name": "PinterestTransportRequest",
+    "title": null,
+    "description": "A host-authenticated Pinterest API v5 request; credentials and OAuth remain host-owned.",
+    "isReadme": false,
+    "see": [],
+    "security": [],
+    "kind": "type",
+    "modulePath": "src/types/pinterest.ts",
+    "sourceLocation": {
+      "filePath": "src/types/pinterest.ts",
+      "line": 15,
+      "column": 1
+    },
+    "exportPaths": ["src/index.ts"],
+    "relatedSymbols": [],
+    "signatures": [],
+    "members": [
+      {
+        "name": "authorizationRef",
+        "kind": "property",
+        "type": "string",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "body",
+        "kind": "property",
+        "type": "unknown",
+        "required": false,
+        "description": null
+      },
+      {
+        "name": "method",
+        "kind": "property",
+        "type": "\"GET\" | \"POST\"",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "path",
+        "kind": "property",
+        "type": "string",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "query",
+        "kind": "property",
+        "type": "Readonly<Record<string, string>> | undefined",
+        "required": false,
+        "description": null
+      }
+    ],
+    "structuredRows": []
+  },
+  {
+    "name": "PinterestTransportResponse",
+    "title": null,
+    "description": "The redacted provider response returned by the host-owned Pinterest transport.",
+    "isReadme": false,
+    "see": [],
+    "security": [],
+    "kind": "type",
+    "modulePath": "src/types/pinterest.ts",
+    "sourceLocation": {
+      "filePath": "src/types/pinterest.ts",
+      "line": 24,
+      "column": 1
+    },
+    "exportPaths": ["src/index.ts"],
+    "relatedSymbols": [],
+    "signatures": [],
+    "members": [
+      {
+        "name": "body",
+        "kind": "property",
+        "type": "unknown",
+        "required": false,
+        "description": null
+      },
+      {
+        "name": "retryAfterSeconds",
+        "kind": "property",
+        "type": "number | undefined",
+        "required": false,
         "description": null
       },
       {

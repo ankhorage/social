@@ -1,5 +1,11 @@
 # @ankhorage/social
 
+## 0.7.0
+
+### Minor Changes
+
+- 7028a30: Add the Pinterest API v5 provider adapter with Board and Section discovery, opaque media mapping, public-publication safeguards, reconciliation, and organic analytics support.
+
 ## 0.6.0
 
 ### Minor Changes

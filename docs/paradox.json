@@ -18,7 +18,7 @@
     {
       "id": "npm",
       "label": "npm",
-      "value": "v0.6.0",
+      "value": "v0.7.0",
       "color": "cb3837"
     },
     {
@@ -284,6 +284,53 @@
       "exports": ["linkedinResponse"]
     },
     {
+      "path": "src/features/pinterest/adapters/createPinterestProvider.test.ts",
+      "isEntrypoint": false,
+      "dependencies": ["src/index.ts", "src/types/pinterest.ts", "src/types/social.ts"],
+      "exports": []
+    },
+    {
+      "path": "src/features/pinterest/adapters/createPinterestProvider.ts",
+      "isEntrypoint": false,
+      "dependencies": [
+        "src/features/pinterest/adapters/isEligiblePinterestDestinationAsync.ts",
+        "src/features/pinterest/adapters/pinterestAnalytics.ts",
+        "src/features/pinterest/adapters/pinterestOperations.ts",
+        "src/features/pinterest/adapters/pinterestResponse.ts",
+        "src/types/pinterest.ts",
+        "src/types/social.ts"
+      ],
+      "exports": ["createPinterestProvider"]
+    },
+    {
+      "path": "src/features/pinterest/adapters/isEligiblePinterestDestinationAsync.ts",
+      "isEntrypoint": false,
+      "dependencies": ["src/types/pinterest.ts", "src/types/social.ts"],
+      "exports": ["isEligiblePinterestDestinationAsync"]
+    },
+    {
+      "path": "src/features/pinterest/adapters/pinterestAnalytics.ts",
+      "isEntrypoint": false,
+      "dependencies": ["src/types/pinterest.ts", "src/types/socialAnalytics.ts"],
+      "exports": [
+        "getPinterestAnalyticsCapabilitiesAsync",
+        "retrievePinterestAnalyticsAsync",
+        "unavailablePinterestAnalyticsAsync"
+      ]
+    },
+    {
+      "path": "src/features/pinterest/adapters/pinterestOperations.ts",
+      "isEntrypoint": false,
+      "dependencies": ["src/types/pinterest.ts", "src/types/social.ts"],
+      "exports": ["pinterestOperations"]
+    },
+    {
+      "path": "src/features/pinterest/adapters/pinterestResponse.ts",
+      "isEntrypoint": false,
+      "dependencies": ["src/types/pinterest.ts", "src/types/social.ts"],
+      "exports": ["pinterestResponse"]
+    },
+    {
       "path": "src/index.ts",
       "isEntrypoint": true,
       "dependencies": [],
@@ -292,6 +339,7 @@
         "createFacebookPagesProvider",
         "createInstagramProfessionalProvider",
         "createLinkedinProviderAdapter",
+        "createPinterestProvider",
         "executeSocialActionAsync",
         "FacebookGraphRequest",
         "FacebookGraphResponse",
@@ -325,6 +373,17 @@
         "LinkedinProviderAdapterOptions",
         "LinkedinTransportRequest",
         "LinkedinTransportResponse",
+        "PinterestAccessTier",
+        "PinterestDestination",
+        "PinterestMediaResolverPort",
+        "PinterestOperation",
+        "PinterestOperationClaim",
+        "PinterestOperationStore",
+        "PinterestProvider",
+        "PinterestProviderOptions",
+        "PinterestTransport",
+        "PinterestTransportRequest",
+        "PinterestTransportResponse",
         "retrieveSocialAnalyticsAsync",
         "SocialAction",
         "SocialActionCapability",
@@ -408,6 +467,24 @@
         "LinkedinProviderAdapterOptions",
         "LinkedinTransportRequest",
         "LinkedinTransportResponse"
+      ]
+    },
+    {
+      "path": "src/types/pinterest.ts",
+      "isEntrypoint": false,
+      "dependencies": ["src/types/social.ts", "src/types/socialAnalytics.ts"],
+      "exports": [
+        "PinterestAccessTier",
+        "PinterestDestination",
+        "PinterestMediaResolverPort",
+        "PinterestOperation",
+        "PinterestOperationClaim",
+        "PinterestOperationStore",
+        "PinterestProvider",
+        "PinterestProviderOptions",
+        "PinterestTransport",
+        "PinterestTransportRequest",
+        "PinterestTransportResponse"
       ]
     },
     {
@@ -596,6 +673,40 @@
             }
           ],
           "returnType": "LinkedinProviderAdapter",
+          "returnDescription": null
+        }
+      ],
+      "members": [],
+      "structuredRows": []
+    },
+    {
+      "name": "createPinterestProvider",
+      "title": null,
+      "description": "Creates a Pinterest API v5 adapter without implementing OAuth, durable storage, or media upload.",
+      "isReadme": false,
+      "see": [],
+      "security": [],
+      "kind": "value",
+      "modulePath": "src/features/pinterest/adapters/createPinterestProvider.ts",
+      "sourceLocation": {
+        "filePath": "src/features/pinterest/adapters/createPinterestProvider.ts",
+        "line": 24,
+        "column": 14
+      },
+      "exportPaths": ["src/index.ts"],
+      "relatedSymbols": ["PinterestProvider", "PinterestProviderOptions"],
+      "signatures": [
+        {
+          "label": "(options: PinterestProviderOptions) => PinterestProvider",
+          "parameters": [
+            {
+              "name": "options",
+              "type": "PinterestProviderOptions",
+              "required": true,
+              "description": null
+            }
+          ],
+          "returnType": "PinterestProvider",
           "returnDescription": null
         }
       ],
@@ -2006,6 +2117,452 @@
       "structuredRows": []
     },
     {
+      "name": "PinterestAccessTier",
+      "title": null,
+      "description": "Pinterest access tiers with deliberately conservative public-publication semantics.",
+      "isReadme": false,
+      "see": [],
+      "security": [],
+      "kind": "unknown",
+      "modulePath": "src/types/pinterest.ts",
+      "sourceLocation": {
+        "filePath": "src/types/pinterest.ts",
+        "line": 82,
+        "column": 1
+      },
+      "exportPaths": ["src/index.ts"],
+      "relatedSymbols": [],
+      "signatures": [],
+      "members": [],
+      "structuredRows": []
+    },
+    {
+      "name": "PinterestDestination",
+      "title": null,
+      "description": "A Pinterest Board or Board Section returned from the authenticated v5 discovery endpoints.",
+      "isReadme": false,
+      "see": [],
+      "security": [],
+      "kind": "type",
+      "modulePath": "src/types/pinterest.ts",
+      "sourceLocation": {
+        "filePath": "src/types/pinterest.ts",
+        "line": 85,
+        "column": 1
+      },
+      "exportPaths": ["src/index.ts"],
+      "relatedSymbols": ["SocialTargetRef"],
+      "signatures": [],
+      "members": [
+        {
+          "name": "eligibleForPublicPublication",
+          "kind": "property",
+          "type": "boolean",
+          "required": true,
+          "description": null
+        },
+        {
+          "name": "target",
+          "kind": "property",
+          "type": "SocialTargetRef",
+          "required": true,
+          "description": null
+        },
+        {
+          "name": "visibility",
+          "kind": "property",
+          "type": "\"public\" | \"protected\" | \"secret\" | \"unknown\"",
+          "required": true,
+          "description": null
+        }
+      ],
+      "structuredRows": []
+    },
+    {
+      "name": "PinterestMediaResolverPort",
+      "title": null,
+      "description": "A host-owned mapping from opaque Social media references to Pinterest-supported media sources.",
+      "isReadme": false,
+      "see": [],
+      "security": [],
+      "kind": "type",
+      "modulePath": "src/types/pinterest.ts",
+      "sourceLocation": {
+        "filePath": "src/types/pinterest.ts",
+        "line": 38,
+        "column": 1
+      },
+      "exportPaths": ["src/index.ts"],
+      "relatedSymbols": ["SocialMediaRef"],
+      "signatures": [],
+      "members": [
+        {
+          "name": "resolveAsync",
+          "kind": "property",
+          "type": "(media: SocialMediaRef) => Promise<{ readonly kind: \"image\"; readonly url: string; } | { readonly kind: \"video\"; readonly mediaId: string; readonly coverImageUrl: string; } | { readonly kind: \"unavailable\"; }>",
+          "required": true,
+          "description": null
+        }
+      ],
+      "structuredRows": []
+    },
+    {
+      "name": "PinterestOperation",
+      "title": null,
+      "description": "A durable Pinterest operation whose exact trusted identity prevents receipt cross-contamination.",
+      "isReadme": false,
+      "see": [],
+      "security": [],
+      "kind": "unknown",
+      "modulePath": "src/types/pinterest.ts",
+      "sourceLocation": {
+        "filePath": "src/types/pinterest.ts",
+        "line": 49,
+        "column": 1
+      },
+      "exportPaths": ["src/index.ts"],
+      "relatedSymbols": [],
+      "signatures": [],
+      "members": [],
+      "structuredRows": []
+    },
+    {
+      "name": "PinterestOperationClaim",
+      "title": null,
+      "description": "The result of atomically claiming an exact Pinterest operation identity.",
+      "isReadme": false,
+      "see": [],
+      "security": [],
+      "kind": "unknown",
+      "modulePath": "src/types/pinterest.ts",
+      "sourceLocation": {
+        "filePath": "src/types/pinterest.ts",
+        "line": 68,
+        "column": 1
+      },
+      "exportPaths": ["src/index.ts"],
+      "relatedSymbols": [],
+      "signatures": [],
+      "members": [],
+      "structuredRows": []
+    },
+    {
+      "name": "PinterestOperationStore",
+      "title": null,
+      "description": "Persists exact Pinterest operation state before any write and receipt state after known outcomes.",
+      "isReadme": false,
+      "see": [],
+      "security": [],
+      "kind": "type",
+      "modulePath": "src/types/pinterest.ts",
+      "sourceLocation": {
+        "filePath": "src/types/pinterest.ts",
+        "line": 73,
+        "column": 1
+      },
+      "exportPaths": ["src/index.ts"],
+      "relatedSymbols": ["PinterestOperation", "PinterestOperationClaim", "SocialActionCommand"],
+      "signatures": [],
+      "members": [
+        {
+          "name": "claimAsync",
+          "kind": "property",
+          "type": "(operation: Extract<PinterestOperation, { readonly state: \"started\"; }>) => Promise<PinterestOperationClaim>",
+          "required": true,
+          "description": null
+        },
+        {
+          "name": "getAsync",
+          "kind": "property",
+          "type": "(command: SocialActionCommand) => Promise<PinterestOperation | null>",
+          "required": true,
+          "description": null
+        },
+        {
+          "name": "saveAsync",
+          "kind": "property",
+          "type": "(operation: PinterestOperation) => Promise<void>",
+          "required": true,
+          "description": null
+        }
+      ],
+      "structuredRows": []
+    },
+    {
+      "name": "PinterestProvider",
+      "title": null,
+      "description": "A Pinterest adapter composes the existing action and analytics ports with provider discovery.",
+      "isReadme": false,
+      "see": [],
+      "security": [],
+      "kind": "type",
+      "modulePath": "src/types/pinterest.ts",
+      "sourceLocation": {
+        "filePath": "src/types/pinterest.ts",
+        "line": 101,
+        "column": 1
+      },
+      "exportPaths": ["src/index.ts"],
+      "relatedSymbols": [
+        "PinterestDestination",
+        "SocialActionCommand",
+        "SocialAnalyticsCapability",
+        "SocialAnalyticsQuery",
+        "SocialAnalyticsRetrieval",
+        "SocialProviderCapability",
+        "SocialProviderExecutionDecision",
+        "SocialReconciliationDecision",
+        "SocialTargetRef"
+      ],
+      "signatures": [],
+      "members": [
+        {
+          "name": "discoverDestinationsAsync",
+          "kind": "property",
+          "type": "(input: { readonly accountId: string; readonly authorizationRef: string; }) => Promise<readonly PinterestDestination[]>",
+          "required": true,
+          "description": null
+        },
+        {
+          "name": "executeAsync",
+          "kind": "property",
+          "type": "(command: SocialActionCommand, authorizationRef: string) => Promise<SocialProviderExecutionDecision>",
+          "required": true,
+          "description": null
+        },
+        {
+          "name": "getCapabilitiesAsync",
+          "kind": "property",
+          "type": "(query: SocialAnalyticsQuery) => Promise<readonly SocialAnalyticsCapability[]>",
+          "required": true,
+          "description": null
+        },
+        {
+          "name": "getCapabilityAsync",
+          "kind": "property",
+          "type": "(target: SocialTargetRef) => Promise<SocialProviderCapability | null>",
+          "required": true,
+          "description": null
+        },
+        {
+          "name": "provider",
+          "kind": "property",
+          "type": "string",
+          "required": true,
+          "description": null
+        },
+        {
+          "name": "reconcileAsync",
+          "kind": "property",
+          "type": "(command: SocialActionCommand, authorizationRef: string) => Promise<SocialReconciliationDecision>",
+          "required": true,
+          "description": null
+        },
+        {
+          "name": "retrieveAsync",
+          "kind": "property",
+          "type": "(query: SocialAnalyticsQuery) => Promise<readonly SocialAnalyticsRetrieval[]>",
+          "required": true,
+          "description": null
+        },
+        {
+          "name": "retrievePinterestAnalyticsAsync",
+          "kind": "property",
+          "type": "(input: { readonly query: SocialAnalyticsQuery; readonly authorizationRef: string; readonly window: { readonly startedAt: string; readonly endedAt: string; }; }) => Promise<readonly SocialAnalyticsRetrieval[]>",
+          "required": true,
+          "description": null
+        }
+      ],
+      "structuredRows": []
+    },
+    {
+      "name": "PinterestProviderOptions",
+      "title": null,
+      "description": "Options for a Pinterest v5 provider adapter using host-owned authorization and media boundaries.",
+      "isReadme": false,
+      "see": [],
+      "security": [],
+      "kind": "type",
+      "modulePath": "src/types/pinterest.ts",
+      "sourceLocation": {
+        "filePath": "src/types/pinterest.ts",
+        "line": 92,
+        "column": 1
+      },
+      "exportPaths": ["src/index.ts"],
+      "relatedSymbols": [
+        "PinterestAccessTier",
+        "PinterestMediaResolverPort",
+        "PinterestOperationStore",
+        "PinterestTransport"
+      ],
+      "signatures": [],
+      "members": [
+        {
+          "name": "accessTier",
+          "kind": "property",
+          "type": "PinterestAccessTier",
+          "required": true,
+          "description": null
+        },
+        {
+          "name": "mediaResolver",
+          "kind": "property",
+          "type": "PinterestMediaResolverPort",
+          "required": true,
+          "description": null
+        },
+        {
+          "name": "now",
+          "kind": "property",
+          "type": "() => string",
+          "required": true,
+          "description": null
+        },
+        {
+          "name": "operations",
+          "kind": "property",
+          "type": "PinterestOperationStore",
+          "required": true,
+          "description": null
+        },
+        {
+          "name": "transport",
+          "kind": "property",
+          "type": "PinterestTransport",
+          "required": true,
+          "description": null
+        }
+      ],
+      "structuredRows": []
+    },
+    {
+      "name": "PinterestTransport",
+      "title": null,
+      "description": "An authenticated transport supplied by the host rather than an OAuth or SDK implementation.",
+      "isReadme": false,
+      "see": [],
+      "security": [],
+      "kind": "type",
+      "modulePath": "src/types/pinterest.ts",
+      "sourceLocation": {
+        "filePath": "src/types/pinterest.ts",
+        "line": 31,
+        "column": 1
+      },
+      "exportPaths": ["src/index.ts"],
+      "relatedSymbols": ["PinterestTransportRequest", "PinterestTransportResponse"],
+      "signatures": [],
+      "members": [
+        {
+          "name": "requestAsync",
+          "kind": "property",
+          "type": "(request: PinterestTransportRequest) => Promise<PinterestTransportResponse>",
+          "required": true,
+          "description": null
+        }
+      ],
+      "structuredRows": []
+    },
+    {
+      "name": "PinterestTransportRequest",
+      "title": null,
+      "description": "A host-authenticated Pinterest API v5 request; credentials and OAuth remain host-owned.",
+      "isReadme": false,
+      "see": [],
+      "security": [],
+      "kind": "type",
+      "modulePath": "src/types/pinterest.ts",
+      "sourceLocation": {
+        "filePath": "src/types/pinterest.ts",
+        "line": 15,
+        "column": 1
+      },
+      "exportPaths": ["src/index.ts"],
+      "relatedSymbols": [],
+      "signatures": [],
+      "members": [
+        {
+          "name": "authorizationRef",
+          "kind": "property",
+          "type": "string",
+          "required": true,
+          "description": null
+        },
+        {
+          "name": "body",
+          "kind": "property",
+          "type": "unknown",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "method",
+          "kind": "property",
+          "type": "\"GET\" | \"POST\"",
+          "required": true,
+          "description": null
+        },
+        {
+          "name": "path",
+          "kind": "property",
+          "type": "string",
+          "required": true,
+          "description": null
+        },
+        {
+          "name": "query",
+          "kind": "property",
+          "type": "Readonly<Record<string, string>> | undefined",
+          "required": false,
+          "description": null
+        }
+      ],
+      "structuredRows": []
+    },
+    {
+      "name": "PinterestTransportResponse",
+      "title": null,
+      "description": "The redacted provider response returned by the host-owned Pinterest transport.",
+      "isReadme": false,
+      "see": [],
+      "security": [],
+      "kind": "type",
+      "modulePath": "src/types/pinterest.ts",
+      "sourceLocation": {
+        "filePath": "src/types/pinterest.ts",
+        "line": 24,
+        "column": 1
+      },
+      "exportPaths": ["src/index.ts"],
+      "relatedSymbols": [],
+      "signatures": [],
+      "members": [
+        {
+          "name": "body",
+          "kind": "property",
+          "type": "unknown",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "retryAfterSeconds",
+          "kind": "property",
+          "type": "number | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "status",
+          "kind": "property",
+          "type": "number",
+          "required": true,
+          "description": null
+        }
+      ],
+      "structuredRows": []
+    },
+    {
       "name": "retrieveSocialAnalyticsAsync",
       "title": null,
       "description": "Retrieves tenant-scoped provider-native observations without converting unlike provider metrics.",
@@ -3345,7 +3902,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/actions/application/executeSocialActionAsync.ts",
-        "line": 240,
+        "line": 242,
         "column": 7
       }
     },
@@ -3356,7 +3913,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/actions/application/executeSocialActionAsync.ts",
-        "line": 260,
+        "line": 262,
         "column": 7
       }
     },
@@ -3367,7 +3924,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/actions/application/executeSocialActionAsync.ts",
-        "line": 273,
+        "line": 275,
         "column": 7
       }
     },
@@ -3378,7 +3935,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/actions/application/executeSocialActionAsync.ts",
-        "line": 283,
+        "line": 285,
         "column": 7
       }
     },
@@ -3389,7 +3946,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/actions/application/executeSocialActionAsync.ts",
-        "line": 292,
+        "line": 294,
         "column": 7
       }
     },
@@ -3400,7 +3957,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/actions/application/executeSocialActionAsync.ts",
-        "line": 299,
+        "line": 301,
         "column": 7
       }
     },
@@ -3411,7 +3968,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/actions/application/executeSocialActionAsync.ts",
-        "line": 307,
+        "line": 309,
         "column": 7
       }
     },
@@ -3422,7 +3979,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/actions/application/executeSocialActionAsync.ts",
-        "line": 310,
+        "line": 312,
         "column": 7
       }
     },
@@ -4591,6 +5148,391 @@
         "line": 34,
         "column": 7
       }
+    },
+    {
+      "name": "createOperations",
+      "description": "Creates a deterministic durable operation boundary that atomically retains each test operation.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/pinterest/adapters/createPinterestProvider.test.ts",
+        "line": 31,
+        "column": 7
+      }
+    },
+    {
+      "name": "createPinterestProvider",
+      "description": "Creates a Pinterest API v5 adapter without implementing OAuth, durable storage, or media upload.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/pinterest/adapters/createPinterestProvider.ts",
+        "line": 24,
+        "column": 14
+      }
+    },
+    {
+      "name": "getCapability",
+      "description": "Declares the only Pinterest actions Social can map to documented v5 operations.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/pinterest/adapters/createPinterestProvider.ts",
+        "line": 40,
+        "column": 7
+      }
+    },
+    {
+      "name": "discoverDestinationsAsync",
+      "description": "Lists Boards and their Sections using only the currently authenticated Pinterest account.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/pinterest/adapters/createPinterestProvider.ts",
+        "line": 67,
+        "column": 7
+      }
+    },
+    {
+      "name": "reconcileAsync",
+      "description": "Reconciles only durable exact operation state; Pinterest Pins never prove receipt ownership.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/pinterest/adapters/createPinterestProvider.ts",
+        "line": 96,
+        "column": 7
+      }
+    },
+    {
+      "name": "executeAsync",
+      "description": "Creates a new Pin or saves an existing Pin after validating exact Board and Section visibility.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/pinterest/adapters/createPinterestProvider.ts",
+        "line": 104,
+        "column": 7
+      }
+    },
+    {
+      "name": "executeWithOperationAsync",
+      "description": "Claims a durable operation atomically before the one Pinterest mutation it can authorize.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/pinterest/adapters/createPinterestProvider.ts",
+        "line": 128,
+        "column": 7
+      }
+    },
+    {
+      "name": "executeStartedOperationAsync",
+      "description": "Performs a claimed mutation and persists its authoritative receipt before reporting completion.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/pinterest/adapters/createPinterestProvider.ts",
+        "line": 162,
+        "column": 7
+      }
+    },
+    {
+      "name": "createRequestAsync",
+      "description": "Maps opaque preflighted media into the exact Pinterest v5 create-Pin payload.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/pinterest/adapters/createPinterestProvider.ts",
+        "line": 208,
+        "column": 7
+      }
+    },
+    {
+      "name": "isPinterestTarget",
+      "description": null,
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/pinterest/adapters/createPinterestProvider.ts",
+        "line": 251,
+        "column": 7
+      }
+    },
+    {
+      "name": "getBoardId",
+      "description": null,
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/pinterest/adapters/createPinterestProvider.ts",
+        "line": 256,
+        "column": 7
+      }
+    },
+    {
+      "name": "getSectionId",
+      "description": null,
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/pinterest/adapters/createPinterestProvider.ts",
+        "line": 260,
+        "column": 7
+      }
+    },
+    {
+      "name": "destinationBody",
+      "description": null,
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/pinterest/adapters/createPinterestProvider.ts",
+        "line": 262,
+        "column": 7
+      }
+    },
+    {
+      "name": "toBoardDestination",
+      "description": null,
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/pinterest/adapters/createPinterestProvider.ts",
+        "line": 269,
+        "column": 7
+      }
+    },
+    {
+      "name": "toSectionDestination",
+      "description": null,
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/pinterest/adapters/createPinterestProvider.ts",
+        "line": 283,
+        "column": 7
+      }
+    },
+    {
+      "name": "unsupported",
+      "description": null,
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/pinterest/adapters/createPinterestProvider.ts",
+        "line": 294,
+        "column": 7
+      }
+    },
+    {
+      "name": "isSuccess",
+      "description": null,
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/pinterest/adapters/createPinterestProvider.ts",
+        "line": 298,
+        "column": 7
+      }
+    },
+    {
+      "name": "visibility",
+      "description": null,
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/pinterest/adapters/createPinterestProvider.ts",
+        "line": 300,
+        "column": 7
+      }
+    },
+    {
+      "name": "getData",
+      "description": null,
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/pinterest/adapters/createPinterestProvider.ts",
+        "line": 302,
+        "column": 7
+      }
+    },
+    {
+      "name": "record",
+      "description": null,
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/pinterest/adapters/createPinterestProvider.ts",
+        "line": 310,
+        "column": 7
+      }
+    },
+    {
+      "name": "text",
+      "description": null,
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/pinterest/adapters/createPinterestProvider.ts",
+        "line": 312,
+        "column": 7
+      }
+    },
+    {
+      "name": "isEligiblePinterestDestinationAsync",
+      "description": "Confirms the authenticated account can still access the exact public Board and optional Section.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/pinterest/adapters/isEligiblePinterestDestinationAsync.ts",
+        "line": 5,
+        "column": 14
+      }
+    },
+    {
+      "name": "record",
+      "description": "Narrows provider response payloads without trusting their untyped fields.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/pinterest/adapters/isEligiblePinterestDestinationAsync.ts",
+        "line": 28,
+        "column": 7
+      }
+    },
+    {
+      "name": "getPinterestAnalyticsCapabilitiesAsync",
+      "description": "Declares only Pinterest's eligible organic impression, save, and outbound-click measures.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/pinterest/adapters/pinterestAnalytics.ts",
+        "line": 12,
+        "column": 14
+      }
+    },
+    {
+      "name": "unavailablePinterestAnalyticsAsync",
+      "description": "Fails closed when the provider-neutral analytics port has no Pinterest reporting window or grant.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/pinterest/adapters/pinterestAnalytics.ts",
+        "line": 26,
+        "column": 14
+      }
+    },
+    {
+      "name": "retrievePinterestAnalyticsAsync",
+      "description": "Retrieves Pinterest account or Pin organic metrics through the host-authenticated transport.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/pinterest/adapters/pinterestAnalytics.ts",
+        "line": 35,
+        "column": 14
+      }
+    },
+    {
+      "name": "unavailable",
+      "description": null,
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/pinterest/adapters/pinterestAnalytics.ts",
+        "line": 63,
+        "column": 7
+      }
+    },
+    {
+      "name": "metric",
+      "description": null,
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/pinterest/adapters/pinterestAnalytics.ts",
+        "line": 74,
+        "column": 7
+      }
+    },
+    {
+      "name": "isOrganicMetric",
+      "description": null,
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/pinterest/adapters/pinterestAnalytics.ts",
+        "line": 79,
+        "column": 7
+      }
+    },
+    {
+      "name": "availability",
+      "description": null,
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/pinterest/adapters/pinterestAnalytics.ts",
+        "line": 81,
+        "column": 7
+      }
+    },
+    {
+      "name": "metricValue",
+      "description": null,
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/pinterest/adapters/pinterestAnalytics.ts",
+        "line": 93,
+        "column": 7
+      }
+    },
+    {
+      "name": "isMatchingOperation",
+      "description": "Verifies a stored operation retains the same authorization and complete Social command identity.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/pinterest/adapters/pinterestOperations.ts",
+        "line": 49,
+        "column": 7
+      }
+    },
+    {
+      "name": "isSameTarget",
+      "description": "Compares every provider, account and destination component before trusting a durable operation.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/pinterest/adapters/pinterestOperations.ts",
+        "line": 61,
+        "column": 7
+      }
+    },
+    {
+      "name": "record",
+      "description": "Narrows provider response payloads without trusting untyped fields.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/pinterest/adapters/pinterestResponse.ts",
+        "line": 42,
+        "column": 7
+      }
+    },
+    {
+      "name": "text",
+      "description": "Preserves only string-valued provider fields for a receipt.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/pinterest/adapters/pinterestResponse.ts",
+        "line": 46,
+        "column": 7
+      }
     }
   ],
   "sequenceScenarios": [
@@ -4624,6 +5566,14 @@
       "sourcePath": "src/features/linkedin/adapters/createLinkedinProviderAdapter.ts",
       "symbolName": "createLinkedinProviderAdapter",
       "description": "Creates a versioned LinkedIn adapter with host-owned authentication and durable operations.",
+      "isReadme": false
+    },
+    {
+      "kind": "export",
+      "name": "createPinterestProvider",
+      "sourcePath": "src/features/pinterest/adapters/createPinterestProvider.ts",
+      "symbolName": "createPinterestProvider",
+      "description": "Creates a Pinterest API v5 adapter without implementing OAuth, durable storage, or media upload.",
       "isReadme": false
     },
     {
@@ -4690,6 +5640,11 @@
       },
       {
         "fromPath": "src/index.ts",
+        "toPath": "src/features/pinterest/adapters/createPinterestProvider.ts",
+        "sourcePath": "src/index.ts"
+      },
+      {
+        "fromPath": "src/index.ts",
         "toPath": "src/types/facebookPages.ts",
         "sourcePath": "src/index.ts"
       },
@@ -4705,6 +5660,11 @@
       },
       {
         "fromPath": "src/index.ts",
+        "toPath": "src/types/pinterest.ts",
+        "sourcePath": "src/index.ts"
+      },
+      {
+        "fromPath": "src/index.ts",
         "toPath": "src/types/social.ts",
         "sourcePath": "src/index.ts"
       },
@@ -4742,6 +5702,16 @@
         "fromPath": "src/types/linkedin.ts",
         "toPath": "src/types/socialAnalytics.ts",
         "sourcePath": "src/types/linkedin.ts"
+      },
+      {
+        "fromPath": "src/types/pinterest.ts",
+        "toPath": "src/types/social.ts",
+        "sourcePath": "src/types/pinterest.ts"
+      },
+      {
+        "fromPath": "src/types/pinterest.ts",
+        "toPath": "src/types/socialAnalytics.ts",
+        "sourcePath": "src/types/pinterest.ts"
       },
       {
         "fromPath": "src/features/actions/application/executeSocialActionAsync.test.ts",
@@ -5057,6 +6027,91 @@
         "fromPath": "src/features/linkedin/adapters/linkedinResponse.ts",
         "toPath": "src/types/social.ts",
         "sourcePath": "src/features/linkedin/adapters/linkedinResponse.ts"
+      },
+      {
+        "fromPath": "src/features/pinterest/adapters/createPinterestProvider.test.ts",
+        "toPath": "src/index.ts",
+        "sourcePath": "src/features/pinterest/adapters/createPinterestProvider.test.ts"
+      },
+      {
+        "fromPath": "src/features/pinterest/adapters/createPinterestProvider.test.ts",
+        "toPath": "src/types/pinterest.ts",
+        "sourcePath": "src/features/pinterest/adapters/createPinterestProvider.test.ts"
+      },
+      {
+        "fromPath": "src/features/pinterest/adapters/createPinterestProvider.test.ts",
+        "toPath": "src/types/social.ts",
+        "sourcePath": "src/features/pinterest/adapters/createPinterestProvider.test.ts"
+      },
+      {
+        "fromPath": "src/features/pinterest/adapters/createPinterestProvider.ts",
+        "toPath": "src/types/pinterest.ts",
+        "sourcePath": "src/features/pinterest/adapters/createPinterestProvider.ts"
+      },
+      {
+        "fromPath": "src/features/pinterest/adapters/createPinterestProvider.ts",
+        "toPath": "src/types/social.ts",
+        "sourcePath": "src/features/pinterest/adapters/createPinterestProvider.ts"
+      },
+      {
+        "fromPath": "src/features/pinterest/adapters/createPinterestProvider.ts",
+        "toPath": "src/features/pinterest/adapters/isEligiblePinterestDestinationAsync.ts",
+        "sourcePath": "src/features/pinterest/adapters/createPinterestProvider.ts"
+      },
+      {
+        "fromPath": "src/features/pinterest/adapters/createPinterestProvider.ts",
+        "toPath": "src/features/pinterest/adapters/pinterestAnalytics.ts",
+        "sourcePath": "src/features/pinterest/adapters/createPinterestProvider.ts"
+      },
+      {
+        "fromPath": "src/features/pinterest/adapters/createPinterestProvider.ts",
+        "toPath": "src/features/pinterest/adapters/pinterestOperations.ts",
+        "sourcePath": "src/features/pinterest/adapters/createPinterestProvider.ts"
+      },
+      {
+        "fromPath": "src/features/pinterest/adapters/createPinterestProvider.ts",
+        "toPath": "src/features/pinterest/adapters/pinterestResponse.ts",
+        "sourcePath": "src/features/pinterest/adapters/createPinterestProvider.ts"
+      },
+      {
+        "fromPath": "src/features/pinterest/adapters/isEligiblePinterestDestinationAsync.ts",
+        "toPath": "src/types/pinterest.ts",
+        "sourcePath": "src/features/pinterest/adapters/isEligiblePinterestDestinationAsync.ts"
+      },
+      {
+        "fromPath": "src/features/pinterest/adapters/isEligiblePinterestDestinationAsync.ts",
+        "toPath": "src/types/social.ts",
+        "sourcePath": "src/features/pinterest/adapters/isEligiblePinterestDestinationAsync.ts"
+      },
+      {
+        "fromPath": "src/features/pinterest/adapters/pinterestAnalytics.ts",
+        "toPath": "src/types/pinterest.ts",
+        "sourcePath": "src/features/pinterest/adapters/pinterestAnalytics.ts"
+      },
+      {
+        "fromPath": "src/features/pinterest/adapters/pinterestAnalytics.ts",
+        "toPath": "src/types/socialAnalytics.ts",
+        "sourcePath": "src/features/pinterest/adapters/pinterestAnalytics.ts"
+      },
+      {
+        "fromPath": "src/features/pinterest/adapters/pinterestOperations.ts",
+        "toPath": "src/types/pinterest.ts",
+        "sourcePath": "src/features/pinterest/adapters/pinterestOperations.ts"
+      },
+      {
+        "fromPath": "src/features/pinterest/adapters/pinterestOperations.ts",
+        "toPath": "src/types/social.ts",
+        "sourcePath": "src/features/pinterest/adapters/pinterestOperations.ts"
+      },
+      {
+        "fromPath": "src/features/pinterest/adapters/pinterestResponse.ts",
+        "toPath": "src/types/pinterest.ts",
+        "sourcePath": "src/features/pinterest/adapters/pinterestResponse.ts"
+      },
+      {
+        "fromPath": "src/features/pinterest/adapters/pinterestResponse.ts",
+        "toPath": "src/types/social.ts",
+        "sourcePath": "src/features/pinterest/adapters/pinterestResponse.ts"
       }
     ],
     "calls": [
@@ -6919,6 +7974,414 @@
         "toSymbol": "getHeader",
         "callExpression": "linkedinResponse.getHeader",
         "sourcePath": "src/features/linkedin/adapters/linkedinResponse.ts"
+      },
+      {
+        "fromSymbol": "src/features/pinterest/adapters/createPinterestProvider.test.ts",
+        "toSymbol": "it",
+        "callExpression": "it",
+        "sourcePath": "src/features/pinterest/adapters/createPinterestProvider.test.ts"
+      },
+      {
+        "fromSymbol": "src/features/pinterest/adapters/createPinterestProvider.test.ts",
+        "toSymbol": "mock",
+        "callExpression": "mock",
+        "sourcePath": "src/features/pinterest/adapters/createPinterestProvider.test.ts"
+      },
+      {
+        "fromSymbol": "src/features/pinterest/adapters/createPinterestProvider.test.ts",
+        "toSymbol": "createPinterestProvider",
+        "callExpression": "createPinterestProvider",
+        "sourcePath": "src/features/pinterest/adapters/createPinterestProvider.test.ts"
+      },
+      {
+        "fromSymbol": "src/features/pinterest/adapters/createPinterestProvider.test.ts",
+        "toSymbol": "createOperations",
+        "callExpression": "createOperations",
+        "sourcePath": "src/features/pinterest/adapters/createPinterestProvider.test.ts"
+      },
+      {
+        "fromSymbol": "src/features/pinterest/adapters/createPinterestProvider.test.ts",
+        "toSymbol": "expect",
+        "callExpression": "expect",
+        "sourcePath": "src/features/pinterest/adapters/createPinterestProvider.test.ts"
+      },
+      {
+        "fromSymbol": "src/features/pinterest/adapters/createPinterestProvider.test.ts",
+        "toSymbol": "executeAsync",
+        "callExpression": "provider.executeAsync",
+        "sourcePath": "src/features/pinterest/adapters/createPinterestProvider.test.ts"
+      },
+      {
+        "fromSymbol": "src/features/pinterest/adapters/createPinterestProvider.test.ts",
+        "toSymbol": "reconcileAsync",
+        "callExpression": "provider.reconcileAsync",
+        "sourcePath": "src/features/pinterest/adapters/createPinterestProvider.test.ts"
+      },
+      {
+        "fromSymbol": "getCapabilityAsync",
+        "toSymbol": "getCapability",
+        "callExpression": "getCapability",
+        "sourcePath": "src/features/pinterest/adapters/createPinterestProvider.ts"
+      },
+      {
+        "fromSymbol": "reconcileAsync",
+        "toSymbol": "reconcileAsync",
+        "callExpression": "reconcileAsync",
+        "sourcePath": "src/features/pinterest/adapters/createPinterestProvider.ts"
+      },
+      {
+        "fromSymbol": "executeAsync",
+        "toSymbol": "executeAsync",
+        "callExpression": "executeAsync",
+        "sourcePath": "src/features/pinterest/adapters/createPinterestProvider.ts"
+      },
+      {
+        "fromSymbol": "discoverDestinationsAsync",
+        "toSymbol": "discoverDestinationsAsync",
+        "callExpression": "discoverDestinationsAsync",
+        "sourcePath": "src/features/pinterest/adapters/createPinterestProvider.ts"
+      },
+      {
+        "fromSymbol": "retrieveAsync",
+        "toSymbol": "unavailablePinterestAnalyticsAsync",
+        "callExpression": "unavailablePinterestAnalyticsAsync",
+        "sourcePath": "src/features/pinterest/adapters/createPinterestProvider.ts"
+      },
+      {
+        "fromSymbol": "retrieveAsync",
+        "toSymbol": "now",
+        "callExpression": "options.now",
+        "sourcePath": "src/features/pinterest/adapters/createPinterestProvider.ts"
+      },
+      {
+        "fromSymbol": "retrievePinterestAnalyticsAsync",
+        "toSymbol": "retrievePinterestAnalyticsAsync",
+        "callExpression": "retrievePinterestAnalyticsAsync",
+        "sourcePath": "src/features/pinterest/adapters/createPinterestProvider.ts"
+      },
+      {
+        "fromSymbol": "getCapability",
+        "toSymbol": "isPinterestTarget",
+        "callExpression": "isPinterestTarget",
+        "sourcePath": "src/features/pinterest/adapters/createPinterestProvider.ts"
+      },
+      {
+        "fromSymbol": "discoverDestinationsAsync",
+        "toSymbol": "requestAsync",
+        "callExpression": "options.transport.requestAsync",
+        "sourcePath": "src/features/pinterest/adapters/createPinterestProvider.ts"
+      },
+      {
+        "fromSymbol": "discoverDestinationsAsync",
+        "toSymbol": "isSuccess",
+        "callExpression": "isSuccess",
+        "sourcePath": "src/features/pinterest/adapters/createPinterestProvider.ts"
+      },
+      {
+        "fromSymbol": "discoverDestinationsAsync",
+        "toSymbol": "getData",
+        "callExpression": "getData",
+        "sourcePath": "src/features/pinterest/adapters/createPinterestProvider.ts"
+      },
+      {
+        "fromSymbol": "src/features/pinterest/adapters/createPinterestProvider.ts",
+        "toSymbol": "toBoardDestination",
+        "callExpression": "toBoardDestination",
+        "sourcePath": "src/features/pinterest/adapters/createPinterestProvider.ts"
+      },
+      {
+        "fromSymbol": "src/features/pinterest/adapters/createPinterestProvider.ts",
+        "toSymbol": "requestAsync",
+        "callExpression": "options.transport.requestAsync",
+        "sourcePath": "src/features/pinterest/adapters/createPinterestProvider.ts"
+      },
+      {
+        "fromSymbol": "src/features/pinterest/adapters/createPinterestProvider.ts",
+        "toSymbol": "isSuccess",
+        "callExpression": "isSuccess",
+        "sourcePath": "src/features/pinterest/adapters/createPinterestProvider.ts"
+      },
+      {
+        "fromSymbol": "src/features/pinterest/adapters/createPinterestProvider.ts",
+        "toSymbol": "getData",
+        "callExpression": "getData",
+        "sourcePath": "src/features/pinterest/adapters/createPinterestProvider.ts"
+      },
+      {
+        "fromSymbol": "src/features/pinterest/adapters/createPinterestProvider.ts",
+        "toSymbol": "toSectionDestination",
+        "callExpression": "toSectionDestination",
+        "sourcePath": "src/features/pinterest/adapters/createPinterestProvider.ts"
+      },
+      {
+        "fromSymbol": "reconcileAsync",
+        "toSymbol": "reconcileAsync",
+        "callExpression": "pinterestOperations.reconcileAsync",
+        "sourcePath": "src/features/pinterest/adapters/createPinterestProvider.ts"
+      },
+      {
+        "fromSymbol": "executeAsync",
+        "toSymbol": "isPinterestTarget",
+        "callExpression": "isPinterestTarget",
+        "sourcePath": "src/features/pinterest/adapters/createPinterestProvider.ts"
+      },
+      {
+        "fromSymbol": "executeAsync",
+        "toSymbol": "unsupported",
+        "callExpression": "unsupported",
+        "sourcePath": "src/features/pinterest/adapters/createPinterestProvider.ts"
+      },
+      {
+        "fromSymbol": "executeAsync",
+        "toSymbol": "isEligiblePinterestDestinationAsync",
+        "callExpression": "isEligiblePinterestDestinationAsync",
+        "sourcePath": "src/features/pinterest/adapters/createPinterestProvider.ts"
+      },
+      {
+        "fromSymbol": "executeAsync",
+        "toSymbol": "createRequestAsync",
+        "callExpression": "createRequestAsync",
+        "sourcePath": "src/features/pinterest/adapters/createPinterestProvider.ts"
+      },
+      {
+        "fromSymbol": "executeAsync",
+        "toSymbol": "executeWithOperationAsync",
+        "callExpression": "executeWithOperationAsync",
+        "sourcePath": "src/features/pinterest/adapters/createPinterestProvider.ts"
+      },
+      {
+        "fromSymbol": "executeWithOperationAsync",
+        "toSymbol": "claimAsync",
+        "callExpression": "options.operations\n    .claimAsync",
+        "sourcePath": "src/features/pinterest/adapters/createPinterestProvider.ts"
+      },
+      {
+        "fromSymbol": "executeWithOperationAsync",
+        "toSymbol": "reconcileAsync",
+        "callExpression": "reconcileAsync",
+        "sourcePath": "src/features/pinterest/adapters/createPinterestProvider.ts"
+      },
+      {
+        "fromSymbol": "executeWithOperationAsync",
+        "toSymbol": "executeStartedOperationAsync",
+        "callExpression": "executeStartedOperationAsync",
+        "sourcePath": "src/features/pinterest/adapters/createPinterestProvider.ts"
+      },
+      {
+        "fromSymbol": "executeStartedOperationAsync",
+        "toSymbol": "requestAsync",
+        "callExpression": "options.transport.requestAsync",
+        "sourcePath": "src/features/pinterest/adapters/createPinterestProvider.ts"
+      },
+      {
+        "fromSymbol": "executeStartedOperationAsync",
+        "toSymbol": "isSuccess",
+        "callExpression": "isSuccess",
+        "sourcePath": "src/features/pinterest/adapters/createPinterestProvider.ts"
+      },
+      {
+        "fromSymbol": "executeStartedOperationAsync",
+        "toSymbol": "saveRejectedAsync",
+        "callExpression": "pinterestOperations.saveRejectedAsync",
+        "sourcePath": "src/features/pinterest/adapters/createPinterestProvider.ts"
+      },
+      {
+        "fromSymbol": "executeStartedOperationAsync",
+        "toSymbol": "failure",
+        "callExpression": "pinterestResponse.failure",
+        "sourcePath": "src/features/pinterest/adapters/createPinterestProvider.ts"
+      },
+      {
+        "fromSymbol": "executeStartedOperationAsync",
+        "toSymbol": "text",
+        "callExpression": "text",
+        "sourcePath": "src/features/pinterest/adapters/createPinterestProvider.ts"
+      },
+      {
+        "fromSymbol": "executeStartedOperationAsync",
+        "toSymbol": "record",
+        "callExpression": "record",
+        "sourcePath": "src/features/pinterest/adapters/createPinterestProvider.ts"
+      },
+      {
+        "fromSymbol": "executeStartedOperationAsync",
+        "toSymbol": "createReceipt",
+        "callExpression": "pinterestResponse.createReceipt",
+        "sourcePath": "src/features/pinterest/adapters/createPinterestProvider.ts"
+      },
+      {
+        "fromSymbol": "executeStartedOperationAsync",
+        "toSymbol": "saveAsync",
+        "callExpression": "options.operations.saveAsync",
+        "sourcePath": "src/features/pinterest/adapters/createPinterestProvider.ts"
+      },
+      {
+        "fromSymbol": "createRequestAsync",
+        "toSymbol": "destinationBody",
+        "callExpression": "destinationBody",
+        "sourcePath": "src/features/pinterest/adapters/createPinterestProvider.ts"
+      },
+      {
+        "fromSymbol": "createRequestAsync",
+        "toSymbol": "unsupported",
+        "callExpression": "unsupported",
+        "sourcePath": "src/features/pinterest/adapters/createPinterestProvider.ts"
+      },
+      {
+        "fromSymbol": "createRequestAsync",
+        "toSymbol": "resolveAsync",
+        "callExpression": "options.mediaResolver.resolveAsync",
+        "sourcePath": "src/features/pinterest/adapters/createPinterestProvider.ts"
+      },
+      {
+        "fromSymbol": "isPinterestTarget",
+        "toSymbol": "getBoardId",
+        "callExpression": "getBoardId",
+        "sourcePath": "src/features/pinterest/adapters/createPinterestProvider.ts"
+      },
+      {
+        "fromSymbol": "destinationBody",
+        "toSymbol": "getSectionId",
+        "callExpression": "getSectionId",
+        "sourcePath": "src/features/pinterest/adapters/createPinterestProvider.ts"
+      },
+      {
+        "fromSymbol": "destinationBody",
+        "toSymbol": "getBoardId",
+        "callExpression": "getBoardId",
+        "sourcePath": "src/features/pinterest/adapters/createPinterestProvider.ts"
+      },
+      {
+        "fromSymbol": "toBoardDestination",
+        "toSymbol": "text",
+        "callExpression": "text",
+        "sourcePath": "src/features/pinterest/adapters/createPinterestProvider.ts"
+      },
+      {
+        "fromSymbol": "toBoardDestination",
+        "toSymbol": "visibility",
+        "callExpression": "visibility",
+        "sourcePath": "src/features/pinterest/adapters/createPinterestProvider.ts"
+      },
+      {
+        "fromSymbol": "toSectionDestination",
+        "toSymbol": "text",
+        "callExpression": "text",
+        "sourcePath": "src/features/pinterest/adapters/createPinterestProvider.ts"
+      },
+      {
+        "fromSymbol": "getData",
+        "toSymbol": "record",
+        "callExpression": "record",
+        "sourcePath": "src/features/pinterest/adapters/createPinterestProvider.ts"
+      },
+      {
+        "fromSymbol": "isEligiblePinterestDestinationAsync",
+        "toSymbol": "requestAsync",
+        "callExpression": "options.transport.requestAsync",
+        "sourcePath": "src/features/pinterest/adapters/isEligiblePinterestDestinationAsync.ts"
+      },
+      {
+        "fromSymbol": "isEligiblePinterestDestinationAsync",
+        "toSymbol": "record",
+        "callExpression": "record",
+        "sourcePath": "src/features/pinterest/adapters/isEligiblePinterestDestinationAsync.ts"
+      },
+      {
+        "fromSymbol": "src/features/pinterest/adapters/pinterestAnalytics.ts",
+        "toSymbol": "metric",
+        "callExpression": "metric",
+        "sourcePath": "src/features/pinterest/adapters/pinterestAnalytics.ts"
+      },
+      {
+        "fromSymbol": "src/features/pinterest/adapters/pinterestAnalytics.ts",
+        "toSymbol": "isOrganicMetric",
+        "callExpression": "isOrganicMetric",
+        "sourcePath": "src/features/pinterest/adapters/pinterestAnalytics.ts"
+      },
+      {
+        "fromSymbol": "src/features/pinterest/adapters/pinterestAnalytics.ts",
+        "toSymbol": "unavailable",
+        "callExpression": "unavailable",
+        "sourcePath": "src/features/pinterest/adapters/pinterestAnalytics.ts"
+      },
+      {
+        "fromSymbol": "retrievePinterestAnalyticsAsync",
+        "toSymbol": "requestAsync",
+        "callExpression": "options.transport.requestAsync",
+        "sourcePath": "src/features/pinterest/adapters/pinterestAnalytics.ts"
+      },
+      {
+        "fromSymbol": "src/features/pinterest/adapters/pinterestAnalytics.ts",
+        "toSymbol": "now",
+        "callExpression": "options.now",
+        "sourcePath": "src/features/pinterest/adapters/pinterestAnalytics.ts"
+      },
+      {
+        "fromSymbol": "src/features/pinterest/adapters/pinterestAnalytics.ts",
+        "toSymbol": "availability",
+        "callExpression": "availability",
+        "sourcePath": "src/features/pinterest/adapters/pinterestAnalytics.ts"
+      },
+      {
+        "fromSymbol": "unavailable",
+        "toSymbol": "metric",
+        "callExpression": "metric",
+        "sourcePath": "src/features/pinterest/adapters/pinterestAnalytics.ts"
+      },
+      {
+        "fromSymbol": "availability",
+        "toSymbol": "isOrganicMetric",
+        "callExpression": "isOrganicMetric",
+        "sourcePath": "src/features/pinterest/adapters/pinterestAnalytics.ts"
+      },
+      {
+        "fromSymbol": "availability",
+        "toSymbol": "metricValue",
+        "callExpression": "metricValue",
+        "sourcePath": "src/features/pinterest/adapters/pinterestAnalytics.ts"
+      },
+      {
+        "fromSymbol": "reconcileAsync",
+        "toSymbol": "getAsync",
+        "callExpression": "operations.getAsync",
+        "sourcePath": "src/features/pinterest/adapters/pinterestOperations.ts"
+      },
+      {
+        "fromSymbol": "reconcileAsync",
+        "toSymbol": "isMatchingOperation",
+        "callExpression": "isMatchingOperation",
+        "sourcePath": "src/features/pinterest/adapters/pinterestOperations.ts"
+      },
+      {
+        "fromSymbol": "saveRejectedAsync",
+        "toSymbol": "saveAsync",
+        "callExpression": "operations.saveAsync",
+        "sourcePath": "src/features/pinterest/adapters/pinterestOperations.ts"
+      },
+      {
+        "fromSymbol": "isMatchingOperation",
+        "toSymbol": "isSameTarget",
+        "callExpression": "isSameTarget",
+        "sourcePath": "src/features/pinterest/adapters/pinterestOperations.ts"
+      },
+      {
+        "fromSymbol": "createReceipt",
+        "toSymbol": "text",
+        "callExpression": "text",
+        "sourcePath": "src/features/pinterest/adapters/pinterestResponse.ts"
+      },
+      {
+        "fromSymbol": "createReceipt",
+        "toSymbol": "record",
+        "callExpression": "record",
+        "sourcePath": "src/features/pinterest/adapters/pinterestResponse.ts"
+      },
+      {
+        "fromSymbol": "failure",
+        "toSymbol": "rateLimit",
+        "callExpression": "pinterestResponse.rateLimit",
+        "sourcePath": "src/features/pinterest/adapters/pinterestResponse.ts"
       }
     ],
     "typeReferences": [
@@ -7006,6 +8469,16 @@
         "fromSymbol": "createLinkedinProviderAdapter",
         "toType": "LinkedinProviderAdapterOptions",
         "sourcePath": "src/features/linkedin/adapters/createLinkedinProviderAdapter.ts"
+      },
+      {
+        "fromSymbol": "createPinterestProvider",
+        "toType": "PinterestProvider",
+        "sourcePath": "src/features/pinterest/adapters/createPinterestProvider.ts"
+      },
+      {
+        "fromSymbol": "createPinterestProvider",
+        "toType": "PinterestProviderOptions",
+        "sourcePath": "src/features/pinterest/adapters/createPinterestProvider.ts"
       },
       {
         "fromSymbol": "FacebookGraphRequest",
@@ -7326,6 +8799,126 @@
         "fromSymbol": "LinkedinTransportResponse",
         "toType": "Readonly",
         "sourcePath": "src/types/linkedin.ts"
+      },
+      {
+        "fromSymbol": "PinterestDestination",
+        "toType": "SocialTargetRef",
+        "sourcePath": "src/types/pinterest.ts"
+      },
+      {
+        "fromSymbol": "PinterestMediaResolverPort",
+        "toType": "SocialMediaRef",
+        "sourcePath": "src/types/pinterest.ts"
+      },
+      {
+        "fromSymbol": "PinterestOperationStore",
+        "toType": "Extract",
+        "sourcePath": "src/types/pinterest.ts"
+      },
+      {
+        "fromSymbol": "PinterestOperationStore",
+        "toType": "PinterestOperation",
+        "sourcePath": "src/types/pinterest.ts"
+      },
+      {
+        "fromSymbol": "PinterestOperationStore",
+        "toType": "PinterestOperationClaim",
+        "sourcePath": "src/types/pinterest.ts"
+      },
+      {
+        "fromSymbol": "PinterestOperationStore",
+        "toType": "SocialActionCommand",
+        "sourcePath": "src/types/pinterest.ts"
+      },
+      {
+        "fromSymbol": "PinterestProvider",
+        "toType": "PinterestDestination",
+        "sourcePath": "src/types/pinterest.ts"
+      },
+      {
+        "fromSymbol": "PinterestProvider",
+        "toType": "SocialActionCommand",
+        "sourcePath": "src/types/pinterest.ts"
+      },
+      {
+        "fromSymbol": "PinterestProvider",
+        "toType": "SocialAnalyticsCapability",
+        "sourcePath": "src/types/pinterest.ts"
+      },
+      {
+        "fromSymbol": "PinterestProvider",
+        "toType": "SocialAnalyticsQuery",
+        "sourcePath": "src/types/pinterest.ts"
+      },
+      {
+        "fromSymbol": "PinterestProvider",
+        "toType": "SocialAnalyticsRetrieval",
+        "sourcePath": "src/types/pinterest.ts"
+      },
+      {
+        "fromSymbol": "PinterestProvider",
+        "toType": "SocialProviderCapability",
+        "sourcePath": "src/types/pinterest.ts"
+      },
+      {
+        "fromSymbol": "PinterestProvider",
+        "toType": "SocialProviderExecutionDecision",
+        "sourcePath": "src/types/pinterest.ts"
+      },
+      {
+        "fromSymbol": "PinterestProvider",
+        "toType": "SocialReconciliationDecision",
+        "sourcePath": "src/types/pinterest.ts"
+      },
+      {
+        "fromSymbol": "PinterestProvider",
+        "toType": "SocialTargetRef",
+        "sourcePath": "src/types/pinterest.ts"
+      },
+      {
+        "fromSymbol": "PinterestProviderOptions",
+        "toType": "PinterestAccessTier",
+        "sourcePath": "src/types/pinterest.ts"
+      },
+      {
+        "fromSymbol": "PinterestProviderOptions",
+        "toType": "PinterestMediaResolverPort",
+        "sourcePath": "src/types/pinterest.ts"
+      },
+      {
+        "fromSymbol": "PinterestProviderOptions",
+        "toType": "PinterestOperationStore",
+        "sourcePath": "src/types/pinterest.ts"
+      },
+      {
+        "fromSymbol": "PinterestProviderOptions",
+        "toType": "PinterestTransport",
+        "sourcePath": "src/types/pinterest.ts"
+      },
+      {
+        "fromSymbol": "PinterestTransport",
+        "toType": "PinterestTransportRequest",
+        "sourcePath": "src/types/pinterest.ts"
+      },
+      {
+        "fromSymbol": "PinterestTransport",
+        "toType": "PinterestTransportResponse",
+        "sourcePath": "src/types/pinterest.ts"
+      },
+      {
+        "fromSymbol": "PinterestTransportRequest",
+        "toType": "GET",
+        "sourcePath": "src/types/pinterest.ts"
+      },
+      {
+        "fromSymbol": "PinterestTransportRequest",
+        "toType": "POST",
+        "sourcePath": "src/types/pinterest.ts"
+      },
+      {
+        "fromSymbol": "PinterestTransportRequest",
+        "toType": "Readonly",
+        "sourcePath": "src/types/pinterest.ts"
       },
       {
         "fromSymbol": "SocialActionCommand",

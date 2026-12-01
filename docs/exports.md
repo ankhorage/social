@@ -57,6 +57,20 @@ Creates a versioned LinkedIn adapter with host-owned authentication and durable 
   - options: `LinkedinProviderAdapterOptions`
   - returns: `LinkedinProviderAdapter`
 
+## createPinterestProvider
+
+Kind: `value`
+Module: `src/features/pinterest/adapters/createPinterestProvider.ts`
+Source: `src/features/pinterest/adapters/createPinterestProvider.ts:24:14`
+
+Creates a Pinterest API v5 adapter without implementing OAuth, durable storage, or media upload.
+
+### Signatures
+
+- `(options: PinterestProviderOptions) => PinterestProvider`
+  - options: `PinterestProviderOptions`
+  - returns: `PinterestProvider`
+
 ## executeSocialActionAsync
 
 Kind: `value`
@@ -550,6 +564,163 @@ The redacted portion of a LinkedIn REST response needed by this adapter.
 | body    | property | `unknown`                                       | no       |             |
 | headers | property | `Readonly<Record<string, string \| undefined>>` | yes      |             |
 | status  | property | `number`                                        | yes      |             |
+
+## PinterestAccessTier
+
+Kind: `unknown`
+Module: `src/types/pinterest.ts`
+Source: `src/types/pinterest.ts:82:1`
+
+Pinterest access tiers with deliberately conservative public-publication semantics.
+
+## PinterestDestination
+
+Kind: `type`
+Module: `src/types/pinterest.ts`
+Source: `src/types/pinterest.ts:85:1`
+
+A Pinterest Board or Board Section returned from the authenticated v5 discovery endpoints.
+
+### Members
+
+| Name                         | Kind     | Type                                               | Required | Description |
+| ---------------------------- | -------- | -------------------------------------------------- | -------- | ----------- |
+| eligibleForPublicPublication | property | `boolean`                                          | yes      |             |
+| target                       | property | `SocialTargetRef`                                  | yes      |             |
+| visibility                   | property | `"public" \| "protected" \| "secret" \| "unknown"` | yes      |             |
+
+## PinterestMediaResolverPort
+
+Kind: `type`
+Module: `src/types/pinterest.ts`
+Source: `src/types/pinterest.ts:38:1`
+
+A host-owned mapping from opaque Social media references to Pinterest-supported media sources.
+
+### Members
+
+| Name         | Kind     | Type                                                                                                                                                                                                                  | Required | Description |
+| ------------ | -------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------- | ----------- |
+| resolveAsync | property | `(media: SocialMediaRef) => Promise<{ readonly kind: "image"; readonly url: string; } \| { readonly kind: "video"; readonly mediaId: string; readonly coverImageUrl: string; } \| { readonly kind: "unavailable"; }>` | yes      |             |
+
+## PinterestOperation
+
+Kind: `unknown`
+Module: `src/types/pinterest.ts`
+Source: `src/types/pinterest.ts:49:1`
+
+A durable Pinterest operation whose exact trusted identity prevents receipt cross-contamination.
+
+## PinterestOperationClaim
+
+Kind: `unknown`
+Module: `src/types/pinterest.ts`
+Source: `src/types/pinterest.ts:68:1`
+
+The result of atomically claiming an exact Pinterest operation identity.
+
+## PinterestOperationStore
+
+Kind: `type`
+Module: `src/types/pinterest.ts`
+Source: `src/types/pinterest.ts:73:1`
+
+Persists exact Pinterest operation state before any write and receipt state after known outcomes.
+
+### Members
+
+| Name       | Kind     | Type                                                                                                           | Required | Description |
+| ---------- | -------- | -------------------------------------------------------------------------------------------------------------- | -------- | ----------- |
+| claimAsync | property | `(operation: Extract<PinterestOperation, { readonly state: "started"; }>) => Promise<PinterestOperationClaim>` | yes      |             |
+| getAsync   | property | `(command: SocialActionCommand) => Promise<PinterestOperation \| null>`                                        | yes      |             |
+| saveAsync  | property | `(operation: PinterestOperation) => Promise<void>`                                                             | yes      |             |
+
+## PinterestProvider
+
+Kind: `type`
+Module: `src/types/pinterest.ts`
+Source: `src/types/pinterest.ts:101:1`
+
+A Pinterest adapter composes the existing action and analytics ports with provider discovery.
+
+### Members
+
+| Name                            | Kind     | Type                                                                                                                                                                                                                | Required | Description |
+| ------------------------------- | -------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------- | ----------- |
+| discoverDestinationsAsync       | property | `(input: { readonly accountId: string; readonly authorizationRef: string; }) => Promise<readonly PinterestDestination[]>`                                                                                           | yes      |             |
+| executeAsync                    | property | `(command: SocialActionCommand, authorizationRef: string) => Promise<SocialProviderExecutionDecision>`                                                                                                              | yes      |             |
+| getCapabilitiesAsync            | property | `(query: SocialAnalyticsQuery) => Promise<readonly SocialAnalyticsCapability[]>`                                                                                                                                    | yes      |             |
+| getCapabilityAsync              | property | `(target: SocialTargetRef) => Promise<SocialProviderCapability \| null>`                                                                                                                                            | yes      |             |
+| provider                        | property | `string`                                                                                                                                                                                                            | yes      |             |
+| reconcileAsync                  | property | `(command: SocialActionCommand, authorizationRef: string) => Promise<SocialReconciliationDecision>`                                                                                                                 | yes      |             |
+| retrieveAsync                   | property | `(query: SocialAnalyticsQuery) => Promise<readonly SocialAnalyticsRetrieval[]>`                                                                                                                                     | yes      |             |
+| retrievePinterestAnalyticsAsync | property | `(input: { readonly query: SocialAnalyticsQuery; readonly authorizationRef: string; readonly window: { readonly startedAt: string; readonly endedAt: string; }; }) => Promise<readonly SocialAnalyticsRetrieval[]>` | yes      |             |
+
+## PinterestProviderOptions
+
+Kind: `type`
+Module: `src/types/pinterest.ts`
+Source: `src/types/pinterest.ts:92:1`
+
+Options for a Pinterest v5 provider adapter using host-owned authorization and media boundaries.
+
+### Members
+
+| Name          | Kind     | Type                         | Required | Description |
+| ------------- | -------- | ---------------------------- | -------- | ----------- |
+| accessTier    | property | `PinterestAccessTier`        | yes      |             |
+| mediaResolver | property | `PinterestMediaResolverPort` | yes      |             |
+| now           | property | `() => string`               | yes      |             |
+| operations    | property | `PinterestOperationStore`    | yes      |             |
+| transport     | property | `PinterestTransport`         | yes      |             |
+
+## PinterestTransport
+
+Kind: `type`
+Module: `src/types/pinterest.ts`
+Source: `src/types/pinterest.ts:31:1`
+
+An authenticated transport supplied by the host rather than an OAuth or SDK implementation.
+
+### Members
+
+| Name         | Kind     | Type                                                                          | Required | Description |
+| ------------ | -------- | ----------------------------------------------------------------------------- | -------- | ----------- |
+| requestAsync | property | `(request: PinterestTransportRequest) => Promise<PinterestTransportResponse>` | yes      |             |
+
+## PinterestTransportRequest
+
+Kind: `type`
+Module: `src/types/pinterest.ts`
+Source: `src/types/pinterest.ts:15:1`
+
+A host-authenticated Pinterest API v5 request; credentials and OAuth remain host-owned.
+
+### Members
+
+| Name             | Kind     | Type                                            | Required | Description |
+| ---------------- | -------- | ----------------------------------------------- | -------- | ----------- |
+| authorizationRef | property | `string`                                        | yes      |             |
+| body             | property | `unknown`                                       | no       |             |
+| method           | property | `"GET" \| "POST"`                               | yes      |             |
+| path             | property | `string`                                        | yes      |             |
+| query            | property | `Readonly<Record<string, string>> \| undefined` | no       |             |
+
+## PinterestTransportResponse
+
+Kind: `type`
+Module: `src/types/pinterest.ts`
+Source: `src/types/pinterest.ts:24:1`
+
+The redacted provider response returned by the host-owned Pinterest transport.
+
+### Members
+
+| Name              | Kind     | Type                  | Required | Description |
+| ----------------- | -------- | --------------------- | -------- | ----------- |
+| body              | property | `unknown`             | no       |             |
+| retryAfterSeconds | property | `number \| undefined` | no       |             |
+| status            | property | `number`              | yes      |             |
 
 ## retrieveSocialAnalyticsAsync
 
