@@ -16,6 +16,17 @@ export type {
   FacebookPagesProvider,
   FacebookPagesTransport,
 } from './types/facebookPages.js';
+export { createPinterestProvider } from './features/pinterest/adapters/createPinterestProvider.js';
+export type {
+  PinterestAccessTier,
+  PinterestDestination,
+  PinterestMediaResolverPort,
+  PinterestProvider,
+  PinterestProviderOptions,
+  PinterestTransport,
+  PinterestTransportRequest,
+  PinterestTransportResponse,
+} from './types/pinterest.js';
 export type {
   InstagramProfessionalAccount,
   InstagramProfessionalAccountPort,
