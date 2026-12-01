@@ -78,6 +78,40 @@
     "structuredRows": []
   },
   {
+    "name": "createInstagramProfessionalProvider",
+    "title": null,
+    "description": "Create an Instagram Professional adapter using only trusted host-owned authorization and transport ports.",
+    "isReadme": false,
+    "see": [],
+    "security": [],
+    "kind": "value",
+    "modulePath": "src/features/instagram/adapters/createInstagramProfessionalProvider.ts",
+    "sourceLocation": {
+      "filePath": "src/features/instagram/adapters/createInstagramProfessionalProvider.ts",
+      "line": 10,
+      "column": 14
+    },
+    "exportPaths": ["src/index.ts"],
+    "relatedSymbols": ["InstagramProfessionalProvider", "InstagramProfessionalProviderOptions"],
+    "signatures": [
+      {
+        "label": "(options: InstagramProfessionalProviderOptions) => InstagramProfessionalProvider",
+        "parameters": [
+          {
+            "name": "options",
+            "type": "InstagramProfessionalProviderOptions",
+            "required": true,
+            "description": null
+          }
+        ],
+        "returnType": "InstagramProfessionalProvider",
+        "returnDescription": null
+      }
+    ],
+    "members": [],
+    "structuredRows": []
+  },
+  {
     "name": "executeSocialActionAsync",
     "title": null,
     "description": "Preflight, authorize, reconcile, and execute one provider-neutral social effect.",
@@ -528,6 +562,588 @@
       }
     ],
     "members": [],
+    "structuredRows": []
+  },
+  {
+    "name": "InstagramProfessionalAccount",
+    "title": null,
+    "description": "Provider-verified account facts supplied by the host-owned authorization boundary.",
+    "isReadme": false,
+    "see": [],
+    "security": [],
+    "kind": "type",
+    "modulePath": "src/types/instagramProfessional.ts",
+    "sourceLocation": {
+      "filePath": "src/types/instagramProfessional.ts",
+      "line": 15,
+      "column": 1
+    },
+    "exportPaths": ["src/index.ts"],
+    "relatedSymbols": ["InstagramProfessionalAuthorizationMode"],
+    "signatures": [],
+    "members": [
+      {
+        "name": "accountType",
+        "kind": "property",
+        "type": "\"business\" | \"creator\"",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "authorizationMode",
+        "kind": "property",
+        "type": "InstagramProfessionalAuthorizationMode",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "carouselEnabled",
+        "kind": "property",
+        "type": "boolean",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "carouselVideoEnabled",
+        "kind": "property",
+        "type": "boolean",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "commentsEnabled",
+        "kind": "property",
+        "type": "boolean",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "insightsEnabled",
+        "kind": "property",
+        "type": "boolean",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "instagramAccountId",
+        "kind": "property",
+        "type": "string",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "linkedFacebookPageId",
+        "kind": "property",
+        "type": "string | undefined",
+        "required": false,
+        "description": null
+      }
+    ],
+    "structuredRows": []
+  },
+  {
+    "name": "InstagramProfessionalAccountPort",
+    "title": null,
+    "description": "Resolve the professional account binding without exposing credentials to Social.",
+    "isReadme": false,
+    "see": [],
+    "security": [],
+    "kind": "type",
+    "modulePath": "src/types/instagramProfessional.ts",
+    "sourceLocation": {
+      "filePath": "src/types/instagramProfessional.ts",
+      "line": 27,
+      "column": 1
+    },
+    "exportPaths": ["src/index.ts"],
+    "relatedSymbols": ["InstagramProfessionalAccount", "SocialTargetRef"],
+    "signatures": [],
+    "members": [
+      {
+        "name": "getAccountAsync",
+        "kind": "property",
+        "type": "(target: SocialTargetRef) => Promise<InstagramProfessionalAccount | null>",
+        "required": true,
+        "description": null
+      }
+    ],
+    "structuredRows": []
+  },
+  {
+    "name": "InstagramProfessionalAuthorizationMode",
+    "title": null,
+    "description": "The two separate official grants supported by the Instagram Professional API.",
+    "isReadme": false,
+    "see": [],
+    "security": [],
+    "kind": "unknown",
+    "modulePath": "src/types/instagramProfessional.ts",
+    "sourceLocation": {
+      "filePath": "src/types/instagramProfessional.ts",
+      "line": 12,
+      "column": 1
+    },
+    "exportPaths": ["src/index.ts"],
+    "relatedSymbols": [],
+    "signatures": [],
+    "members": [],
+    "structuredRows": []
+  },
+  {
+    "name": "InstagramProfessionalMediaSource",
+    "title": null,
+    "description": "A resolved, HTTPS-only media source that the host has authorized for one operation.",
+    "isReadme": false,
+    "see": [],
+    "security": [],
+    "kind": "type",
+    "modulePath": "src/types/instagramProfessional.ts",
+    "sourceLocation": {
+      "filePath": "src/types/instagramProfessional.ts",
+      "line": 34,
+      "column": 1
+    },
+    "exportPaths": ["src/index.ts"],
+    "relatedSymbols": [],
+    "signatures": [],
+    "members": [
+      {
+        "name": "mediaId",
+        "kind": "property",
+        "type": "string",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "url",
+        "kind": "property",
+        "type": "string",
+        "required": true,
+        "description": null
+      }
+    ],
+    "structuredRows": []
+  },
+  {
+    "name": "InstagramProfessionalMediaSourcePort",
+    "title": null,
+    "description": "Resolve opaque Social media IDs to provider-acceptable sources without uploading media.",
+    "isReadme": false,
+    "see": [],
+    "security": [],
+    "kind": "type",
+    "modulePath": "src/types/instagramProfessional.ts",
+    "sourceLocation": {
+      "filePath": "src/types/instagramProfessional.ts",
+      "line": 40,
+      "column": 1
+    },
+    "exportPaths": ["src/index.ts"],
+    "relatedSymbols": ["InstagramProfessionalMediaSource", "SocialActionCommand", "SocialMediaRef"],
+    "signatures": [],
+    "members": [
+      {
+        "name": "resolveAsync",
+        "kind": "property",
+        "type": "(command: SocialActionCommand, authorizationRef: string, media: readonly SocialMediaRef[]) => Promise<readonly InstagramProfessionalMediaSource[]>",
+        "required": true,
+        "description": null
+      }
+    ],
+    "structuredRows": []
+  },
+  {
+    "name": "InstagramProfessionalModerationCommand",
+    "title": null,
+    "description": "A moderation command intentionally limited to documented Instagram comment actions.",
+    "isReadme": false,
+    "see": [],
+    "security": [],
+    "kind": "type",
+    "modulePath": "src/types/instagramProfessional.ts",
+    "sourceLocation": {
+      "filePath": "src/types/instagramProfessional.ts",
+      "line": 110,
+      "column": 1
+    },
+    "exportPaths": ["src/index.ts"],
+    "relatedSymbols": ["SocialTargetRef"],
+    "signatures": [],
+    "members": [
+      {
+        "name": "action",
+        "kind": "property",
+        "type": "\"hide\" | \"delete\"",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "actorId",
+        "kind": "property",
+        "type": "string",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "commentId",
+        "kind": "property",
+        "type": "string",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "operationKey",
+        "kind": "property",
+        "type": "string",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "target",
+        "kind": "property",
+        "type": "SocialTargetRef",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "tenantId",
+        "kind": "property",
+        "type": "string",
+        "required": true,
+        "description": null
+      }
+    ],
+    "structuredRows": []
+  },
+  {
+    "name": "InstagramProfessionalOperation",
+    "title": null,
+    "description": "A durable adapter-owned operation stage used to prevent duplicate provider effects.",
+    "isReadme": false,
+    "see": [],
+    "security": [],
+    "kind": "unknown",
+    "modulePath": "src/types/instagramProfessional.ts",
+    "sourceLocation": {
+      "filePath": "src/types/instagramProfessional.ts",
+      "line": 73,
+      "column": 1
+    },
+    "exportPaths": ["src/index.ts"],
+    "relatedSymbols": [],
+    "signatures": [],
+    "members": [],
+    "structuredRows": []
+  },
+  {
+    "name": "InstagramProfessionalOperationStore",
+    "title": null,
+    "description": "Persist and retrieve adapter operation stages using the complete Social command identity.",
+    "isReadme": false,
+    "see": [],
+    "security": [],
+    "kind": "type",
+    "modulePath": "src/types/instagramProfessional.ts",
+    "sourceLocation": {
+      "filePath": "src/types/instagramProfessional.ts",
+      "line": 99,
+      "column": 1
+    },
+    "exportPaths": ["src/index.ts"],
+    "relatedSymbols": ["InstagramProfessionalOperation", "SocialActionCommand"],
+    "signatures": [],
+    "members": [
+      {
+        "name": "claimAsync",
+        "kind": "property",
+        "type": "(operation: InstagramProfessionalOperation) => Promise<InstagramProfessionalOperation | null>",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "getAsync",
+        "kind": "property",
+        "type": "(command: SocialActionCommand) => Promise<InstagramProfessionalOperation | null>",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "saveAsync",
+        "kind": "property",
+        "type": "(operation: InstagramProfessionalOperation) => Promise<void>",
+        "required": true,
+        "description": null
+      }
+    ],
+    "structuredRows": []
+  },
+  {
+    "name": "InstagramProfessionalProvider",
+    "title": null,
+    "description": "The public Instagram adapter combines Social execution with its eligible analytics reader.",
+    "isReadme": false,
+    "see": [],
+    "security": [],
+    "kind": "type",
+    "modulePath": "src/types/instagramProfessional.ts",
+    "sourceLocation": {
+      "filePath": "src/types/instagramProfessional.ts",
+      "line": 120,
+      "column": 1
+    },
+    "exportPaths": ["src/index.ts"],
+    "relatedSymbols": [
+      "InstagramProfessionalModerationCommand",
+      "SocialActionCommand",
+      "SocialAnalyticsCapability",
+      "SocialAnalyticsQuery",
+      "SocialAnalyticsRetrieval",
+      "SocialDiagnostic",
+      "SocialProviderCapability",
+      "SocialProviderExecutionDecision",
+      "SocialReceipt",
+      "SocialReconciliationDecision",
+      "SocialTargetRef"
+    ],
+    "signatures": [],
+    "members": [
+      {
+        "name": "executeAsync",
+        "kind": "property",
+        "type": "(command: SocialActionCommand, authorizationRef: string) => Promise<import(\"./social.js\").SocialProviderExecutionDecision>",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "getCapabilitiesAsync",
+        "kind": "property",
+        "type": "(query: SocialAnalyticsQuery) => Promise<readonly SocialAnalyticsCapability[]>",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "getCapabilityAsync",
+        "kind": "property",
+        "type": "(target: SocialTargetRef) => Promise<import(\"./social.js\").SocialProviderCapability | null>",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "moderateCommentAsync",
+        "kind": "property",
+        "type": "(command: InstagramProfessionalModerationCommand, authorizationRef: string) => Promise<{ readonly receipt?: SocialReceipt; readonly diagnostic?: SocialDiagnostic; }>",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "provider",
+        "kind": "property",
+        "type": "\"instagram\"",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "reconcileAsync",
+        "kind": "property",
+        "type": "(command: SocialActionCommand, authorizationRef: string) => Promise<import(\"./social.js\").SocialReconciliationDecision>",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "retrieveAsync",
+        "kind": "property",
+        "type": "(query: SocialAnalyticsQuery) => Promise<readonly SocialAnalyticsRetrieval[]>",
+        "required": true,
+        "description": null
+      }
+    ],
+    "structuredRows": []
+  },
+  {
+    "name": "InstagramProfessionalProviderOptions",
+    "title": null,
+    "description": "Dependencies deliberately supplied by the trusted host that composes the provider adapter.",
+    "isReadme": false,
+    "see": [],
+    "security": [],
+    "kind": "type",
+    "modulePath": "src/types/instagramProfessional.ts",
+    "sourceLocation": {
+      "filePath": "src/types/instagramProfessional.ts",
+      "line": 132,
+      "column": 1
+    },
+    "exportPaths": ["src/index.ts"],
+    "relatedSymbols": [
+      "InstagramProfessionalAccountPort",
+      "InstagramProfessionalMediaSourcePort",
+      "InstagramProfessionalOperationStore",
+      "InstagramProfessionalTransport"
+    ],
+    "signatures": [],
+    "members": [
+      {
+        "name": "account",
+        "kind": "property",
+        "type": "InstagramProfessionalAccountPort",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "mediaSource",
+        "kind": "property",
+        "type": "InstagramProfessionalMediaSourcePort",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "operations",
+        "kind": "property",
+        "type": "InstagramProfessionalOperationStore",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "transport",
+        "kind": "property",
+        "type": "InstagramProfessionalTransport",
+        "required": true,
+        "description": null
+      }
+    ],
+    "structuredRows": []
+  },
+  {
+    "name": "InstagramProfessionalRequest",
+    "title": null,
+    "description": "One redacted request sent through the host's authenticated Instagram transport.",
+    "isReadme": false,
+    "see": [],
+    "security": [],
+    "kind": "type",
+    "modulePath": "src/types/instagramProfessional.ts",
+    "sourceLocation": {
+      "filePath": "src/types/instagramProfessional.ts",
+      "line": 49,
+      "column": 1
+    },
+    "exportPaths": ["src/index.ts"],
+    "relatedSymbols": ["SocialTargetRef"],
+    "signatures": [],
+    "members": [
+      {
+        "name": "authorizationRef",
+        "kind": "property",
+        "type": "string | undefined",
+        "required": false,
+        "description": null
+      },
+      {
+        "name": "body",
+        "kind": "property",
+        "type": "Readonly<Record<string, string | boolean>> | undefined",
+        "required": false,
+        "description": null
+      },
+      {
+        "name": "method",
+        "kind": "property",
+        "type": "\"GET\" | \"POST\" | \"DELETE\"",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "path",
+        "kind": "property",
+        "type": "string",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "query",
+        "kind": "property",
+        "type": "Readonly<Record<string, string>> | undefined",
+        "required": false,
+        "description": null
+      },
+      {
+        "name": "target",
+        "kind": "property",
+        "type": "SocialTargetRef",
+        "required": true,
+        "description": null
+      }
+    ],
+    "structuredRows": []
+  },
+  {
+    "name": "InstagramProfessionalResponse",
+    "title": null,
+    "description": "The minimal provider response surface required by the adapter.",
+    "isReadme": false,
+    "see": [],
+    "security": [],
+    "kind": "type",
+    "modulePath": "src/types/instagramProfessional.ts",
+    "sourceLocation": {
+      "filePath": "src/types/instagramProfessional.ts",
+      "line": 59,
+      "column": 1
+    },
+    "exportPaths": ["src/index.ts"],
+    "relatedSymbols": [],
+    "signatures": [],
+    "members": [
+      {
+        "name": "body",
+        "kind": "property",
+        "type": "unknown",
+        "required": false,
+        "description": null
+      },
+      {
+        "name": "headers",
+        "kind": "property",
+        "type": "Readonly<Record<string, string | undefined>> | undefined",
+        "required": false,
+        "description": null
+      },
+      {
+        "name": "status",
+        "kind": "property",
+        "type": "number",
+        "required": true,
+        "description": null
+      }
+    ],
+    "structuredRows": []
+  },
+  {
+    "name": "InstagramProfessionalTransport",
+    "title": null,
+    "description": "An injected authenticated transport; it owns credentials, base hosts, and network I/O.",
+    "isReadme": false,
+    "see": [],
+    "security": [],
+    "kind": "type",
+    "modulePath": "src/types/instagramProfessional.ts",
+    "sourceLocation": {
+      "filePath": "src/types/instagramProfessional.ts",
+      "line": 66,
+      "column": 1
+    },
+    "exportPaths": ["src/index.ts"],
+    "relatedSymbols": ["InstagramProfessionalRequest", "InstagramProfessionalResponse"],
+    "signatures": [],
+    "members": [
+      {
+        "name": "requestAsync",
+        "kind": "property",
+        "type": "(request: InstagramProfessionalRequest) => Promise<InstagramProfessionalResponse>",
+        "required": true,
+        "description": null
+      }
+    ],
     "structuredRows": []
   },
   {

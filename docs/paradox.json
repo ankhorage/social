@@ -18,7 +18,7 @@
     {
       "id": "npm",
       "label": "npm",
-      "value": "v0.4.0",
+      "value": "v0.5.0",
       "color": "cb3837"
     },
     {
@@ -168,12 +168,76 @@
       "exports": ["isFacebookPageTarget"]
     },
     {
+      "path": "src/features/instagram/adapters/createInstagramProfessionalProvider.test.ts",
+      "isEntrypoint": false,
+      "dependencies": ["src/index.ts"],
+      "exports": []
+    },
+    {
+      "path": "src/features/instagram/adapters/createInstagramProfessionalProvider.ts",
+      "isEntrypoint": false,
+      "dependencies": [
+        "src/features/instagram/adapters/instagramProfessionalAccount.ts",
+        "src/features/instagram/adapters/instagramProfessionalAnalytics.ts",
+        "src/features/instagram/adapters/instagramProfessionalOperations.ts",
+        "src/types/instagramProfessional.ts"
+      ],
+      "exports": ["createInstagramProfessionalProvider"]
+    },
+    {
+      "path": "src/features/instagram/adapters/instagramProfessionalAccount.ts",
+      "isEntrypoint": false,
+      "dependencies": ["src/types/instagramProfessional.ts", "src/types/social.ts"],
+      "exports": ["instagramProfessionalAccount"]
+    },
+    {
+      "path": "src/features/instagram/adapters/instagramProfessionalAnalytics.ts",
+      "isEntrypoint": false,
+      "dependencies": [
+        "src/features/instagram/adapters/instagramProfessionalAccount.ts",
+        "src/features/instagram/adapters/instagramProfessionalResponse.ts",
+        "src/types/instagramProfessional.ts",
+        "src/types/social.ts",
+        "src/types/socialAnalytics.ts"
+      ],
+      "exports": ["instagramProfessionalAnalytics"]
+    },
+    {
+      "path": "src/features/instagram/adapters/instagramProfessionalOperations.ts",
+      "isEntrypoint": false,
+      "dependencies": [
+        "src/features/instagram/adapters/instagramProfessionalAccount.ts",
+        "src/features/instagram/adapters/instagramProfessionalPublishing.ts",
+        "src/features/instagram/adapters/instagramProfessionalResponse.ts",
+        "src/types/instagramProfessional.ts",
+        "src/types/social.ts"
+      ],
+      "exports": ["instagramProfessionalOperations"]
+    },
+    {
+      "path": "src/features/instagram/adapters/instagramProfessionalPublishing.ts",
+      "isEntrypoint": false,
+      "dependencies": [
+        "src/features/instagram/adapters/instagramProfessionalResponse.ts",
+        "src/types/instagramProfessional.ts",
+        "src/types/social.ts"
+      ],
+      "exports": ["instagramProfessionalPublishing"]
+    },
+    {
+      "path": "src/features/instagram/adapters/instagramProfessionalResponse.ts",
+      "isEntrypoint": false,
+      "dependencies": ["src/types/instagramProfessional.ts", "src/types/social.ts"],
+      "exports": ["instagramProfessionalResponse"]
+    },
+    {
       "path": "src/index.ts",
       "isEntrypoint": true,
       "dependencies": [],
       "exports": [
         "areSocialAnalyticsObservationsComparable",
         "createFacebookPagesProvider",
+        "createInstagramProfessionalProvider",
         "executeSocialActionAsync",
         "FacebookGraphRequest",
         "FacebookGraphResponse",
@@ -184,6 +248,19 @@
         "FacebookPagesProvider",
         "FacebookPagesTransport",
         "getSocialAnalyticsCapabilitiesAsync",
+        "InstagramProfessionalAccount",
+        "InstagramProfessionalAccountPort",
+        "InstagramProfessionalAuthorizationMode",
+        "InstagramProfessionalMediaSource",
+        "InstagramProfessionalMediaSourcePort",
+        "InstagramProfessionalModerationCommand",
+        "InstagramProfessionalOperation",
+        "InstagramProfessionalOperationStore",
+        "InstagramProfessionalProvider",
+        "InstagramProfessionalProviderOptions",
+        "InstagramProfessionalRequest",
+        "InstagramProfessionalResponse",
+        "InstagramProfessionalTransport",
         "retrieveSocialAnalyticsAsync",
         "SocialAction",
         "SocialActionCapability",
@@ -230,6 +307,26 @@
         "FacebookPagesOperationStore",
         "FacebookPagesProvider",
         "FacebookPagesTransport"
+      ]
+    },
+    {
+      "path": "src/types/instagramProfessional.ts",
+      "isEntrypoint": false,
+      "dependencies": ["src/types/social.ts", "src/types/socialAnalytics.ts"],
+      "exports": [
+        "InstagramProfessionalAccount",
+        "InstagramProfessionalAccountPort",
+        "InstagramProfessionalAuthorizationMode",
+        "InstagramProfessionalMediaSource",
+        "InstagramProfessionalMediaSourcePort",
+        "InstagramProfessionalModerationCommand",
+        "InstagramProfessionalOperation",
+        "InstagramProfessionalOperationStore",
+        "InstagramProfessionalProvider",
+        "InstagramProfessionalProviderOptions",
+        "InstagramProfessionalRequest",
+        "InstagramProfessionalResponse",
+        "InstagramProfessionalTransport"
       ]
     },
     {
@@ -350,6 +447,40 @@
             }
           ],
           "returnType": "FacebookPagesProvider",
+          "returnDescription": null
+        }
+      ],
+      "members": [],
+      "structuredRows": []
+    },
+    {
+      "name": "createInstagramProfessionalProvider",
+      "title": null,
+      "description": "Create an Instagram Professional adapter using only trusted host-owned authorization and transport ports.",
+      "isReadme": false,
+      "see": [],
+      "security": [],
+      "kind": "value",
+      "modulePath": "src/features/instagram/adapters/createInstagramProfessionalProvider.ts",
+      "sourceLocation": {
+        "filePath": "src/features/instagram/adapters/createInstagramProfessionalProvider.ts",
+        "line": 10,
+        "column": 14
+      },
+      "exportPaths": ["src/index.ts"],
+      "relatedSymbols": ["InstagramProfessionalProvider", "InstagramProfessionalProviderOptions"],
+      "signatures": [
+        {
+          "label": "(options: InstagramProfessionalProviderOptions) => InstagramProfessionalProvider",
+          "parameters": [
+            {
+              "name": "options",
+              "type": "InstagramProfessionalProviderOptions",
+              "required": true,
+              "description": null
+            }
+          ],
+          "returnType": "InstagramProfessionalProvider",
           "returnDescription": null
         }
       ],
@@ -811,6 +942,592 @@
         }
       ],
       "members": [],
+      "structuredRows": []
+    },
+    {
+      "name": "InstagramProfessionalAccount",
+      "title": null,
+      "description": "Provider-verified account facts supplied by the host-owned authorization boundary.",
+      "isReadme": false,
+      "see": [],
+      "security": [],
+      "kind": "type",
+      "modulePath": "src/types/instagramProfessional.ts",
+      "sourceLocation": {
+        "filePath": "src/types/instagramProfessional.ts",
+        "line": 15,
+        "column": 1
+      },
+      "exportPaths": ["src/index.ts"],
+      "relatedSymbols": ["InstagramProfessionalAuthorizationMode"],
+      "signatures": [],
+      "members": [
+        {
+          "name": "accountType",
+          "kind": "property",
+          "type": "\"business\" | \"creator\"",
+          "required": true,
+          "description": null
+        },
+        {
+          "name": "authorizationMode",
+          "kind": "property",
+          "type": "InstagramProfessionalAuthorizationMode",
+          "required": true,
+          "description": null
+        },
+        {
+          "name": "carouselEnabled",
+          "kind": "property",
+          "type": "boolean",
+          "required": true,
+          "description": null
+        },
+        {
+          "name": "carouselVideoEnabled",
+          "kind": "property",
+          "type": "boolean",
+          "required": true,
+          "description": null
+        },
+        {
+          "name": "commentsEnabled",
+          "kind": "property",
+          "type": "boolean",
+          "required": true,
+          "description": null
+        },
+        {
+          "name": "insightsEnabled",
+          "kind": "property",
+          "type": "boolean",
+          "required": true,
+          "description": null
+        },
+        {
+          "name": "instagramAccountId",
+          "kind": "property",
+          "type": "string",
+          "required": true,
+          "description": null
+        },
+        {
+          "name": "linkedFacebookPageId",
+          "kind": "property",
+          "type": "string | undefined",
+          "required": false,
+          "description": null
+        }
+      ],
+      "structuredRows": []
+    },
+    {
+      "name": "InstagramProfessionalAccountPort",
+      "title": null,
+      "description": "Resolve the professional account binding without exposing credentials to Social.",
+      "isReadme": false,
+      "see": [],
+      "security": [],
+      "kind": "type",
+      "modulePath": "src/types/instagramProfessional.ts",
+      "sourceLocation": {
+        "filePath": "src/types/instagramProfessional.ts",
+        "line": 27,
+        "column": 1
+      },
+      "exportPaths": ["src/index.ts"],
+      "relatedSymbols": ["InstagramProfessionalAccount", "SocialTargetRef"],
+      "signatures": [],
+      "members": [
+        {
+          "name": "getAccountAsync",
+          "kind": "property",
+          "type": "(target: SocialTargetRef) => Promise<InstagramProfessionalAccount | null>",
+          "required": true,
+          "description": null
+        }
+      ],
+      "structuredRows": []
+    },
+    {
+      "name": "InstagramProfessionalAuthorizationMode",
+      "title": null,
+      "description": "The two separate official grants supported by the Instagram Professional API.",
+      "isReadme": false,
+      "see": [],
+      "security": [],
+      "kind": "unknown",
+      "modulePath": "src/types/instagramProfessional.ts",
+      "sourceLocation": {
+        "filePath": "src/types/instagramProfessional.ts",
+        "line": 12,
+        "column": 1
+      },
+      "exportPaths": ["src/index.ts"],
+      "relatedSymbols": [],
+      "signatures": [],
+      "members": [],
+      "structuredRows": []
+    },
+    {
+      "name": "InstagramProfessionalMediaSource",
+      "title": null,
+      "description": "A resolved, HTTPS-only media source that the host has authorized for one operation.",
+      "isReadme": false,
+      "see": [],
+      "security": [],
+      "kind": "type",
+      "modulePath": "src/types/instagramProfessional.ts",
+      "sourceLocation": {
+        "filePath": "src/types/instagramProfessional.ts",
+        "line": 34,
+        "column": 1
+      },
+      "exportPaths": ["src/index.ts"],
+      "relatedSymbols": [],
+      "signatures": [],
+      "members": [
+        {
+          "name": "mediaId",
+          "kind": "property",
+          "type": "string",
+          "required": true,
+          "description": null
+        },
+        {
+          "name": "url",
+          "kind": "property",
+          "type": "string",
+          "required": true,
+          "description": null
+        }
+      ],
+      "structuredRows": []
+    },
+    {
+      "name": "InstagramProfessionalMediaSourcePort",
+      "title": null,
+      "description": "Resolve opaque Social media IDs to provider-acceptable sources without uploading media.",
+      "isReadme": false,
+      "see": [],
+      "security": [],
+      "kind": "type",
+      "modulePath": "src/types/instagramProfessional.ts",
+      "sourceLocation": {
+        "filePath": "src/types/instagramProfessional.ts",
+        "line": 40,
+        "column": 1
+      },
+      "exportPaths": ["src/index.ts"],
+      "relatedSymbols": [
+        "InstagramProfessionalMediaSource",
+        "SocialActionCommand",
+        "SocialMediaRef"
+      ],
+      "signatures": [],
+      "members": [
+        {
+          "name": "resolveAsync",
+          "kind": "property",
+          "type": "(command: SocialActionCommand, authorizationRef: string, media: readonly SocialMediaRef[]) => Promise<readonly InstagramProfessionalMediaSource[]>",
+          "required": true,
+          "description": null
+        }
+      ],
+      "structuredRows": []
+    },
+    {
+      "name": "InstagramProfessionalModerationCommand",
+      "title": null,
+      "description": "A moderation command intentionally limited to documented Instagram comment actions.",
+      "isReadme": false,
+      "see": [],
+      "security": [],
+      "kind": "type",
+      "modulePath": "src/types/instagramProfessional.ts",
+      "sourceLocation": {
+        "filePath": "src/types/instagramProfessional.ts",
+        "line": 110,
+        "column": 1
+      },
+      "exportPaths": ["src/index.ts"],
+      "relatedSymbols": ["SocialTargetRef"],
+      "signatures": [],
+      "members": [
+        {
+          "name": "action",
+          "kind": "property",
+          "type": "\"hide\" | \"delete\"",
+          "required": true,
+          "description": null
+        },
+        {
+          "name": "actorId",
+          "kind": "property",
+          "type": "string",
+          "required": true,
+          "description": null
+        },
+        {
+          "name": "commentId",
+          "kind": "property",
+          "type": "string",
+          "required": true,
+          "description": null
+        },
+        {
+          "name": "operationKey",
+          "kind": "property",
+          "type": "string",
+          "required": true,
+          "description": null
+        },
+        {
+          "name": "target",
+          "kind": "property",
+          "type": "SocialTargetRef",
+          "required": true,
+          "description": null
+        },
+        {
+          "name": "tenantId",
+          "kind": "property",
+          "type": "string",
+          "required": true,
+          "description": null
+        }
+      ],
+      "structuredRows": []
+    },
+    {
+      "name": "InstagramProfessionalOperation",
+      "title": null,
+      "description": "A durable adapter-owned operation stage used to prevent duplicate provider effects.",
+      "isReadme": false,
+      "see": [],
+      "security": [],
+      "kind": "unknown",
+      "modulePath": "src/types/instagramProfessional.ts",
+      "sourceLocation": {
+        "filePath": "src/types/instagramProfessional.ts",
+        "line": 73,
+        "column": 1
+      },
+      "exportPaths": ["src/index.ts"],
+      "relatedSymbols": [],
+      "signatures": [],
+      "members": [],
+      "structuredRows": []
+    },
+    {
+      "name": "InstagramProfessionalOperationStore",
+      "title": null,
+      "description": "Persist and retrieve adapter operation stages using the complete Social command identity.",
+      "isReadme": false,
+      "see": [],
+      "security": [],
+      "kind": "type",
+      "modulePath": "src/types/instagramProfessional.ts",
+      "sourceLocation": {
+        "filePath": "src/types/instagramProfessional.ts",
+        "line": 99,
+        "column": 1
+      },
+      "exportPaths": ["src/index.ts"],
+      "relatedSymbols": ["InstagramProfessionalOperation", "SocialActionCommand"],
+      "signatures": [],
+      "members": [
+        {
+          "name": "claimAsync",
+          "kind": "property",
+          "type": "(operation: InstagramProfessionalOperation) => Promise<InstagramProfessionalOperation | null>",
+          "required": true,
+          "description": null
+        },
+        {
+          "name": "getAsync",
+          "kind": "property",
+          "type": "(command: SocialActionCommand) => Promise<InstagramProfessionalOperation | null>",
+          "required": true,
+          "description": null
+        },
+        {
+          "name": "saveAsync",
+          "kind": "property",
+          "type": "(operation: InstagramProfessionalOperation) => Promise<void>",
+          "required": true,
+          "description": null
+        }
+      ],
+      "structuredRows": []
+    },
+    {
+      "name": "InstagramProfessionalProvider",
+      "title": null,
+      "description": "The public Instagram adapter combines Social execution with its eligible analytics reader.",
+      "isReadme": false,
+      "see": [],
+      "security": [],
+      "kind": "type",
+      "modulePath": "src/types/instagramProfessional.ts",
+      "sourceLocation": {
+        "filePath": "src/types/instagramProfessional.ts",
+        "line": 120,
+        "column": 1
+      },
+      "exportPaths": ["src/index.ts"],
+      "relatedSymbols": [
+        "InstagramProfessionalModerationCommand",
+        "SocialActionCommand",
+        "SocialAnalyticsCapability",
+        "SocialAnalyticsQuery",
+        "SocialAnalyticsRetrieval",
+        "SocialDiagnostic",
+        "SocialProviderCapability",
+        "SocialProviderExecutionDecision",
+        "SocialReceipt",
+        "SocialReconciliationDecision",
+        "SocialTargetRef"
+      ],
+      "signatures": [],
+      "members": [
+        {
+          "name": "executeAsync",
+          "kind": "property",
+          "type": "(command: SocialActionCommand, authorizationRef: string) => Promise<import(\"./social.js\").SocialProviderExecutionDecision>",
+          "required": true,
+          "description": null
+        },
+        {
+          "name": "getCapabilitiesAsync",
+          "kind": "property",
+          "type": "(query: SocialAnalyticsQuery) => Promise<readonly SocialAnalyticsCapability[]>",
+          "required": true,
+          "description": null
+        },
+        {
+          "name": "getCapabilityAsync",
+          "kind": "property",
+          "type": "(target: SocialTargetRef) => Promise<import(\"./social.js\").SocialProviderCapability | null>",
+          "required": true,
+          "description": null
+        },
+        {
+          "name": "moderateCommentAsync",
+          "kind": "property",
+          "type": "(command: InstagramProfessionalModerationCommand, authorizationRef: string) => Promise<{ readonly receipt?: SocialReceipt; readonly diagnostic?: SocialDiagnostic; }>",
+          "required": true,
+          "description": null
+        },
+        {
+          "name": "provider",
+          "kind": "property",
+          "type": "\"instagram\"",
+          "required": true,
+          "description": null
+        },
+        {
+          "name": "reconcileAsync",
+          "kind": "property",
+          "type": "(command: SocialActionCommand, authorizationRef: string) => Promise<import(\"./social.js\").SocialReconciliationDecision>",
+          "required": true,
+          "description": null
+        },
+        {
+          "name": "retrieveAsync",
+          "kind": "property",
+          "type": "(query: SocialAnalyticsQuery) => Promise<readonly SocialAnalyticsRetrieval[]>",
+          "required": true,
+          "description": null
+        }
+      ],
+      "structuredRows": []
+    },
+    {
+      "name": "InstagramProfessionalProviderOptions",
+      "title": null,
+      "description": "Dependencies deliberately supplied by the trusted host that composes the provider adapter.",
+      "isReadme": false,
+      "see": [],
+      "security": [],
+      "kind": "type",
+      "modulePath": "src/types/instagramProfessional.ts",
+      "sourceLocation": {
+        "filePath": "src/types/instagramProfessional.ts",
+        "line": 132,
+        "column": 1
+      },
+      "exportPaths": ["src/index.ts"],
+      "relatedSymbols": [
+        "InstagramProfessionalAccountPort",
+        "InstagramProfessionalMediaSourcePort",
+        "InstagramProfessionalOperationStore",
+        "InstagramProfessionalTransport"
+      ],
+      "signatures": [],
+      "members": [
+        {
+          "name": "account",
+          "kind": "property",
+          "type": "InstagramProfessionalAccountPort",
+          "required": true,
+          "description": null
+        },
+        {
+          "name": "mediaSource",
+          "kind": "property",
+          "type": "InstagramProfessionalMediaSourcePort",
+          "required": true,
+          "description": null
+        },
+        {
+          "name": "operations",
+          "kind": "property",
+          "type": "InstagramProfessionalOperationStore",
+          "required": true,
+          "description": null
+        },
+        {
+          "name": "transport",
+          "kind": "property",
+          "type": "InstagramProfessionalTransport",
+          "required": true,
+          "description": null
+        }
+      ],
+      "structuredRows": []
+    },
+    {
+      "name": "InstagramProfessionalRequest",
+      "title": null,
+      "description": "One redacted request sent through the host's authenticated Instagram transport.",
+      "isReadme": false,
+      "see": [],
+      "security": [],
+      "kind": "type",
+      "modulePath": "src/types/instagramProfessional.ts",
+      "sourceLocation": {
+        "filePath": "src/types/instagramProfessional.ts",
+        "line": 49,
+        "column": 1
+      },
+      "exportPaths": ["src/index.ts"],
+      "relatedSymbols": ["SocialTargetRef"],
+      "signatures": [],
+      "members": [
+        {
+          "name": "authorizationRef",
+          "kind": "property",
+          "type": "string | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "body",
+          "kind": "property",
+          "type": "Readonly<Record<string, string | boolean>> | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "method",
+          "kind": "property",
+          "type": "\"GET\" | \"POST\" | \"DELETE\"",
+          "required": true,
+          "description": null
+        },
+        {
+          "name": "path",
+          "kind": "property",
+          "type": "string",
+          "required": true,
+          "description": null
+        },
+        {
+          "name": "query",
+          "kind": "property",
+          "type": "Readonly<Record<string, string>> | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "target",
+          "kind": "property",
+          "type": "SocialTargetRef",
+          "required": true,
+          "description": null
+        }
+      ],
+      "structuredRows": []
+    },
+    {
+      "name": "InstagramProfessionalResponse",
+      "title": null,
+      "description": "The minimal provider response surface required by the adapter.",
+      "isReadme": false,
+      "see": [],
+      "security": [],
+      "kind": "type",
+      "modulePath": "src/types/instagramProfessional.ts",
+      "sourceLocation": {
+        "filePath": "src/types/instagramProfessional.ts",
+        "line": 59,
+        "column": 1
+      },
+      "exportPaths": ["src/index.ts"],
+      "relatedSymbols": [],
+      "signatures": [],
+      "members": [
+        {
+          "name": "body",
+          "kind": "property",
+          "type": "unknown",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "headers",
+          "kind": "property",
+          "type": "Readonly<Record<string, string | undefined>> | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "status",
+          "kind": "property",
+          "type": "number",
+          "required": true,
+          "description": null
+        }
+      ],
+      "structuredRows": []
+    },
+    {
+      "name": "InstagramProfessionalTransport",
+      "title": null,
+      "description": "An injected authenticated transport; it owns credentials, base hosts, and network I/O.",
+      "isReadme": false,
+      "see": [],
+      "security": [],
+      "kind": "type",
+      "modulePath": "src/types/instagramProfessional.ts",
+      "sourceLocation": {
+        "filePath": "src/types/instagramProfessional.ts",
+        "line": 66,
+        "column": 1
+      },
+      "exportPaths": ["src/index.ts"],
+      "relatedSymbols": ["InstagramProfessionalRequest", "InstagramProfessionalResponse"],
+      "signatures": [],
+      "members": [
+        {
+          "name": "requestAsync",
+          "kind": "property",
+          "type": "(request: InstagramProfessionalRequest) => Promise<InstagramProfessionalResponse>",
+          "required": true,
+          "description": null
+        }
+      ],
       "structuredRows": []
     },
     {
@@ -2640,6 +3357,446 @@
         "line": 4,
         "column": 14
       }
+    },
+    {
+      "name": "createProvider",
+      "description": "Create a provider fixture with a host-owned account binding and deterministic no-network transport.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/instagram/adapters/createInstagramProfessionalProvider.test.ts",
+        "line": 212,
+        "column": 1
+      }
+    },
+    {
+      "name": "createProviderFixture",
+      "description": "Create a complete adapter fixture that models only injected trusted boundaries.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/instagram/adapters/createInstagramProfessionalProvider.test.ts",
+        "line": 222,
+        "column": 1
+      }
+    },
+    {
+      "name": "createFixture",
+      "description": "Compose deterministic host-owned fixture ports around the requested operation storage state.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/instagram/adapters/createInstagramProfessionalProvider.test.ts",
+        "line": 249,
+        "column": 1
+      }
+    },
+    {
+      "name": "isOperation",
+      "description": "Identify the union member that represents a persisted adapter operation.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/instagram/adapters/createInstagramProfessionalProvider.test.ts",
+        "line": 299,
+        "column": 1
+      }
+    },
+    {
+      "name": "createInstagramProfessionalProvider",
+      "description": "Create an Instagram Professional adapter using only trusted host-owned authorization and transport ports.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/instagram/adapters/createInstagramProfessionalProvider.ts",
+        "line": 10,
+        "column": 14
+      }
+    },
+    {
+      "name": "createCapability",
+      "description": "Create the provider capability matrix for one eligible professional account and its exact login mode.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/instagram/adapters/instagramProfessionalAccount.ts",
+        "line": 40,
+        "column": 7
+      }
+    },
+    {
+      "name": "isEligibleTarget",
+      "description": "Validate the professional account and exact Instagram destination binding, including Facebook Login's Page requirement.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/instagram/adapters/instagramProfessionalAccount.ts",
+        "line": 69,
+        "column": 7
+      }
+    },
+    {
+      "name": "isSupportedAction",
+      "description": "Restrict the adapter to Instagram publishing and supported comment operations.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/instagram/adapters/instagramProfessionalAccount.ts",
+        "line": 83,
+        "column": 7
+      }
+    },
+    {
+      "name": "hasEligibleMedia",
+      "description": "Enforce documented image, Reel, carousel-count, and carousel-video eligibility before transport use.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/instagram/adapters/instagramProfessionalAccount.ts",
+        "line": 93,
+        "column": 7
+      }
+    },
+    {
+      "name": "publishingScopes",
+      "description": "Return the documented scopes for the selected, non-interchangeable login mode.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/instagram/adapters/instagramProfessionalAccount.ts",
+        "line": 115,
+        "column": 7
+      }
+    },
+    {
+      "name": "commentScopes",
+      "description": "Return comment scopes for the selected, non-interchangeable login mode.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/instagram/adapters/instagramProfessionalAccount.ts",
+        "line": 121,
+        "column": 7
+      }
+    },
+    {
+      "name": "hasText",
+      "description": "Accept only non-blank textual identifiers and values.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/instagram/adapters/instagramProfessionalAccount.ts",
+        "line": 127,
+        "column": 7
+      }
+    },
+    {
+      "name": "analyticsTarget",
+      "description": "Preserve the Social target shape when analytics deliberately contains no actor or credential data.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/instagram/adapters/instagramProfessionalAnalytics.ts",
+        "line": 57,
+        "column": 7
+      }
+    },
+    {
+      "name": "unavailableMetrics",
+      "description": "Return stable unavailable analytics responses rather than exposing provider response bodies.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/instagram/adapters/instagramProfessionalAnalytics.ts",
+        "line": 66,
+        "column": 7
+      }
+    },
+    {
+      "name": "executeCommentAsync",
+      "description": "Create one documented comment or reply; unsupported reactions and reposts never reach Instagram.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/instagram/adapters/instagramProfessionalOperations.ts",
+        "line": 117,
+        "column": 7
+      }
+    },
+    {
+      "name": "claimCommentAsync",
+      "description": "Atomically retain the exact comment operation before its first provider mutation.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/instagram/adapters/instagramProfessionalOperations.ts",
+        "line": 150,
+        "column": 7
+      }
+    },
+    {
+      "name": "storedCommentDecision",
+      "description": "Refuse a second comment mutation unless the retained operation proves its exact completed receipt.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/instagram/adapters/instagramProfessionalOperations.ts",
+        "line": 177,
+        "column": 7
+      }
+    },
+    {
+      "name": "getContainerStatusAsync",
+      "description": "Request the documented container status endpoint and return only a redacted lifecycle value.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/instagram/adapters/instagramProfessionalOperations.ts",
+        "line": 189,
+        "column": 7
+      }
+    },
+    {
+      "name": "isMatchingOperation",
+      "description": "Ensure a stored stage cannot be reused across tenant, actor, target, operation, or authorization boundaries.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/instagram/adapters/instagramProfessionalOperations.ts",
+        "line": 208,
+        "column": 7
+      }
+    },
+    {
+      "name": "isSameTarget",
+      "description": "Compare every target component before accepting a persisted operation stage.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/instagram/adapters/instagramProfessionalOperations.ts",
+        "line": 220,
+        "column": 7
+      }
+    },
+    {
+      "name": "createModerationReceipt",
+      "description": "Construct a moderation receipt without exposing provider response bodies.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/instagram/adapters/instagramProfessionalOperations.ts",
+        "line": 228,
+        "column": 7
+      }
+    },
+    {
+      "name": "hasText",
+      "description": "Accept only non-blank textual identifiers and values.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/instagram/adapters/instagramProfessionalOperations.ts",
+        "line": 242,
+        "column": 7
+      }
+    },
+    {
+      "name": "publishFinishedContainerAsync",
+      "description": "Publish only after the saved container reaches its documented finished status.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/instagram/adapters/instagramProfessionalPublishing.ts",
+        "line": 43,
+        "column": 7
+      }
+    },
+    {
+      "name": "getOrCreateContainerAsync",
+      "description": "Create or resume a container while recording every carousel child before the next effect.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/instagram/adapters/instagramProfessionalPublishing.ts",
+        "line": 87,
+        "column": 7
+      }
+    },
+    {
+      "name": "createCarouselChildrenAsync",
+      "description": "Persist each carousel child container ID so a recovery never recreates a completed child.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/instagram/adapters/instagramProfessionalPublishing.ts",
+        "line": 135,
+        "column": 7
+      }
+    },
+    {
+      "name": "createContainerBody",
+      "description": "Produce the official container payload without accepting unsupported text-only or mixed carousel media.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/instagram/adapters/instagramProfessionalPublishing.ts",
+        "line": 176,
+        "column": 7
+      }
+    },
+    {
+      "name": "getContainerStatusAsync",
+      "description": "Request the documented container status endpoint and return only a redacted lifecycle value.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/instagram/adapters/instagramProfessionalPublishing.ts",
+        "line": 208,
+        "column": 7
+      }
+    },
+    {
+      "name": "hasMatchingHttpsSources",
+      "description": "Ensure each opaque media ID resolved to exactly one HTTPS source in the requested order.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/instagram/adapters/instagramProfessionalPublishing.ts",
+        "line": 227,
+        "column": 7
+      }
+    },
+    {
+      "name": "isMatchingHttpsSource",
+      "description": "Match one requested opaque media ID to its same-position HTTPS provider source.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/instagram/adapters/instagramProfessionalPublishing.ts",
+        "line": 235,
+        "column": 7
+      }
+    },
+    {
+      "name": "isHttpsUrl",
+      "description": "Accept only absolute HTTPS media URLs; media preflight owns all other source validation.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/instagram/adapters/instagramProfessionalPublishing.ts",
+        "line": 241,
+        "column": 7
+      }
+    },
+    {
+      "name": "getIdentifier",
+      "description": "Extract one string field from an opaque provider JSON response.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/instagram/adapters/instagramProfessionalResponse.ts",
+        "line": 34,
+        "column": 7
+      }
+    },
+    {
+      "name": "asRecord",
+      "description": "Narrow opaque provider data to a record before reading documented response fields.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/instagram/adapters/instagramProfessionalResponse.ts",
+        "line": 41,
+        "column": 7
+      }
+    },
+    {
+      "name": "createReceipt",
+      "description": "Build an exact operation-bound receipt after a provider returns a stable resource identifier.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/instagram/adapters/instagramProfessionalResponse.ts",
+        "line": 47,
+        "column": 7
+      }
+    },
+    {
+      "name": "mapResponse",
+      "description": "Translate provider HTTP outcomes to Social's typed, redacted failure vocabulary.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/instagram/adapters/instagramProfessionalResponse.ts",
+        "line": 62,
+        "column": 7
+      }
+    },
+    {
+      "name": "ambiguous",
+      "description": "Map a stored or remote uncertainty to a retry-safe, no-second-effect decision.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/instagram/adapters/instagramProfessionalResponse.ts",
+        "line": 75,
+        "column": 7
+      }
+    },
+    {
+      "name": "failed",
+      "description": "Map a redacted provider failure without returning response text, credentials, or raw errors.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/instagram/adapters/instagramProfessionalResponse.ts",
+        "line": 83,
+        "column": 7
+      }
+    },
+    {
+      "name": "unsupported",
+      "description": "Return the standard unsupported result without invoking an unapproved provider endpoint.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/instagram/adapters/instagramProfessionalResponse.ts",
+        "line": 91,
+        "column": 7
+      }
+    },
+    {
+      "name": "containerDiagnostic",
+      "description": "Convert a container lifecycle value to a stable diagnostic code.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/instagram/adapters/instagramProfessionalResponse.ts",
+        "line": 94,
+        "column": 7
+      }
+    },
+    {
+      "name": "diagnosticCode",
+      "description": "Construct a redacted provider code from the HTTP status only.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/instagram/adapters/instagramProfessionalResponse.ts",
+        "line": 97,
+        "column": 7
+      }
+    },
+    {
+      "name": "retryAfter",
+      "description": "Respect a numeric Retry-After response header when Meta provides one.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/instagram/adapters/instagramProfessionalResponse.ts",
+        "line": 101,
+        "column": 7
+      }
     }
   ],
   "sequenceScenarios": [
@@ -2657,6 +3814,14 @@
       "sourcePath": "src/features/facebookPages/adapters/createFacebookPagesProvider.ts",
       "symbolName": "createFacebookPagesProvider",
       "description": "Creates a Facebook Pages-only Graph adapter with host-owned authentication and durable receipts.",
+      "isReadme": false
+    },
+    {
+      "kind": "export",
+      "name": "createInstagramProfessionalProvider",
+      "sourcePath": "src/features/instagram/adapters/createInstagramProfessionalProvider.ts",
+      "symbolName": "createInstagramProfessionalProvider",
+      "description": "Create an Instagram Professional adapter using only trusted host-owned authorization and transport ports.",
       "isReadme": false
     },
     {
@@ -2713,11 +3878,21 @@
       },
       {
         "fromPath": "src/index.ts",
+        "toPath": "src/features/instagram/adapters/createInstagramProfessionalProvider.ts",
+        "sourcePath": "src/index.ts"
+      },
+      {
+        "fromPath": "src/index.ts",
         "toPath": "src/types/facebookPages.ts",
         "sourcePath": "src/index.ts"
       },
       {
         "fromPath": "src/index.ts",
+        "toPath": "src/types/instagramProfessional.ts",
+        "sourcePath": "src/index.ts"
+      },
+      {
+        "fromPath": "src/index.ts",
         "toPath": "src/types/social.ts",
         "sourcePath": "src/index.ts"
       },
@@ -2735,6 +3910,16 @@
         "fromPath": "src/types/facebookPages.ts",
         "toPath": "src/types/socialAnalytics.ts",
         "sourcePath": "src/types/facebookPages.ts"
+      },
+      {
+        "fromPath": "src/types/instagramProfessional.ts",
+        "toPath": "src/types/social.ts",
+        "sourcePath": "src/types/instagramProfessional.ts"
+      },
+      {
+        "fromPath": "src/types/instagramProfessional.ts",
+        "toPath": "src/types/socialAnalytics.ts",
+        "sourcePath": "src/types/instagramProfessional.ts"
       },
       {
         "fromPath": "src/features/actions/application/executeSocialActionAsync.test.ts",
@@ -2850,6 +4035,116 @@
         "fromPath": "src/features/facebookPages/adapters/isFacebookPageTarget.ts",
         "toPath": "src/types/social.ts",
         "sourcePath": "src/features/facebookPages/adapters/isFacebookPageTarget.ts"
+      },
+      {
+        "fromPath": "src/features/instagram/adapters/createInstagramProfessionalProvider.test.ts",
+        "toPath": "src/index.ts",
+        "sourcePath": "src/features/instagram/adapters/createInstagramProfessionalProvider.test.ts"
+      },
+      {
+        "fromPath": "src/features/instagram/adapters/createInstagramProfessionalProvider.ts",
+        "toPath": "src/types/instagramProfessional.ts",
+        "sourcePath": "src/features/instagram/adapters/createInstagramProfessionalProvider.ts"
+      },
+      {
+        "fromPath": "src/features/instagram/adapters/createInstagramProfessionalProvider.ts",
+        "toPath": "src/features/instagram/adapters/instagramProfessionalAccount.ts",
+        "sourcePath": "src/features/instagram/adapters/createInstagramProfessionalProvider.ts"
+      },
+      {
+        "fromPath": "src/features/instagram/adapters/createInstagramProfessionalProvider.ts",
+        "toPath": "src/features/instagram/adapters/instagramProfessionalAnalytics.ts",
+        "sourcePath": "src/features/instagram/adapters/createInstagramProfessionalProvider.ts"
+      },
+      {
+        "fromPath": "src/features/instagram/adapters/createInstagramProfessionalProvider.ts",
+        "toPath": "src/features/instagram/adapters/instagramProfessionalOperations.ts",
+        "sourcePath": "src/features/instagram/adapters/createInstagramProfessionalProvider.ts"
+      },
+      {
+        "fromPath": "src/features/instagram/adapters/instagramProfessionalAccount.ts",
+        "toPath": "src/types/instagramProfessional.ts",
+        "sourcePath": "src/features/instagram/adapters/instagramProfessionalAccount.ts"
+      },
+      {
+        "fromPath": "src/features/instagram/adapters/instagramProfessionalAccount.ts",
+        "toPath": "src/types/social.ts",
+        "sourcePath": "src/features/instagram/adapters/instagramProfessionalAccount.ts"
+      },
+      {
+        "fromPath": "src/features/instagram/adapters/instagramProfessionalAnalytics.ts",
+        "toPath": "src/types/instagramProfessional.ts",
+        "sourcePath": "src/features/instagram/adapters/instagramProfessionalAnalytics.ts"
+      },
+      {
+        "fromPath": "src/features/instagram/adapters/instagramProfessionalAnalytics.ts",
+        "toPath": "src/types/social.ts",
+        "sourcePath": "src/features/instagram/adapters/instagramProfessionalAnalytics.ts"
+      },
+      {
+        "fromPath": "src/features/instagram/adapters/instagramProfessionalAnalytics.ts",
+        "toPath": "src/types/socialAnalytics.ts",
+        "sourcePath": "src/features/instagram/adapters/instagramProfessionalAnalytics.ts"
+      },
+      {
+        "fromPath": "src/features/instagram/adapters/instagramProfessionalAnalytics.ts",
+        "toPath": "src/features/instagram/adapters/instagramProfessionalAccount.ts",
+        "sourcePath": "src/features/instagram/adapters/instagramProfessionalAnalytics.ts"
+      },
+      {
+        "fromPath": "src/features/instagram/adapters/instagramProfessionalAnalytics.ts",
+        "toPath": "src/features/instagram/adapters/instagramProfessionalResponse.ts",
+        "sourcePath": "src/features/instagram/adapters/instagramProfessionalAnalytics.ts"
+      },
+      {
+        "fromPath": "src/features/instagram/adapters/instagramProfessionalOperations.ts",
+        "toPath": "src/types/instagramProfessional.ts",
+        "sourcePath": "src/features/instagram/adapters/instagramProfessionalOperations.ts"
+      },
+      {
+        "fromPath": "src/features/instagram/adapters/instagramProfessionalOperations.ts",
+        "toPath": "src/types/social.ts",
+        "sourcePath": "src/features/instagram/adapters/instagramProfessionalOperations.ts"
+      },
+      {
+        "fromPath": "src/features/instagram/adapters/instagramProfessionalOperations.ts",
+        "toPath": "src/features/instagram/adapters/instagramProfessionalAccount.ts",
+        "sourcePath": "src/features/instagram/adapters/instagramProfessionalOperations.ts"
+      },
+      {
+        "fromPath": "src/features/instagram/adapters/instagramProfessionalOperations.ts",
+        "toPath": "src/features/instagram/adapters/instagramProfessionalPublishing.ts",
+        "sourcePath": "src/features/instagram/adapters/instagramProfessionalOperations.ts"
+      },
+      {
+        "fromPath": "src/features/instagram/adapters/instagramProfessionalOperations.ts",
+        "toPath": "src/features/instagram/adapters/instagramProfessionalResponse.ts",
+        "sourcePath": "src/features/instagram/adapters/instagramProfessionalOperations.ts"
+      },
+      {
+        "fromPath": "src/features/instagram/adapters/instagramProfessionalPublishing.ts",
+        "toPath": "src/types/instagramProfessional.ts",
+        "sourcePath": "src/features/instagram/adapters/instagramProfessionalPublishing.ts"
+      },
+      {
+        "fromPath": "src/features/instagram/adapters/instagramProfessionalPublishing.ts",
+        "toPath": "src/types/social.ts",
+        "sourcePath": "src/features/instagram/adapters/instagramProfessionalPublishing.ts"
+      },
+      {
+        "fromPath": "src/features/instagram/adapters/instagramProfessionalPublishing.ts",
+        "toPath": "src/features/instagram/adapters/instagramProfessionalResponse.ts",
+        "sourcePath": "src/features/instagram/adapters/instagramProfessionalPublishing.ts"
+      },
+      {
+        "fromPath": "src/features/instagram/adapters/instagramProfessionalResponse.ts",
+        "toPath": "src/types/instagramProfessional.ts",
+        "sourcePath": "src/features/instagram/adapters/instagramProfessionalResponse.ts"
+      },
+      {
+        "fromPath": "src/features/instagram/adapters/instagramProfessionalResponse.ts",
+        "toPath": "src/types/social.ts",
+        "sourcePath": "src/features/instagram/adapters/instagramProfessionalResponse.ts"
       }
     ],
     "calls": [
@@ -3584,6 +4879,702 @@
         "toSymbol": "asRecord",
         "callExpression": "asRecord",
         "sourcePath": "src/features/facebookPages/adapters/facebookPagesResponse.ts"
+      },
+      {
+        "fromSymbol": "src/features/instagram/adapters/createInstagramProfessionalProvider.test.ts",
+        "toSymbol": "it",
+        "callExpression": "it",
+        "sourcePath": "src/features/instagram/adapters/createInstagramProfessionalProvider.test.ts"
+      },
+      {
+        "fromSymbol": "src/features/instagram/adapters/createInstagramProfessionalProvider.test.ts",
+        "toSymbol": "createProvider",
+        "callExpression": "createProvider",
+        "sourcePath": "src/features/instagram/adapters/createInstagramProfessionalProvider.test.ts"
+      },
+      {
+        "fromSymbol": "src/features/instagram/adapters/createInstagramProfessionalProvider.test.ts",
+        "toSymbol": "expect",
+        "callExpression": "expect",
+        "sourcePath": "src/features/instagram/adapters/createInstagramProfessionalProvider.test.ts"
+      },
+      {
+        "fromSymbol": "src/features/instagram/adapters/createInstagramProfessionalProvider.test.ts",
+        "toSymbol": "getCapabilityAsync",
+        "callExpression": "provider.getCapabilityAsync",
+        "sourcePath": "src/features/instagram/adapters/createInstagramProfessionalProvider.test.ts"
+      },
+      {
+        "fromSymbol": "src/features/instagram/adapters/createInstagramProfessionalProvider.test.ts",
+        "toSymbol": "getCapabilityAsync",
+        "callExpression": "withoutPage.getCapabilityAsync",
+        "sourcePath": "src/features/instagram/adapters/createInstagramProfessionalProvider.test.ts"
+      },
+      {
+        "fromSymbol": "src/features/instagram/adapters/createInstagramProfessionalProvider.test.ts",
+        "toSymbol": "getCapabilityAsync",
+        "callExpression": "withPage.getCapabilityAsync",
+        "sourcePath": "src/features/instagram/adapters/createInstagramProfessionalProvider.test.ts"
+      },
+      {
+        "fromSymbol": "src/features/instagram/adapters/createInstagramProfessionalProvider.test.ts",
+        "toSymbol": "createProviderFixture",
+        "callExpression": "createProviderFixture",
+        "sourcePath": "src/features/instagram/adapters/createInstagramProfessionalProvider.test.ts"
+      },
+      {
+        "fromSymbol": "src/features/instagram/adapters/createInstagramProfessionalProvider.test.ts",
+        "toSymbol": "executeAsync",
+        "callExpression": "fixture.provider.executeAsync",
+        "sourcePath": "src/features/instagram/adapters/createInstagramProfessionalProvider.test.ts"
+      },
+      {
+        "fromSymbol": "src/features/instagram/adapters/createInstagramProfessionalProvider.test.ts",
+        "toSymbol": "reconcileAsync",
+        "callExpression": "fixture.provider.reconcileAsync",
+        "sourcePath": "src/features/instagram/adapters/createInstagramProfessionalProvider.test.ts"
+      },
+      {
+        "fromSymbol": "src/features/instagram/adapters/createInstagramProfessionalProvider.test.ts",
+        "toSymbol": "moderateCommentAsync",
+        "callExpression": "fixture.provider.moderateCommentAsync",
+        "sourcePath": "src/features/instagram/adapters/createInstagramProfessionalProvider.test.ts"
+      },
+      {
+        "fromSymbol": "createProvider",
+        "toSymbol": "createProviderFixture",
+        "callExpression": "createProviderFixture",
+        "sourcePath": "src/features/instagram/adapters/createInstagramProfessionalProvider.test.ts"
+      },
+      {
+        "fromSymbol": "createProviderFixture",
+        "toSymbol": "isOperation",
+        "callExpression": "isOperation",
+        "sourcePath": "src/features/instagram/adapters/createInstagramProfessionalProvider.test.ts"
+      },
+      {
+        "fromSymbol": "createProviderFixture",
+        "toSymbol": "mock",
+        "callExpression": "mock",
+        "sourcePath": "src/features/instagram/adapters/createInstagramProfessionalProvider.test.ts"
+      },
+      {
+        "fromSymbol": "createProviderFixture",
+        "toSymbol": "createFixture",
+        "callExpression": "createFixture",
+        "sourcePath": "src/features/instagram/adapters/createInstagramProfessionalProvider.test.ts"
+      },
+      {
+        "fromSymbol": "createFixture",
+        "toSymbol": "createInstagramProfessionalProvider",
+        "callExpression": "createInstagramProfessionalProvider",
+        "sourcePath": "src/features/instagram/adapters/createInstagramProfessionalProvider.test.ts"
+      },
+      {
+        "fromSymbol": "getCapabilityAsync",
+        "toSymbol": "getCapabilityAsync",
+        "callExpression": "instagramProfessionalAccount.getCapabilityAsync",
+        "sourcePath": "src/features/instagram/adapters/createInstagramProfessionalProvider.ts"
+      },
+      {
+        "fromSymbol": "reconcileAsync",
+        "toSymbol": "reconcileAsync",
+        "callExpression": "instagramProfessionalOperations.reconcileAsync",
+        "sourcePath": "src/features/instagram/adapters/createInstagramProfessionalProvider.ts"
+      },
+      {
+        "fromSymbol": "executeAsync",
+        "toSymbol": "executeAsync",
+        "callExpression": "instagramProfessionalOperations.executeAsync",
+        "sourcePath": "src/features/instagram/adapters/createInstagramProfessionalProvider.ts"
+      },
+      {
+        "fromSymbol": "moderateCommentAsync",
+        "toSymbol": "moderateCommentAsync",
+        "callExpression": "instagramProfessionalOperations.moderateCommentAsync",
+        "sourcePath": "src/features/instagram/adapters/createInstagramProfessionalProvider.ts"
+      },
+      {
+        "fromSymbol": "getCapabilitiesAsync",
+        "toSymbol": "getCapabilitiesAsync",
+        "callExpression": "instagramProfessionalAnalytics.getCapabilitiesAsync",
+        "sourcePath": "src/features/instagram/adapters/createInstagramProfessionalProvider.ts"
+      },
+      {
+        "fromSymbol": "retrieveAsync",
+        "toSymbol": "retrieveAsync",
+        "callExpression": "instagramProfessionalAnalytics.retrieveAsync",
+        "sourcePath": "src/features/instagram/adapters/createInstagramProfessionalProvider.ts"
+      },
+      {
+        "fromSymbol": "getCapabilityAsync",
+        "toSymbol": "getAccountAsync",
+        "callExpression": "options.account.getAccountAsync",
+        "sourcePath": "src/features/instagram/adapters/instagramProfessionalAccount.ts"
+      },
+      {
+        "fromSymbol": "getCapabilityAsync",
+        "toSymbol": "isEligibleTarget",
+        "callExpression": "isEligibleTarget",
+        "sourcePath": "src/features/instagram/adapters/instagramProfessionalAccount.ts"
+      },
+      {
+        "fromSymbol": "getCapabilityAsync",
+        "toSymbol": "createCapability",
+        "callExpression": "createCapability",
+        "sourcePath": "src/features/instagram/adapters/instagramProfessionalAccount.ts"
+      },
+      {
+        "fromSymbol": "isEligibleTarget",
+        "toSymbol": "isEligibleTarget",
+        "callExpression": "isEligibleTarget",
+        "sourcePath": "src/features/instagram/adapters/instagramProfessionalAccount.ts"
+      },
+      {
+        "fromSymbol": "isSupportedAction",
+        "toSymbol": "isSupportedAction",
+        "callExpression": "isSupportedAction",
+        "sourcePath": "src/features/instagram/adapters/instagramProfessionalAccount.ts"
+      },
+      {
+        "fromSymbol": "hasEligibleMedia",
+        "toSymbol": "hasEligibleMedia",
+        "callExpression": "hasEligibleMedia",
+        "sourcePath": "src/features/instagram/adapters/instagramProfessionalAccount.ts"
+      },
+      {
+        "fromSymbol": "createCapability",
+        "toSymbol": "publishingScopes",
+        "callExpression": "publishingScopes",
+        "sourcePath": "src/features/instagram/adapters/instagramProfessionalAccount.ts"
+      },
+      {
+        "fromSymbol": "createCapability",
+        "toSymbol": "commentScopes",
+        "callExpression": "commentScopes",
+        "sourcePath": "src/features/instagram/adapters/instagramProfessionalAccount.ts"
+      },
+      {
+        "fromSymbol": "isEligibleTarget",
+        "toSymbol": "hasText",
+        "callExpression": "hasText",
+        "sourcePath": "src/features/instagram/adapters/instagramProfessionalAccount.ts"
+      },
+      {
+        "fromSymbol": "getCapabilitiesAsync",
+        "toSymbol": "analyticsTarget",
+        "callExpression": "analyticsTarget",
+        "sourcePath": "src/features/instagram/adapters/instagramProfessionalAnalytics.ts"
+      },
+      {
+        "fromSymbol": "getCapabilitiesAsync",
+        "toSymbol": "getAccountAsync",
+        "callExpression": "options.account.getAccountAsync",
+        "sourcePath": "src/features/instagram/adapters/instagramProfessionalAnalytics.ts"
+      },
+      {
+        "fromSymbol": "src/features/instagram/adapters/instagramProfessionalAnalytics.ts",
+        "toSymbol": "isEligibleTarget",
+        "callExpression": "instagramProfessionalAccount.isEligibleTarget",
+        "sourcePath": "src/features/instagram/adapters/instagramProfessionalAnalytics.ts"
+      },
+      {
+        "fromSymbol": "retrieveAsync",
+        "toSymbol": "analyticsTarget",
+        "callExpression": "analyticsTarget",
+        "sourcePath": "src/features/instagram/adapters/instagramProfessionalAnalytics.ts"
+      },
+      {
+        "fromSymbol": "retrieveAsync",
+        "toSymbol": "getAccountAsync",
+        "callExpression": "options.account.getAccountAsync",
+        "sourcePath": "src/features/instagram/adapters/instagramProfessionalAnalytics.ts"
+      },
+      {
+        "fromSymbol": "retrieveAsync",
+        "toSymbol": "isEligibleTarget",
+        "callExpression": "instagramProfessionalAccount.isEligibleTarget",
+        "sourcePath": "src/features/instagram/adapters/instagramProfessionalAnalytics.ts"
+      },
+      {
+        "fromSymbol": "retrieveAsync",
+        "toSymbol": "unavailableMetrics",
+        "callExpression": "unavailableMetrics",
+        "sourcePath": "src/features/instagram/adapters/instagramProfessionalAnalytics.ts"
+      },
+      {
+        "fromSymbol": "retrieveAsync",
+        "toSymbol": "requestAsync",
+        "callExpression": "instagramProfessionalResponse.requestAsync",
+        "sourcePath": "src/features/instagram/adapters/instagramProfessionalAnalytics.ts"
+      },
+      {
+        "fromSymbol": "reconcileAsync",
+        "toSymbol": "getAsync",
+        "callExpression": "options.operations.getAsync",
+        "sourcePath": "src/features/instagram/adapters/instagramProfessionalOperations.ts"
+      },
+      {
+        "fromSymbol": "reconcileAsync",
+        "toSymbol": "isMatchingOperation",
+        "callExpression": "isMatchingOperation",
+        "sourcePath": "src/features/instagram/adapters/instagramProfessionalOperations.ts"
+      },
+      {
+        "fromSymbol": "reconcileAsync",
+        "toSymbol": "ambiguous",
+        "callExpression": "instagramProfessionalResponse.ambiguous",
+        "sourcePath": "src/features/instagram/adapters/instagramProfessionalOperations.ts"
+      },
+      {
+        "fromSymbol": "reconcileAsync",
+        "toSymbol": "getContainerStatusAsync",
+        "callExpression": "getContainerStatusAsync",
+        "sourcePath": "src/features/instagram/adapters/instagramProfessionalOperations.ts"
+      },
+      {
+        "fromSymbol": "reconcileAsync",
+        "toSymbol": "containerDiagnostic",
+        "callExpression": "instagramProfessionalResponse.containerDiagnostic",
+        "sourcePath": "src/features/instagram/adapters/instagramProfessionalOperations.ts"
+      },
+      {
+        "fromSymbol": "executeAsync",
+        "toSymbol": "getAccountAsync",
+        "callExpression": "options.account.getAccountAsync",
+        "sourcePath": "src/features/instagram/adapters/instagramProfessionalOperations.ts"
+      },
+      {
+        "fromSymbol": "executeAsync",
+        "toSymbol": "isEligibleTarget",
+        "callExpression": "instagramProfessionalAccount.isEligibleTarget",
+        "sourcePath": "src/features/instagram/adapters/instagramProfessionalOperations.ts"
+      },
+      {
+        "fromSymbol": "executeAsync",
+        "toSymbol": "isSupportedAction",
+        "callExpression": "instagramProfessionalAccount.isSupportedAction",
+        "sourcePath": "src/features/instagram/adapters/instagramProfessionalOperations.ts"
+      },
+      {
+        "fromSymbol": "executeAsync",
+        "toSymbol": "hasEligibleMedia",
+        "callExpression": "instagramProfessionalAccount.hasEligibleMedia",
+        "sourcePath": "src/features/instagram/adapters/instagramProfessionalOperations.ts"
+      },
+      {
+        "fromSymbol": "executeAsync",
+        "toSymbol": "unsupported",
+        "callExpression": "instagramProfessionalResponse.unsupported",
+        "sourcePath": "src/features/instagram/adapters/instagramProfessionalOperations.ts"
+      },
+      {
+        "fromSymbol": "executeAsync",
+        "toSymbol": "getAsync",
+        "callExpression": "options.operations.getAsync",
+        "sourcePath": "src/features/instagram/adapters/instagramProfessionalOperations.ts"
+      },
+      {
+        "fromSymbol": "executeAsync",
+        "toSymbol": "isMatchingOperation",
+        "callExpression": "isMatchingOperation",
+        "sourcePath": "src/features/instagram/adapters/instagramProfessionalOperations.ts"
+      },
+      {
+        "fromSymbol": "executeAsync",
+        "toSymbol": "failed",
+        "callExpression": "instagramProfessionalResponse.failed",
+        "sourcePath": "src/features/instagram/adapters/instagramProfessionalOperations.ts"
+      },
+      {
+        "fromSymbol": "executeAsync",
+        "toSymbol": "ambiguous",
+        "callExpression": "instagramProfessionalResponse.ambiguous",
+        "sourcePath": "src/features/instagram/adapters/instagramProfessionalOperations.ts"
+      },
+      {
+        "fromSymbol": "executeAsync",
+        "toSymbol": "executeAsync",
+        "callExpression": "instagramProfessionalPublishing.executeAsync",
+        "sourcePath": "src/features/instagram/adapters/instagramProfessionalOperations.ts"
+      },
+      {
+        "fromSymbol": "executeAsync",
+        "toSymbol": "executeCommentAsync",
+        "callExpression": "executeCommentAsync",
+        "sourcePath": "src/features/instagram/adapters/instagramProfessionalOperations.ts"
+      },
+      {
+        "fromSymbol": "moderateCommentAsync",
+        "toSymbol": "getAccountAsync",
+        "callExpression": "options.account.getAccountAsync",
+        "sourcePath": "src/features/instagram/adapters/instagramProfessionalOperations.ts"
+      },
+      {
+        "fromSymbol": "moderateCommentAsync",
+        "toSymbol": "isEligibleTarget",
+        "callExpression": "instagramProfessionalAccount.isEligibleTarget",
+        "sourcePath": "src/features/instagram/adapters/instagramProfessionalOperations.ts"
+      },
+      {
+        "fromSymbol": "moderateCommentAsync",
+        "toSymbol": "hasText",
+        "callExpression": "hasText",
+        "sourcePath": "src/features/instagram/adapters/instagramProfessionalOperations.ts"
+      },
+      {
+        "fromSymbol": "moderateCommentAsync",
+        "toSymbol": "requestAsync",
+        "callExpression": "instagramProfessionalResponse.requestAsync",
+        "sourcePath": "src/features/instagram/adapters/instagramProfessionalOperations.ts"
+      },
+      {
+        "fromSymbol": "moderateCommentAsync",
+        "toSymbol": "createModerationReceipt",
+        "callExpression": "createModerationReceipt",
+        "sourcePath": "src/features/instagram/adapters/instagramProfessionalOperations.ts"
+      },
+      {
+        "fromSymbol": "executeCommentAsync",
+        "toSymbol": "unsupported",
+        "callExpression": "instagramProfessionalResponse.unsupported",
+        "sourcePath": "src/features/instagram/adapters/instagramProfessionalOperations.ts"
+      },
+      {
+        "fromSymbol": "executeCommentAsync",
+        "toSymbol": "claimCommentAsync",
+        "callExpression": "claimCommentAsync",
+        "sourcePath": "src/features/instagram/adapters/instagramProfessionalOperations.ts"
+      },
+      {
+        "fromSymbol": "executeCommentAsync",
+        "toSymbol": "requestAsync",
+        "callExpression": "instagramProfessionalResponse.requestAsync",
+        "sourcePath": "src/features/instagram/adapters/instagramProfessionalOperations.ts"
+      },
+      {
+        "fromSymbol": "executeCommentAsync",
+        "toSymbol": "getIdentifier",
+        "callExpression": "instagramProfessionalResponse.getIdentifier",
+        "sourcePath": "src/features/instagram/adapters/instagramProfessionalOperations.ts"
+      },
+      {
+        "fromSymbol": "executeCommentAsync",
+        "toSymbol": "mapResponse",
+        "callExpression": "instagramProfessionalResponse.mapResponse",
+        "sourcePath": "src/features/instagram/adapters/instagramProfessionalOperations.ts"
+      },
+      {
+        "fromSymbol": "executeCommentAsync",
+        "toSymbol": "createReceipt",
+        "callExpression": "instagramProfessionalResponse.createReceipt",
+        "sourcePath": "src/features/instagram/adapters/instagramProfessionalOperations.ts"
+      },
+      {
+        "fromSymbol": "executeCommentAsync",
+        "toSymbol": "saveAsync",
+        "callExpression": "options.operations.saveAsync",
+        "sourcePath": "src/features/instagram/adapters/instagramProfessionalOperations.ts"
+      },
+      {
+        "fromSymbol": "executeCommentAsync",
+        "toSymbol": "ambiguous",
+        "callExpression": "instagramProfessionalResponse.ambiguous",
+        "sourcePath": "src/features/instagram/adapters/instagramProfessionalOperations.ts"
+      },
+      {
+        "fromSymbol": "claimCommentAsync",
+        "toSymbol": "storedCommentDecision",
+        "callExpression": "storedCommentDecision",
+        "sourcePath": "src/features/instagram/adapters/instagramProfessionalOperations.ts"
+      },
+      {
+        "fromSymbol": "claimCommentAsync",
+        "toSymbol": "claimAsync",
+        "callExpression": "options.operations.claimAsync",
+        "sourcePath": "src/features/instagram/adapters/instagramProfessionalOperations.ts"
+      },
+      {
+        "fromSymbol": "claimCommentAsync",
+        "toSymbol": "ambiguous",
+        "callExpression": "instagramProfessionalResponse.ambiguous",
+        "sourcePath": "src/features/instagram/adapters/instagramProfessionalOperations.ts"
+      },
+      {
+        "fromSymbol": "storedCommentDecision",
+        "toSymbol": "isMatchingOperation",
+        "callExpression": "isMatchingOperation",
+        "sourcePath": "src/features/instagram/adapters/instagramProfessionalOperations.ts"
+      },
+      {
+        "fromSymbol": "storedCommentDecision",
+        "toSymbol": "failed",
+        "callExpression": "instagramProfessionalResponse.failed",
+        "sourcePath": "src/features/instagram/adapters/instagramProfessionalOperations.ts"
+      },
+      {
+        "fromSymbol": "storedCommentDecision",
+        "toSymbol": "ambiguous",
+        "callExpression": "instagramProfessionalResponse.ambiguous",
+        "sourcePath": "src/features/instagram/adapters/instagramProfessionalOperations.ts"
+      },
+      {
+        "fromSymbol": "getContainerStatusAsync",
+        "toSymbol": "requestAsync",
+        "callExpression": "instagramProfessionalResponse.requestAsync",
+        "sourcePath": "src/features/instagram/adapters/instagramProfessionalOperations.ts"
+      },
+      {
+        "fromSymbol": "getContainerStatusAsync",
+        "toSymbol": "getIdentifier",
+        "callExpression": "instagramProfessionalResponse.getIdentifier",
+        "sourcePath": "src/features/instagram/adapters/instagramProfessionalOperations.ts"
+      },
+      {
+        "fromSymbol": "isMatchingOperation",
+        "toSymbol": "isSameTarget",
+        "callExpression": "isSameTarget",
+        "sourcePath": "src/features/instagram/adapters/instagramProfessionalOperations.ts"
+      },
+      {
+        "fromSymbol": "executeAsync",
+        "toSymbol": "resolveAsync",
+        "callExpression": "options.mediaSource.resolveAsync",
+        "sourcePath": "src/features/instagram/adapters/instagramProfessionalPublishing.ts"
+      },
+      {
+        "fromSymbol": "executeAsync",
+        "toSymbol": "hasMatchingHttpsSources",
+        "callExpression": "hasMatchingHttpsSources",
+        "sourcePath": "src/features/instagram/adapters/instagramProfessionalPublishing.ts"
+      },
+      {
+        "fromSymbol": "executeAsync",
+        "toSymbol": "failed",
+        "callExpression": "instagramProfessionalResponse.failed",
+        "sourcePath": "src/features/instagram/adapters/instagramProfessionalPublishing.ts"
+      },
+      {
+        "fromSymbol": "executeAsync",
+        "toSymbol": "getOrCreateContainerAsync",
+        "callExpression": "getOrCreateContainerAsync",
+        "sourcePath": "src/features/instagram/adapters/instagramProfessionalPublishing.ts"
+      },
+      {
+        "fromSymbol": "executeAsync",
+        "toSymbol": "publishFinishedContainerAsync",
+        "callExpression": "publishFinishedContainerAsync",
+        "sourcePath": "src/features/instagram/adapters/instagramProfessionalPublishing.ts"
+      },
+      {
+        "fromSymbol": "publishFinishedContainerAsync",
+        "toSymbol": "getContainerStatusAsync",
+        "callExpression": "getContainerStatusAsync",
+        "sourcePath": "src/features/instagram/adapters/instagramProfessionalPublishing.ts"
+      },
+      {
+        "fromSymbol": "publishFinishedContainerAsync",
+        "toSymbol": "ambiguous",
+        "callExpression": "instagramProfessionalResponse.ambiguous",
+        "sourcePath": "src/features/instagram/adapters/instagramProfessionalPublishing.ts"
+      },
+      {
+        "fromSymbol": "publishFinishedContainerAsync",
+        "toSymbol": "containerDiagnostic",
+        "callExpression": "instagramProfessionalResponse.containerDiagnostic",
+        "sourcePath": "src/features/instagram/adapters/instagramProfessionalPublishing.ts"
+      },
+      {
+        "fromSymbol": "publishFinishedContainerAsync",
+        "toSymbol": "saveAsync",
+        "callExpression": "options.operations.saveAsync",
+        "sourcePath": "src/features/instagram/adapters/instagramProfessionalPublishing.ts"
+      },
+      {
+        "fromSymbol": "publishFinishedContainerAsync",
+        "toSymbol": "requestAsync",
+        "callExpression": "instagramProfessionalResponse.requestAsync",
+        "sourcePath": "src/features/instagram/adapters/instagramProfessionalPublishing.ts"
+      },
+      {
+        "fromSymbol": "publishFinishedContainerAsync",
+        "toSymbol": "getIdentifier",
+        "callExpression": "instagramProfessionalResponse.getIdentifier",
+        "sourcePath": "src/features/instagram/adapters/instagramProfessionalPublishing.ts"
+      },
+      {
+        "fromSymbol": "publishFinishedContainerAsync",
+        "toSymbol": "mapResponse",
+        "callExpression": "instagramProfessionalResponse.mapResponse",
+        "sourcePath": "src/features/instagram/adapters/instagramProfessionalPublishing.ts"
+      },
+      {
+        "fromSymbol": "publishFinishedContainerAsync",
+        "toSymbol": "createReceipt",
+        "callExpression": "instagramProfessionalResponse.createReceipt",
+        "sourcePath": "src/features/instagram/adapters/instagramProfessionalPublishing.ts"
+      },
+      {
+        "fromSymbol": "getOrCreateContainerAsync",
+        "toSymbol": "unsupported",
+        "callExpression": "instagramProfessionalResponse.unsupported",
+        "sourcePath": "src/features/instagram/adapters/instagramProfessionalPublishing.ts"
+      },
+      {
+        "fromSymbol": "getOrCreateContainerAsync",
+        "toSymbol": "createCarouselChildrenAsync",
+        "callExpression": "createCarouselChildrenAsync",
+        "sourcePath": "src/features/instagram/adapters/instagramProfessionalPublishing.ts"
+      },
+      {
+        "fromSymbol": "getOrCreateContainerAsync",
+        "toSymbol": "failed",
+        "callExpression": "instagramProfessionalResponse.failed",
+        "sourcePath": "src/features/instagram/adapters/instagramProfessionalPublishing.ts"
+      },
+      {
+        "fromSymbol": "getOrCreateContainerAsync",
+        "toSymbol": "createContainerBody",
+        "callExpression": "createContainerBody",
+        "sourcePath": "src/features/instagram/adapters/instagramProfessionalPublishing.ts"
+      },
+      {
+        "fromSymbol": "getOrCreateContainerAsync",
+        "toSymbol": "requestAsync",
+        "callExpression": "instagramProfessionalResponse.requestAsync",
+        "sourcePath": "src/features/instagram/adapters/instagramProfessionalPublishing.ts"
+      },
+      {
+        "fromSymbol": "getOrCreateContainerAsync",
+        "toSymbol": "getIdentifier",
+        "callExpression": "instagramProfessionalResponse.getIdentifier",
+        "sourcePath": "src/features/instagram/adapters/instagramProfessionalPublishing.ts"
+      },
+      {
+        "fromSymbol": "getOrCreateContainerAsync",
+        "toSymbol": "mapResponse",
+        "callExpression": "instagramProfessionalResponse.mapResponse",
+        "sourcePath": "src/features/instagram/adapters/instagramProfessionalPublishing.ts"
+      },
+      {
+        "fromSymbol": "getOrCreateContainerAsync",
+        "toSymbol": "saveAsync",
+        "callExpression": "options.operations.saveAsync",
+        "sourcePath": "src/features/instagram/adapters/instagramProfessionalPublishing.ts"
+      },
+      {
+        "fromSymbol": "createCarouselChildrenAsync",
+        "toSymbol": "requestAsync",
+        "callExpression": "instagramProfessionalResponse.requestAsync",
+        "sourcePath": "src/features/instagram/adapters/instagramProfessionalPublishing.ts"
+      },
+      {
+        "fromSymbol": "createCarouselChildrenAsync",
+        "toSymbol": "getIdentifier",
+        "callExpression": "instagramProfessionalResponse.getIdentifier",
+        "sourcePath": "src/features/instagram/adapters/instagramProfessionalPublishing.ts"
+      },
+      {
+        "fromSymbol": "createCarouselChildrenAsync",
+        "toSymbol": "saveAsync",
+        "callExpression": "options.operations.saveAsync",
+        "sourcePath": "src/features/instagram/adapters/instagramProfessionalPublishing.ts"
+      },
+      {
+        "fromSymbol": "getContainerStatusAsync",
+        "toSymbol": "requestAsync",
+        "callExpression": "instagramProfessionalResponse.requestAsync",
+        "sourcePath": "src/features/instagram/adapters/instagramProfessionalPublishing.ts"
+      },
+      {
+        "fromSymbol": "getContainerStatusAsync",
+        "toSymbol": "getIdentifier",
+        "callExpression": "instagramProfessionalResponse.getIdentifier",
+        "sourcePath": "src/features/instagram/adapters/instagramProfessionalPublishing.ts"
+      },
+      {
+        "fromSymbol": "src/features/instagram/adapters/instagramProfessionalPublishing.ts",
+        "toSymbol": "isMatchingHttpsSource",
+        "callExpression": "isMatchingHttpsSource",
+        "sourcePath": "src/features/instagram/adapters/instagramProfessionalPublishing.ts"
+      },
+      {
+        "fromSymbol": "isMatchingHttpsSource",
+        "toSymbol": "isHttpsUrl",
+        "callExpression": "isHttpsUrl",
+        "sourcePath": "src/features/instagram/adapters/instagramProfessionalPublishing.ts"
+      },
+      {
+        "fromSymbol": "requestAsync",
+        "toSymbol": "requestAsync",
+        "callExpression": "options.transport.requestAsync",
+        "sourcePath": "src/features/instagram/adapters/instagramProfessionalResponse.ts"
+      },
+      {
+        "fromSymbol": "getIdentifier",
+        "toSymbol": "getIdentifier",
+        "callExpression": "getIdentifier",
+        "sourcePath": "src/features/instagram/adapters/instagramProfessionalResponse.ts"
+      },
+      {
+        "fromSymbol": "createReceipt",
+        "toSymbol": "createReceipt",
+        "callExpression": "createReceipt",
+        "sourcePath": "src/features/instagram/adapters/instagramProfessionalResponse.ts"
+      },
+      {
+        "fromSymbol": "mapResponse",
+        "toSymbol": "mapResponse",
+        "callExpression": "mapResponse",
+        "sourcePath": "src/features/instagram/adapters/instagramProfessionalResponse.ts"
+      },
+      {
+        "fromSymbol": "ambiguous",
+        "toSymbol": "ambiguous",
+        "callExpression": "ambiguous",
+        "sourcePath": "src/features/instagram/adapters/instagramProfessionalResponse.ts"
+      },
+      {
+        "fromSymbol": "failed",
+        "toSymbol": "failed",
+        "callExpression": "failed",
+        "sourcePath": "src/features/instagram/adapters/instagramProfessionalResponse.ts"
+      },
+      {
+        "fromSymbol": "unsupported",
+        "toSymbol": "unsupported",
+        "callExpression": "unsupported",
+        "sourcePath": "src/features/instagram/adapters/instagramProfessionalResponse.ts"
+      },
+      {
+        "fromSymbol": "containerDiagnostic",
+        "toSymbol": "containerDiagnostic",
+        "callExpression": "containerDiagnostic",
+        "sourcePath": "src/features/instagram/adapters/instagramProfessionalResponse.ts"
+      },
+      {
+        "fromSymbol": "getIdentifier",
+        "toSymbol": "asRecord",
+        "callExpression": "asRecord",
+        "sourcePath": "src/features/instagram/adapters/instagramProfessionalResponse.ts"
+      },
+      {
+        "fromSymbol": "mapResponse",
+        "toSymbol": "diagnosticCode",
+        "callExpression": "diagnosticCode",
+        "sourcePath": "src/features/instagram/adapters/instagramProfessionalResponse.ts"
+      },
+      {
+        "fromSymbol": "mapResponse",
+        "toSymbol": "retryAfter",
+        "callExpression": "retryAfter",
+        "sourcePath": "src/features/instagram/adapters/instagramProfessionalResponse.ts"
+      },
+      {
+        "fromSymbol": "mapResponse",
+        "toSymbol": "failed",
+        "callExpression": "failed",
+        "sourcePath": "src/features/instagram/adapters/instagramProfessionalResponse.ts"
       }
     ],
     "typeReferences": [
@@ -3651,6 +5642,16 @@
         "fromSymbol": "createFacebookPagesProvider",
         "toType": "FacebookPagesTransport",
         "sourcePath": "src/features/facebookPages/adapters/createFacebookPagesProvider.ts"
+      },
+      {
+        "fromSymbol": "createInstagramProfessionalProvider",
+        "toType": "InstagramProfessionalProvider",
+        "sourcePath": "src/features/instagram/adapters/createInstagramProfessionalProvider.ts"
+      },
+      {
+        "fromSymbol": "createInstagramProfessionalProvider",
+        "toType": "InstagramProfessionalProviderOptions",
+        "sourcePath": "src/features/instagram/adapters/createInstagramProfessionalProvider.ts"
       },
       {
         "fromSymbol": "FacebookGraphRequest",
@@ -3731,6 +5732,166 @@
         "fromSymbol": "FacebookPagesTransport",
         "toType": "FacebookPagesMediaUpload",
         "sourcePath": "src/types/facebookPages.ts"
+      },
+      {
+        "fromSymbol": "InstagramProfessionalAccount",
+        "toType": "InstagramProfessionalAuthorizationMode",
+        "sourcePath": "src/types/instagramProfessional.ts"
+      },
+      {
+        "fromSymbol": "InstagramProfessionalAccountPort",
+        "toType": "InstagramProfessionalAccount",
+        "sourcePath": "src/types/instagramProfessional.ts"
+      },
+      {
+        "fromSymbol": "InstagramProfessionalAccountPort",
+        "toType": "SocialTargetRef",
+        "sourcePath": "src/types/instagramProfessional.ts"
+      },
+      {
+        "fromSymbol": "InstagramProfessionalMediaSourcePort",
+        "toType": "InstagramProfessionalMediaSource",
+        "sourcePath": "src/types/instagramProfessional.ts"
+      },
+      {
+        "fromSymbol": "InstagramProfessionalMediaSourcePort",
+        "toType": "SocialActionCommand",
+        "sourcePath": "src/types/instagramProfessional.ts"
+      },
+      {
+        "fromSymbol": "InstagramProfessionalMediaSourcePort",
+        "toType": "SocialMediaRef",
+        "sourcePath": "src/types/instagramProfessional.ts"
+      },
+      {
+        "fromSymbol": "InstagramProfessionalModerationCommand",
+        "toType": "SocialTargetRef",
+        "sourcePath": "src/types/instagramProfessional.ts"
+      },
+      {
+        "fromSymbol": "InstagramProfessionalOperationStore",
+        "toType": "InstagramProfessionalOperation",
+        "sourcePath": "src/types/instagramProfessional.ts"
+      },
+      {
+        "fromSymbol": "InstagramProfessionalOperationStore",
+        "toType": "SocialActionCommand",
+        "sourcePath": "src/types/instagramProfessional.ts"
+      },
+      {
+        "fromSymbol": "InstagramProfessionalProvider",
+        "toType": "InstagramProfessionalModerationCommand",
+        "sourcePath": "src/types/instagramProfessional.ts"
+      },
+      {
+        "fromSymbol": "InstagramProfessionalProvider",
+        "toType": "SocialActionCommand",
+        "sourcePath": "src/types/instagramProfessional.ts"
+      },
+      {
+        "fromSymbol": "InstagramProfessionalProvider",
+        "toType": "SocialAnalyticsCapability",
+        "sourcePath": "src/types/instagramProfessional.ts"
+      },
+      {
+        "fromSymbol": "InstagramProfessionalProvider",
+        "toType": "SocialAnalyticsQuery",
+        "sourcePath": "src/types/instagramProfessional.ts"
+      },
+      {
+        "fromSymbol": "InstagramProfessionalProvider",
+        "toType": "SocialAnalyticsRetrieval",
+        "sourcePath": "src/types/instagramProfessional.ts"
+      },
+      {
+        "fromSymbol": "InstagramProfessionalProvider",
+        "toType": "SocialDiagnostic",
+        "sourcePath": "src/types/instagramProfessional.ts"
+      },
+      {
+        "fromSymbol": "InstagramProfessionalProvider",
+        "toType": "SocialProviderCapability",
+        "sourcePath": "src/types/instagramProfessional.ts"
+      },
+      {
+        "fromSymbol": "InstagramProfessionalProvider",
+        "toType": "SocialProviderExecutionDecision",
+        "sourcePath": "src/types/instagramProfessional.ts"
+      },
+      {
+        "fromSymbol": "InstagramProfessionalProvider",
+        "toType": "SocialReceipt",
+        "sourcePath": "src/types/instagramProfessional.ts"
+      },
+      {
+        "fromSymbol": "InstagramProfessionalProvider",
+        "toType": "SocialReconciliationDecision",
+        "sourcePath": "src/types/instagramProfessional.ts"
+      },
+      {
+        "fromSymbol": "InstagramProfessionalProvider",
+        "toType": "SocialTargetRef",
+        "sourcePath": "src/types/instagramProfessional.ts"
+      },
+      {
+        "fromSymbol": "InstagramProfessionalProviderOptions",
+        "toType": "InstagramProfessionalAccountPort",
+        "sourcePath": "src/types/instagramProfessional.ts"
+      },
+      {
+        "fromSymbol": "InstagramProfessionalProviderOptions",
+        "toType": "InstagramProfessionalMediaSourcePort",
+        "sourcePath": "src/types/instagramProfessional.ts"
+      },
+      {
+        "fromSymbol": "InstagramProfessionalProviderOptions",
+        "toType": "InstagramProfessionalOperationStore",
+        "sourcePath": "src/types/instagramProfessional.ts"
+      },
+      {
+        "fromSymbol": "InstagramProfessionalProviderOptions",
+        "toType": "InstagramProfessionalTransport",
+        "sourcePath": "src/types/instagramProfessional.ts"
+      },
+      {
+        "fromSymbol": "InstagramProfessionalRequest",
+        "toType": "DELETE",
+        "sourcePath": "src/types/instagramProfessional.ts"
+      },
+      {
+        "fromSymbol": "InstagramProfessionalRequest",
+        "toType": "GET",
+        "sourcePath": "src/types/instagramProfessional.ts"
+      },
+      {
+        "fromSymbol": "InstagramProfessionalRequest",
+        "toType": "POST",
+        "sourcePath": "src/types/instagramProfessional.ts"
+      },
+      {
+        "fromSymbol": "InstagramProfessionalRequest",
+        "toType": "Readonly",
+        "sourcePath": "src/types/instagramProfessional.ts"
+      },
+      {
+        "fromSymbol": "InstagramProfessionalRequest",
+        "toType": "SocialTargetRef",
+        "sourcePath": "src/types/instagramProfessional.ts"
+      },
+      {
+        "fromSymbol": "InstagramProfessionalResponse",
+        "toType": "Readonly",
+        "sourcePath": "src/types/instagramProfessional.ts"
+      },
+      {
+        "fromSymbol": "InstagramProfessionalTransport",
+        "toType": "InstagramProfessionalRequest",
+        "sourcePath": "src/types/instagramProfessional.ts"
+      },
+      {
+        "fromSymbol": "InstagramProfessionalTransport",
+        "toType": "InstagramProfessionalResponse",
+        "sourcePath": "src/types/instagramProfessional.ts"
       },
       {
         "fromSymbol": "SocialActionCommand",

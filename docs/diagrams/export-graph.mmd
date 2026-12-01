@@ -12,8 +12,16 @@ graph LR
   module_src_features_facebookPages_adapters_facebookPagesOperations_ts["src/features/facebookPages/adapters/facebookPagesOperations.ts"]
   module_src_features_facebookPages_adapters_facebookPagesResponse_ts["src/features/facebookPages/adapters/facebookPagesResponse.ts"]
   module_src_features_facebookPages_adapters_isFacebookPageTarget_ts["src/features/facebookPages/adapters/isFacebookPageTarget.ts"]
+  module_src_features_instagram_adapters_createInstagramProfessionalProvider_test_ts["src/features/instagram/adapters/createInstagramProfessionalProvider.test.ts"]
+  module_src_features_instagram_adapters_createInstagramProfessionalProvider_ts["src/features/instagram/adapters/createInstagramProfessionalProvider.ts"]
+  module_src_features_instagram_adapters_instagramProfessionalAccount_ts["src/features/instagram/adapters/instagramProfessionalAccount.ts"]
+  module_src_features_instagram_adapters_instagramProfessionalAnalytics_ts["src/features/instagram/adapters/instagramProfessionalAnalytics.ts"]
+  module_src_features_instagram_adapters_instagramProfessionalOperations_ts["src/features/instagram/adapters/instagramProfessionalOperations.ts"]
+  module_src_features_instagram_adapters_instagramProfessionalPublishing_ts["src/features/instagram/adapters/instagramProfessionalPublishing.ts"]
+  module_src_features_instagram_adapters_instagramProfessionalResponse_ts["src/features/instagram/adapters/instagramProfessionalResponse.ts"]
   module_src_index_ts["src/index.ts"]
   module_src_types_facebookPages_ts["src/types/facebookPages.ts"]
+  module_src_types_instagramProfessional_ts["src/types/instagramProfessional.ts"]
   module_src_types_social_ts["src/types/social.ts"]
   module_src_types_socialAnalytics_ts["src/types/socialAnalytics.ts"]
   export_areSocialAnalyticsObservationsComparable["areSocialAnalyticsObservationsComparable"]
@@ -24,6 +32,10 @@ graph LR
   export_createFacebookPagesProvider -.-> export_FacebookPagesOperationStore
   export_createFacebookPagesProvider -.-> export_FacebookPagesProvider
   export_createFacebookPagesProvider -.-> export_FacebookPagesTransport
+  export_createInstagramProfessionalProvider["createInstagramProfessionalProvider"]
+  module_src_features_instagram_adapters_createInstagramProfessionalProvider_ts --> export_createInstagramProfessionalProvider
+  export_createInstagramProfessionalProvider -.-> export_InstagramProfessionalProvider
+  export_createInstagramProfessionalProvider -.-> export_InstagramProfessionalProviderOptions
   export_executeSocialActionAsync["executeSocialActionAsync"]
   module_src_features_actions_application_executeSocialActionAsync_ts --> export_executeSocialActionAsync
   export_executeSocialActionAsync -.-> export_SocialActionCommand
@@ -63,6 +75,59 @@ graph LR
   module_src_features_analytics_domain_getSocialAnalyticsCapabilitiesAsync_ts --> export_getSocialAnalyticsCapabilitiesAsync
   export_getSocialAnalyticsCapabilitiesAsync -.-> export_SocialAnalyticsCapability
   export_getSocialAnalyticsCapabilitiesAsync -.-> export_SocialAnalyticsQuery
+  export_InstagramProfessionalAccount["InstagramProfessionalAccount"]
+  module_src_types_instagramProfessional_ts --> export_InstagramProfessionalAccount
+  export_InstagramProfessionalAccount -.-> export_InstagramProfessionalAuthorizationMode
+  export_InstagramProfessionalAccountPort["InstagramProfessionalAccountPort"]
+  module_src_types_instagramProfessional_ts --> export_InstagramProfessionalAccountPort
+  export_InstagramProfessionalAccountPort -.-> export_InstagramProfessionalAccount
+  export_InstagramProfessionalAccountPort -.-> export_SocialTargetRef
+  export_InstagramProfessionalAuthorizationMode["InstagramProfessionalAuthorizationMode"]
+  module_src_types_instagramProfessional_ts --> export_InstagramProfessionalAuthorizationMode
+  export_InstagramProfessionalMediaSource["InstagramProfessionalMediaSource"]
+  module_src_types_instagramProfessional_ts --> export_InstagramProfessionalMediaSource
+  export_InstagramProfessionalMediaSourcePort["InstagramProfessionalMediaSourcePort"]
+  module_src_types_instagramProfessional_ts --> export_InstagramProfessionalMediaSourcePort
+  export_InstagramProfessionalMediaSourcePort -.-> export_InstagramProfessionalMediaSource
+  export_InstagramProfessionalMediaSourcePort -.-> export_SocialActionCommand
+  export_InstagramProfessionalMediaSourcePort -.-> export_SocialMediaRef
+  export_InstagramProfessionalModerationCommand["InstagramProfessionalModerationCommand"]
+  module_src_types_instagramProfessional_ts --> export_InstagramProfessionalModerationCommand
+  export_InstagramProfessionalModerationCommand -.-> export_SocialTargetRef
+  export_InstagramProfessionalOperation["InstagramProfessionalOperation"]
+  module_src_types_instagramProfessional_ts --> export_InstagramProfessionalOperation
+  export_InstagramProfessionalOperationStore["InstagramProfessionalOperationStore"]
+  module_src_types_instagramProfessional_ts --> export_InstagramProfessionalOperationStore
+  export_InstagramProfessionalOperationStore -.-> export_InstagramProfessionalOperation
+  export_InstagramProfessionalOperationStore -.-> export_SocialActionCommand
+  export_InstagramProfessionalProvider["InstagramProfessionalProvider"]
+  module_src_types_instagramProfessional_ts --> export_InstagramProfessionalProvider
+  export_InstagramProfessionalProvider -.-> export_InstagramProfessionalModerationCommand
+  export_InstagramProfessionalProvider -.-> export_SocialActionCommand
+  export_InstagramProfessionalProvider -.-> export_SocialAnalyticsCapability
+  export_InstagramProfessionalProvider -.-> export_SocialAnalyticsQuery
+  export_InstagramProfessionalProvider -.-> export_SocialAnalyticsRetrieval
+  export_InstagramProfessionalProvider -.-> export_SocialDiagnostic
+  export_InstagramProfessionalProvider -.-> export_SocialProviderCapability
+  export_InstagramProfessionalProvider -.-> export_SocialProviderExecutionDecision
+  export_InstagramProfessionalProvider -.-> export_SocialReceipt
+  export_InstagramProfessionalProvider -.-> export_SocialReconciliationDecision
+  export_InstagramProfessionalProvider -.-> export_SocialTargetRef
+  export_InstagramProfessionalProviderOptions["InstagramProfessionalProviderOptions"]
+  module_src_types_instagramProfessional_ts --> export_InstagramProfessionalProviderOptions
+  export_InstagramProfessionalProviderOptions -.-> export_InstagramProfessionalAccountPort
+  export_InstagramProfessionalProviderOptions -.-> export_InstagramProfessionalMediaSourcePort
+  export_InstagramProfessionalProviderOptions -.-> export_InstagramProfessionalOperationStore
+  export_InstagramProfessionalProviderOptions -.-> export_InstagramProfessionalTransport
+  export_InstagramProfessionalRequest["InstagramProfessionalRequest"]
+  module_src_types_instagramProfessional_ts --> export_InstagramProfessionalRequest
+  export_InstagramProfessionalRequest -.-> export_SocialTargetRef
+  export_InstagramProfessionalResponse["InstagramProfessionalResponse"]
+  module_src_types_instagramProfessional_ts --> export_InstagramProfessionalResponse
+  export_InstagramProfessionalTransport["InstagramProfessionalTransport"]
+  module_src_types_instagramProfessional_ts --> export_InstagramProfessionalTransport
+  export_InstagramProfessionalTransport -.-> export_InstagramProfessionalRequest
+  export_InstagramProfessionalTransport -.-> export_InstagramProfessionalResponse
   export_retrieveSocialAnalyticsAsync["retrieveSocialAnalyticsAsync"]
   module_src_features_analytics_domain_retrieveSocialAnalyticsAsync_ts --> export_retrieveSocialAnalyticsAsync
   export_retrieveSocialAnalyticsAsync -.-> export_SocialAnalyticsObservation

@@ -1,6 +1,6 @@
 {
   "name": "@ankhorage/social",
-  "version": "0.4.0",
+  "version": "0.5.0",
   "description": "Provider-neutral social publishing, commenting and reaction execution boundaries.",
   "type": "module",
   "main": "./dist/index.js",

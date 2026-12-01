@@ -29,6 +29,20 @@ Creates a Facebook Pages-only Graph adapter with host-owned authentication and d
   - input: `{ readonly transport: FacebookPagesTransport; readonly operations: FacebookPagesOperationStore; }`
   - returns: `FacebookPagesProvider`
 
+## createInstagramProfessionalProvider
+
+Kind: `value`
+Module: `src/features/instagram/adapters/createInstagramProfessionalProvider.ts`
+Source: `src/features/instagram/adapters/createInstagramProfessionalProvider.ts:10:14`
+
+Create an Instagram Professional adapter using only trusted host-owned authorization and transport ports.
+
+### Signatures
+
+- `(options: InstagramProfessionalProviderOptions) => InstagramProfessionalProvider`
+  - options: `InstagramProfessionalProviderOptions`
+  - returns: `InstagramProfessionalProvider`
+
 ## executeSocialActionAsync
 
 Kind: `value`
@@ -185,6 +199,207 @@ Gets the provider-native metric capabilities for a tenant-scoped source.
 - `(input: { adapter: { getCapabilitiesAsync: (query: SocialAnalyticsQuery) => Promise<readonly SocialAnalyticsCapability[]>; }; query: SocialAnalyticsQuery; }) => Promise<readonly SocialAnalyticsCapability[]>`
   - input: `{ adapter: { getCapabilitiesAsync: (query: SocialAnalyticsQuery) => Promise<readonly SocialAnalyticsCapability[]>; }; query: SocialAnalyticsQuery; }`
   - returns: `Promise<readonly SocialAnalyticsCapability[]>`
+
+## InstagramProfessionalAccount
+
+Kind: `type`
+Module: `src/types/instagramProfessional.ts`
+Source: `src/types/instagramProfessional.ts:15:1`
+
+Provider-verified account facts supplied by the host-owned authorization boundary.
+
+### Members
+
+| Name                 | Kind     | Type                                     | Required | Description |
+| -------------------- | -------- | ---------------------------------------- | -------- | ----------- |
+| accountType          | property | `"business" \| "creator"`                | yes      |             |
+| authorizationMode    | property | `InstagramProfessionalAuthorizationMode` | yes      |             |
+| carouselEnabled      | property | `boolean`                                | yes      |             |
+| carouselVideoEnabled | property | `boolean`                                | yes      |             |
+| commentsEnabled      | property | `boolean`                                | yes      |             |
+| insightsEnabled      | property | `boolean`                                | yes      |             |
+| instagramAccountId   | property | `string`                                 | yes      |             |
+| linkedFacebookPageId | property | `string \| undefined`                    | no       |             |
+
+## InstagramProfessionalAccountPort
+
+Kind: `type`
+Module: `src/types/instagramProfessional.ts`
+Source: `src/types/instagramProfessional.ts:27:1`
+
+Resolve the professional account binding without exposing credentials to Social.
+
+### Members
+
+| Name            | Kind     | Type                                                                         | Required | Description |
+| --------------- | -------- | ---------------------------------------------------------------------------- | -------- | ----------- |
+| getAccountAsync | property | `(target: SocialTargetRef) => Promise<InstagramProfessionalAccount \| null>` | yes      |             |
+
+## InstagramProfessionalAuthorizationMode
+
+Kind: `unknown`
+Module: `src/types/instagramProfessional.ts`
+Source: `src/types/instagramProfessional.ts:12:1`
+
+The two separate official grants supported by the Instagram Professional API.
+
+## InstagramProfessionalMediaSource
+
+Kind: `type`
+Module: `src/types/instagramProfessional.ts`
+Source: `src/types/instagramProfessional.ts:34:1`
+
+A resolved, HTTPS-only media source that the host has authorized for one operation.
+
+### Members
+
+| Name    | Kind     | Type     | Required | Description |
+| ------- | -------- | -------- | -------- | ----------- |
+| mediaId | property | `string` | yes      |             |
+| url     | property | `string` | yes      |             |
+
+## InstagramProfessionalMediaSourcePort
+
+Kind: `type`
+Module: `src/types/instagramProfessional.ts`
+Source: `src/types/instagramProfessional.ts:40:1`
+
+Resolve opaque Social media IDs to provider-acceptable sources without uploading media.
+
+### Members
+
+| Name         | Kind     | Type                                                                                                                                                 | Required | Description |
+| ------------ | -------- | ---------------------------------------------------------------------------------------------------------------------------------------------------- | -------- | ----------- |
+| resolveAsync | property | `(command: SocialActionCommand, authorizationRef: string, media: readonly SocialMediaRef[]) => Promise<readonly InstagramProfessionalMediaSource[]>` | yes      |             |
+
+## InstagramProfessionalModerationCommand
+
+Kind: `type`
+Module: `src/types/instagramProfessional.ts`
+Source: `src/types/instagramProfessional.ts:110:1`
+
+A moderation command intentionally limited to documented Instagram comment actions.
+
+### Members
+
+| Name         | Kind     | Type                 | Required | Description |
+| ------------ | -------- | -------------------- | -------- | ----------- |
+| action       | property | `"hide" \| "delete"` | yes      |             |
+| actorId      | property | `string`             | yes      |             |
+| commentId    | property | `string`             | yes      |             |
+| operationKey | property | `string`             | yes      |             |
+| target       | property | `SocialTargetRef`    | yes      |             |
+| tenantId     | property | `string`             | yes      |             |
+
+## InstagramProfessionalOperation
+
+Kind: `unknown`
+Module: `src/types/instagramProfessional.ts`
+Source: `src/types/instagramProfessional.ts:73:1`
+
+A durable adapter-owned operation stage used to prevent duplicate provider effects.
+
+## InstagramProfessionalOperationStore
+
+Kind: `type`
+Module: `src/types/instagramProfessional.ts`
+Source: `src/types/instagramProfessional.ts:99:1`
+
+Persist and retrieve adapter operation stages using the complete Social command identity.
+
+### Members
+
+| Name       | Kind     | Type                                                                                             | Required | Description |
+| ---------- | -------- | ------------------------------------------------------------------------------------------------ | -------- | ----------- |
+| claimAsync | property | `(operation: InstagramProfessionalOperation) => Promise<InstagramProfessionalOperation \| null>` | yes      |             |
+| getAsync   | property | `(command: SocialActionCommand) => Promise<InstagramProfessionalOperation \| null>`              | yes      |             |
+| saveAsync  | property | `(operation: InstagramProfessionalOperation) => Promise<void>`                                   | yes      |             |
+
+## InstagramProfessionalProvider
+
+Kind: `type`
+Module: `src/types/instagramProfessional.ts`
+Source: `src/types/instagramProfessional.ts:120:1`
+
+The public Instagram adapter combines Social execution with its eligible analytics reader.
+
+### Members
+
+| Name                 | Kind     | Type                                                                                                                                                                    | Required | Description |
+| -------------------- | -------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------- | ----------- |
+| executeAsync         | property | `(command: SocialActionCommand, authorizationRef: string) => Promise<import("./social.js").SocialProviderExecutionDecision>`                                            | yes      |             |
+| getCapabilitiesAsync | property | `(query: SocialAnalyticsQuery) => Promise<readonly SocialAnalyticsCapability[]>`                                                                                        | yes      |             |
+| getCapabilityAsync   | property | `(target: SocialTargetRef) => Promise<import("./social.js").SocialProviderCapability \| null>`                                                                          | yes      |             |
+| moderateCommentAsync | property | `(command: InstagramProfessionalModerationCommand, authorizationRef: string) => Promise<{ readonly receipt?: SocialReceipt; readonly diagnostic?: SocialDiagnostic; }>` | yes      |             |
+| provider             | property | `"instagram"`                                                                                                                                                           | yes      |             |
+| reconcileAsync       | property | `(command: SocialActionCommand, authorizationRef: string) => Promise<import("./social.js").SocialReconciliationDecision>`                                               | yes      |             |
+| retrieveAsync        | property | `(query: SocialAnalyticsQuery) => Promise<readonly SocialAnalyticsRetrieval[]>`                                                                                         | yes      |             |
+
+## InstagramProfessionalProviderOptions
+
+Kind: `type`
+Module: `src/types/instagramProfessional.ts`
+Source: `src/types/instagramProfessional.ts:132:1`
+
+Dependencies deliberately supplied by the trusted host that composes the provider adapter.
+
+### Members
+
+| Name        | Kind     | Type                                   | Required | Description |
+| ----------- | -------- | -------------------------------------- | -------- | ----------- |
+| account     | property | `InstagramProfessionalAccountPort`     | yes      |             |
+| mediaSource | property | `InstagramProfessionalMediaSourcePort` | yes      |             |
+| operations  | property | `InstagramProfessionalOperationStore`  | yes      |             |
+| transport   | property | `InstagramProfessionalTransport`       | yes      |             |
+
+## InstagramProfessionalRequest
+
+Kind: `type`
+Module: `src/types/instagramProfessional.ts`
+Source: `src/types/instagramProfessional.ts:49:1`
+
+One redacted request sent through the host's authenticated Instagram transport.
+
+### Members
+
+| Name             | Kind     | Type                                                       | Required | Description |
+| ---------------- | -------- | ---------------------------------------------------------- | -------- | ----------- |
+| authorizationRef | property | `string \| undefined`                                      | no       |             |
+| body             | property | `Readonly<Record<string, string \| boolean>> \| undefined` | no       |             |
+| method           | property | `"GET" \| "POST" \| "DELETE"`                              | yes      |             |
+| path             | property | `string`                                                   | yes      |             |
+| query            | property | `Readonly<Record<string, string>> \| undefined`            | no       |             |
+| target           | property | `SocialTargetRef`                                          | yes      |             |
+
+## InstagramProfessionalResponse
+
+Kind: `type`
+Module: `src/types/instagramProfessional.ts`
+Source: `src/types/instagramProfessional.ts:59:1`
+
+The minimal provider response surface required by the adapter.
+
+### Members
+
+| Name    | Kind     | Type                                                         | Required | Description |
+| ------- | -------- | ------------------------------------------------------------ | -------- | ----------- |
+| body    | property | `unknown`                                                    | no       |             |
+| headers | property | `Readonly<Record<string, string \| undefined>> \| undefined` | no       |             |
+| status  | property | `number`                                                     | yes      |             |
+
+## InstagramProfessionalTransport
+
+Kind: `type`
+Module: `src/types/instagramProfessional.ts`
+Source: `src/types/instagramProfessional.ts:66:1`
+
+An injected authenticated transport; it owns credentials, base hosts, and network I/O.
+
+### Members
+
+| Name         | Kind     | Type                                                                                | Required | Description |
+| ------------ | -------- | ----------------------------------------------------------------------------------- | -------- | ----------- |
+| requestAsync | property | `(request: InstagramProfessionalRequest) => Promise<InstagramProfessionalResponse>` | yes      |             |
 
 ## retrieveSocialAnalyticsAsync
 

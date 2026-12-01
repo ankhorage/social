@@ -1,5 +1,11 @@
 # @ankhorage/social
 
+## 0.5.0
+
+### Minor Changes
+
+- bddb2f3: Add the Instagram Professional provider adapter with distinct Instagram Login and Facebook Login capability handling, container publishing, comments, moderation, insights, and durable operation reconciliation.
+
 ## 0.4.0
 
 ### Minor Changes
