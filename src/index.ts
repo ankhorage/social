@@ -14,6 +14,22 @@ export type {
   FacebookPagesProvider,
   FacebookPagesTransport,
 } from './types/facebookPages.js';
+export { createInstagramProfessionalProvider } from './features/instagram/adapters/createInstagramProfessionalProvider.js';
+export type {
+  InstagramProfessionalAccount,
+  InstagramProfessionalAccountPort,
+  InstagramProfessionalAuthorizationMode,
+  InstagramProfessionalMediaSource,
+  InstagramProfessionalMediaSourcePort,
+  InstagramProfessionalModerationCommand,
+  InstagramProfessionalOperation,
+  InstagramProfessionalOperationStore,
+  InstagramProfessionalProvider,
+  InstagramProfessionalProviderOptions,
+  InstagramProfessionalRequest,
+  InstagramProfessionalResponse,
+  InstagramProfessionalTransport,
+} from './types/instagramProfessional.js';
 export type {
   SocialAction,
   SocialActionCapability,
