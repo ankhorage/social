@@ -1,0 +1,11 @@
+sequenceDiagram
+  participant participant_executeAsync as executeAsync
+  participant participant_executeSocialActionAsync as executeSocialActionAsync
+  participant participant_isValidSocialAction as isValidSocialAction
+  participant participant_verifyAsync as verifyAsync
+  participant_executeSocialActionAsync->>participant_isValidSocialAction: isValidSocialAction()
+  participant_isValidSocialAction-->>participant_executeSocialActionAsync: return
+  participant_executeSocialActionAsync->>participant_verifyAsync: authorization.verifyAsync()
+  participant_verifyAsync-->>participant_executeSocialActionAsync: return
+  participant_executeSocialActionAsync->>participant_executeAsync: provider.executeAsync()
+  participant_executeAsync-->>participant_executeSocialActionAsync: return

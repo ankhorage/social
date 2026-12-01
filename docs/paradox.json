@@ -1,7 +1,8 @@
 {
-  "packageName": "@ankhorage/social",
+  "packageName": "Ankhorage Social",
   "packageId": "@ankhorage/social",
-  "description": "",
+  "description": "Provides provider-neutral execution boundaries for publish, comment, and reaction actions.",
+  "purpose": "Give independently released applications a typed social-action dispatch boundary without coupling workflows to Connection, Flow, OAuth, credential storage, or provider SDKs.",
   "productDocumentation": null,
   "collaborators": true,
   "donation": {
@@ -17,7 +18,7 @@
     {
       "id": "npm",
       "label": "npm",
-      "value": "v0.0.0",
+      "value": "v0.1.0",
       "color": "cb3837"
     },
     {
@@ -74,31 +75,111 @@
   "entrypoints": ["src/index.ts"],
   "modules": [
     {
+      "path": "src/features/actions/application/executeSocialActionAsync.ts",
+      "isEntrypoint": false,
+      "dependencies": ["src/types/social.ts"],
+      "exports": ["executeSocialActionAsync"]
+    },
+    {
       "path": "src/index.test.ts",
       "isEntrypoint": false,
-      "dependencies": [],
+      "dependencies": ["src/index.ts"],
       "exports": []
     },
     {
       "path": "src/index.ts",
       "isEntrypoint": true,
       "dependencies": [],
-      "exports": ["default"]
+      "exports": [
+        "executeSocialActionAsync",
+        "SocialAction",
+        "SocialActionCommand",
+        "SocialAuthorizationDecision",
+        "SocialAuthorizationPort",
+        "SocialExecutionDecision",
+        "SocialProviderPort",
+        "SocialReceipt"
+      ]
+    },
+    {
+      "path": "src/types/social.ts",
+      "isEntrypoint": false,
+      "dependencies": [],
+      "exports": [
+        "SocialAction",
+        "SocialActionCommand",
+        "SocialAuthorizationDecision",
+        "SocialAuthorizationPort",
+        "SocialExecutionDecision",
+        "SocialProviderPort",
+        "SocialReceipt"
+      ]
     }
   ],
   "exports": [
     {
-      "name": "default",
+      "name": "executeSocialActionAsync",
       "title": null,
-      "description": null,
+      "description": "Validate and execute a social action through an explicit provider boundary.",
+      "isReadme": false,
+      "see": [],
+      "security": [],
+      "kind": "value",
+      "modulePath": "src/features/actions/application/executeSocialActionAsync.ts",
+      "sourceLocation": {
+        "filePath": "src/features/actions/application/executeSocialActionAsync.ts",
+        "line": 10,
+        "column": 14
+      },
+      "exportPaths": ["src/index.ts"],
+      "relatedSymbols": [
+        "SocialActionCommand",
+        "SocialAuthorizationPort",
+        "SocialExecutionDecision",
+        "SocialProviderPort"
+      ],
+      "signatures": [
+        {
+          "label": "(command: SocialActionCommand, authorization: SocialAuthorizationPort, provider: SocialProviderPort) => Promise<SocialExecutionDecision>",
+          "parameters": [
+            {
+              "name": "authorization",
+              "type": "SocialAuthorizationPort",
+              "required": true,
+              "description": null
+            },
+            {
+              "name": "command",
+              "type": "SocialActionCommand",
+              "required": true,
+              "description": null
+            },
+            {
+              "name": "provider",
+              "type": "SocialProviderPort",
+              "required": true,
+              "description": null
+            }
+          ],
+          "returnType": "Promise<SocialExecutionDecision>",
+          "returnDescription": null
+        }
+      ],
+      "members": [],
+      "structuredRows": []
+    },
+    {
+      "name": "SocialAction",
+      "title": null,
+      "description": "Provider-neutral social operations; provider-specific payloads belong in adapters.",
       "isReadme": false,
       "see": [],
       "security": [],
       "kind": "unknown",
-      "modulePath": "src/index.ts",
+      "modulePath": "src/types/social.ts",
       "sourceLocation": {
-        "filePath": "src/index.ts",
-        "line": 1,
+        "filePath": "src/types/social.ts",
+        "line": 2,
         "column": 1
       },
       "exportPaths": ["src/index.ts"],
@@ -106,18 +187,346 @@
       "signatures": [],
       "members": [],
       "structuredRows": []
+    },
+    {
+      "name": "SocialActionCommand",
+      "title": null,
+      "description": "One idempotent social operation dispatched to an explicitly selected provider.",
+      "isReadme": false,
+      "see": [],
+      "security": [],
+      "kind": "type",
+      "modulePath": "src/types/social.ts",
+      "sourceLocation": {
+        "filePath": "src/types/social.ts",
+        "line": 8,
+        "column": 1
+      },
+      "exportPaths": ["src/index.ts"],
+      "relatedSymbols": ["SocialAction"],
+      "signatures": [],
+      "members": [
+        {
+          "name": "action",
+          "kind": "property",
+          "type": "SocialAction",
+          "required": true,
+          "description": null
+        },
+        {
+          "name": "authorizationRef",
+          "kind": "property",
+          "type": "string",
+          "required": true,
+          "description": null
+        },
+        {
+          "name": "idempotencyKey",
+          "kind": "property",
+          "type": "string",
+          "required": true,
+          "description": null
+        },
+        {
+          "name": "provider",
+          "kind": "property",
+          "type": "string",
+          "required": true,
+          "description": null
+        }
+      ],
+      "structuredRows": []
+    },
+    {
+      "name": "SocialAuthorizationDecision",
+      "title": null,
+      "description": "Authorization result that reveals no credential or provider-specific authorization details.",
+      "isReadme": false,
+      "see": [],
+      "security": [],
+      "kind": "unknown",
+      "modulePath": "src/types/social.ts",
+      "sourceLocation": {
+        "filePath": "src/types/social.ts",
+        "line": 35,
+        "column": 1
+      },
+      "exportPaths": ["src/index.ts"],
+      "relatedSymbols": [],
+      "signatures": [],
+      "members": [],
+      "structuredRows": []
+    },
+    {
+      "name": "SocialAuthorizationPort",
+      "title": null,
+      "description": "Trusted host boundary for verifying an opaque authorization reference before social effects.",
+      "isReadme": false,
+      "see": [],
+      "security": [],
+      "kind": "type",
+      "modulePath": "src/types/social.ts",
+      "sourceLocation": {
+        "filePath": "src/types/social.ts",
+        "line": 30,
+        "column": 1
+      },
+      "exportPaths": ["src/index.ts"],
+      "relatedSymbols": ["SocialActionCommand", "SocialAuthorizationDecision"],
+      "signatures": [],
+      "members": [
+        {
+          "name": "verifyAsync",
+          "kind": "property",
+          "type": "(command: SocialActionCommand) => Promise<SocialAuthorizationDecision>",
+          "required": true,
+          "description": null
+        }
+      ],
+      "structuredRows": []
+    },
+    {
+      "name": "SocialExecutionDecision",
+      "title": null,
+      "description": "The dispatch decision does not conceal provider execution errors or imply a durable receipt.",
+      "isReadme": false,
+      "see": [],
+      "security": [],
+      "kind": "unknown",
+      "modulePath": "src/types/social.ts",
+      "sourceLocation": {
+        "filePath": "src/types/social.ts",
+        "line": 39,
+        "column": 1
+      },
+      "exportPaths": ["src/index.ts"],
+      "relatedSymbols": [],
+      "signatures": [],
+      "members": [],
+      "structuredRows": []
+    },
+    {
+      "name": "SocialProviderPort",
+      "title": null,
+      "description": "Provider adapter contract; adapters own authorization and enforce platform rules.",
+      "isReadme": false,
+      "see": [],
+      "security": [],
+      "kind": "type",
+      "modulePath": "src/types/social.ts",
+      "sourceLocation": {
+        "filePath": "src/types/social.ts",
+        "line": 23,
+        "column": 1
+      },
+      "exportPaths": ["src/index.ts"],
+      "relatedSymbols": ["SocialActionCommand", "SocialReceipt"],
+      "signatures": [],
+      "members": [
+        {
+          "name": "executeAsync",
+          "kind": "property",
+          "type": "(command: SocialActionCommand) => Promise<SocialReceipt>",
+          "required": true,
+          "description": null
+        },
+        {
+          "name": "provider",
+          "kind": "property",
+          "type": "string",
+          "required": true,
+          "description": null
+        },
+        {
+          "name": "supportedActions",
+          "kind": "property",
+          "type": "readonly (\"publish\" | \"comment\" | \"react\")[]",
+          "required": true,
+          "description": null
+        }
+      ],
+      "structuredRows": []
+    },
+    {
+      "name": "SocialReceipt",
+      "title": null,
+      "description": "Receipt supplied by the provider adapter; persistence and deduplication stay adapter-owned.",
+      "isReadme": false,
+      "see": [],
+      "security": [],
+      "kind": "type",
+      "modulePath": "src/types/social.ts",
+      "sourceLocation": {
+        "filePath": "src/types/social.ts",
+        "line": 16,
+        "column": 1
+      },
+      "exportPaths": ["src/index.ts"],
+      "relatedSymbols": [],
+      "signatures": [],
+      "members": [
+        {
+          "name": "receiptId",
+          "kind": "property",
+          "type": "string",
+          "required": true,
+          "description": null
+        },
+        {
+          "name": "resourceId",
+          "kind": "property",
+          "type": "string | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "resourceUrl",
+          "kind": "property",
+          "type": "string | undefined",
+          "required": false,
+          "description": null
+        }
+      ],
+      "structuredRows": []
     }
   ],
   "components": [],
-  "sourceFunctions": [],
-  "sequenceScenarios": [],
+  "sourceFunctions": [
+    {
+      "name": "executeSocialActionAsync",
+      "description": "Validate and execute a social action through an explicit provider boundary.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/actions/application/executeSocialActionAsync.ts",
+        "line": 10,
+        "column": 14
+      }
+    },
+    {
+      "name": "isValidSocialAction",
+      "description": "Reject empty content before invoking an external provider.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/actions/application/executeSocialActionAsync.ts",
+        "line": 44,
+        "column": 7
+      }
+    },
+    {
+      "name": "registerSuccessfulDispatchTests",
+      "description": "Register unit tests for provider-approved social actions.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/index.test.ts",
+        "line": 28,
+        "column": 1
+      }
+    },
+    {
+      "name": "registerRejectionTests",
+      "description": "Register unit tests for dispatch rejections made before provider execution.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/index.test.ts",
+        "line": 74,
+        "column": 1
+      }
+    },
+    {
+      "name": "registerInvalidCommandTest",
+      "description": "Register a unit test for malformed action commands.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/index.test.ts",
+        "line": 105,
+        "column": 1
+      }
+    },
+    {
+      "name": "registerAuthorizationRejectionTest",
+      "description": "Register a unit test for authorization rejection before provider execution.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/index.test.ts",
+        "line": 134,
+        "column": 1
+      }
+    }
+  ],
+  "sequenceScenarios": [
+    {
+      "kind": "export",
+      "name": "executeSocialActionAsync",
+      "sourcePath": "src/features/actions/application/executeSocialActionAsync.ts",
+      "symbolName": "executeSocialActionAsync",
+      "description": "Validate and execute a social action through an explicit provider boundary.",
+      "isReadme": false
+    }
+  ],
   "graphs": {
-    "imports": [],
+    "imports": [
+      {
+        "fromPath": "src/index.test.ts",
+        "toPath": "src/index.ts",
+        "sourcePath": "src/index.test.ts"
+      },
+      {
+        "fromPath": "src/index.ts",
+        "toPath": "src/features/actions/application/executeSocialActionAsync.ts",
+        "sourcePath": "src/index.ts"
+      },
+      {
+        "fromPath": "src/index.ts",
+        "toPath": "src/types/social.ts",
+        "sourcePath": "src/index.ts"
+      },
+      {
+        "fromPath": "src/features/actions/application/executeSocialActionAsync.ts",
+        "toPath": "src/types/social.ts",
+        "sourcePath": "src/features/actions/application/executeSocialActionAsync.ts"
+      }
+    ],
     "calls": [
       {
         "fromSymbol": "src/index.test.ts",
+        "toSymbol": "describe",
+        "callExpression": "describe",
+        "sourcePath": "src/index.test.ts"
+      },
+      {
+        "fromSymbol": "src/index.test.ts",
+        "toSymbol": "registerSuccessfulDispatchTests",
+        "callExpression": "registerSuccessfulDispatchTests",
+        "sourcePath": "src/index.test.ts"
+      },
+      {
+        "fromSymbol": "src/index.test.ts",
+        "toSymbol": "registerRejectionTests",
+        "callExpression": "registerRejectionTests",
+        "sourcePath": "src/index.test.ts"
+      },
+      {
+        "fromSymbol": "src/index.test.ts",
+        "toSymbol": "registerAuthorizationRejectionTest",
+        "callExpression": "registerAuthorizationRejectionTest",
+        "sourcePath": "src/index.test.ts"
+      },
+      {
+        "fromSymbol": "registerSuccessfulDispatchTests",
         "toSymbol": "it",
         "callExpression": "it",
+        "sourcePath": "src/index.test.ts"
+      },
+      {
+        "fromSymbol": "src/index.test.ts",
+        "toSymbol": "mock",
+        "callExpression": "mock",
         "sourcePath": "src/index.test.ts"
       },
       {
@@ -125,9 +534,103 @@
         "toSymbol": "expect",
         "callExpression": "expect",
         "sourcePath": "src/index.test.ts"
+      },
+      {
+        "fromSymbol": "src/index.test.ts",
+        "toSymbol": "executeSocialActionAsync",
+        "callExpression": "executeSocialActionAsync",
+        "sourcePath": "src/index.test.ts"
+      },
+      {
+        "fromSymbol": "registerRejectionTests",
+        "toSymbol": "it",
+        "callExpression": "it",
+        "sourcePath": "src/index.test.ts"
+      },
+      {
+        "fromSymbol": "registerRejectionTests",
+        "toSymbol": "registerInvalidCommandTest",
+        "callExpression": "registerInvalidCommandTest",
+        "sourcePath": "src/index.test.ts"
+      },
+      {
+        "fromSymbol": "registerInvalidCommandTest",
+        "toSymbol": "it",
+        "callExpression": "it",
+        "sourcePath": "src/index.test.ts"
+      },
+      {
+        "fromSymbol": "registerAuthorizationRejectionTest",
+        "toSymbol": "it",
+        "callExpression": "it",
+        "sourcePath": "src/index.test.ts"
+      },
+      {
+        "fromSymbol": "executeSocialActionAsync",
+        "toSymbol": "isValidSocialAction",
+        "callExpression": "isValidSocialAction",
+        "sourcePath": "src/features/actions/application/executeSocialActionAsync.ts"
+      },
+      {
+        "fromSymbol": "executeSocialActionAsync",
+        "toSymbol": "verifyAsync",
+        "callExpression": "authorization.verifyAsync",
+        "sourcePath": "src/features/actions/application/executeSocialActionAsync.ts"
+      },
+      {
+        "fromSymbol": "executeSocialActionAsync",
+        "toSymbol": "executeAsync",
+        "callExpression": "provider.executeAsync",
+        "sourcePath": "src/features/actions/application/executeSocialActionAsync.ts"
       }
     ],
-    "typeReferences": [],
+    "typeReferences": [
+      {
+        "fromSymbol": "executeSocialActionAsync",
+        "toType": "SocialActionCommand",
+        "sourcePath": "src/features/actions/application/executeSocialActionAsync.ts"
+      },
+      {
+        "fromSymbol": "executeSocialActionAsync",
+        "toType": "SocialAuthorizationPort",
+        "sourcePath": "src/features/actions/application/executeSocialActionAsync.ts"
+      },
+      {
+        "fromSymbol": "executeSocialActionAsync",
+        "toType": "SocialExecutionDecision",
+        "sourcePath": "src/features/actions/application/executeSocialActionAsync.ts"
+      },
+      {
+        "fromSymbol": "executeSocialActionAsync",
+        "toType": "SocialProviderPort",
+        "sourcePath": "src/features/actions/application/executeSocialActionAsync.ts"
+      },
+      {
+        "fromSymbol": "SocialActionCommand",
+        "toType": "SocialAction",
+        "sourcePath": "src/types/social.ts"
+      },
+      {
+        "fromSymbol": "SocialAuthorizationPort",
+        "toType": "SocialActionCommand",
+        "sourcePath": "src/types/social.ts"
+      },
+      {
+        "fromSymbol": "SocialAuthorizationPort",
+        "toType": "SocialAuthorizationDecision",
+        "sourcePath": "src/types/social.ts"
+      },
+      {
+        "fromSymbol": "SocialProviderPort",
+        "toType": "SocialActionCommand",
+        "sourcePath": "src/types/social.ts"
+      },
+      {
+        "fromSymbol": "SocialProviderPort",
+        "toType": "SocialReceipt",
+        "sourcePath": "src/types/social.ts"
+      }
+    ],
     "componentComposition": []
   }
 }

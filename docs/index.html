@@ -3,7 +3,7 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>@ankhorage/social • Paradox</title>
+    <title>Ankhorage Social • Paradox</title>
     <style>
       :root {
         color-scheme: light;
@@ -184,9 +184,14 @@
     <div class="layout">
       <aside class="sidebar">
         <p class="muted">Generated with Paradox</p>
-        <h1>@ankhorage/social</h1>
-        <p></p>
-
+        <h1>Ankhorage Social</h1>
+        <p>
+          Provides provider-neutral execution boundaries for publish, comment, and reaction actions.
+        </p>
+        <p>
+          Give independently released applications a typed social-action dispatch boundary without
+          coupling workflows to Connection, Flow, OAuth, credential storage, or provider SDKs.
+        </p>
         <input id="search" class="search" type="search" placeholder="Search current view" />
         <nav aria-label="Documentation sections">
           <ul class="nav-list">
@@ -194,6 +199,22 @@
               <button class="nav-button" type="button" data-target="home" aria-current="page">
                 Home
                 <small>Overview, CLI, public API, diagrams</small>
+              </button>
+            </li>
+            <li>
+              <button
+                class="nav-button"
+                type="button"
+                data-target="src/features/actions/application/executeSocialActionAsync.ts"
+              >
+                src/features/actions/application/executeSocialActionAsync.ts
+                <small>2 functions</small>
+              </button>
+            </li>
+            <li>
+              <button class="nav-button" type="button" data-target="src/index.test.ts">
+                src/index.test.ts
+                <small>4 functions</small>
               </button>
             </li>
           </ul>
@@ -204,9 +225,9 @@
           <section class="panel">
             <h2>Package overview</h2>
             <div class="summary">
-              <div><strong>1</strong><span class="muted">public exports</span></div>
+              <div><strong>8</strong><span class="muted">public exports</span></div>
               <div><strong>0</strong><span class="muted">components</span></div>
-              <div><strong>2</strong><span class="muted">modules</span></div>
+              <div><strong>4</strong><span class="muted">modules</span></div>
               <div><strong>1</strong><span class="muted">entrypoints</span></div>
             </div>
             <h3>Entrypoints</h3>
@@ -221,35 +242,393 @@
           </section>
           <section class="panel">
             <h2>Modules</h2>
-            <article class="item" data-search="src/index.test.ts">
+            <article
+              class="item"
+              data-search="src/features/actions/application/executeSocialActionAsync.ts src/types/social.ts executeSocialActionAsync"
+            >
+              <h3>src/features/actions/application/executeSocialActionAsync.ts</h3>
+              <p class="muted">Referenced module</p>
+              <p><strong>Dependencies:</strong> <code>src/types/social.ts</code></p>
+              <p><strong>Exports:</strong> <code>executeSocialActionAsync</code></p>
+            </article>
+            <article class="item" data-search="src/index.test.ts src/index.ts">
               <h3>src/index.test.ts</h3>
               <p class="muted">Referenced module</p>
-              <p><strong>Dependencies:</strong> <span class="empty">None</span></p>
+              <p><strong>Dependencies:</strong> <code>src/index.ts</code></p>
               <p><strong>Exports:</strong> <span class="empty">None</span></p>
             </article>
-            <article class="item" data-search="src/index.ts default">
+            <article
+              class="item"
+              data-search="src/index.ts executeSocialActionAsync SocialAction SocialActionCommand SocialAuthorizationDecision SocialAuthorizationPort SocialExecutionDecision SocialProviderPort SocialReceipt"
+            >
               <h3>src/index.ts</h3>
               <p class="muted">Configured entrypoint</p>
               <p><strong>Dependencies:</strong> <span class="empty">None</span></p>
-              <p><strong>Exports:</strong> <code>default</code></p>
+              <p>
+                <strong>Exports:</strong> <code>executeSocialActionAsync</code>,
+                <code>SocialAction</code>, <code>SocialActionCommand</code>,
+                <code>SocialAuthorizationDecision</code>, <code>SocialAuthorizationPort</code>,
+                <code>SocialExecutionDecision</code>, <code>SocialProviderPort</code>,
+                <code>SocialReceipt</code>
+              </p>
+            </article>
+            <article
+              class="item"
+              data-search="src/types/social.ts SocialAction SocialActionCommand SocialAuthorizationDecision SocialAuthorizationPort SocialExecutionDecision SocialProviderPort SocialReceipt"
+            >
+              <h3>src/types/social.ts</h3>
+              <p class="muted">Referenced module</p>
+              <p><strong>Dependencies:</strong> <span class="empty">None</span></p>
+              <p>
+                <strong>Exports:</strong> <code>SocialAction</code>,
+                <code>SocialActionCommand</code>, <code>SocialAuthorizationDecision</code>,
+                <code>SocialAuthorizationPort</code>, <code>SocialExecutionDecision</code>,
+                <code>SocialProviderPort</code>, <code>SocialReceipt</code>
+              </p>
             </article>
           </section>
           <section class="panel">
             <h2>Public API</h2>
 
             <section>
-              <h3>src/index.ts</h3>
+              <h3>src/features/actions/application/executeSocialActionAsync.ts</h3>
               <article
                 class="item"
-                id="symbol-default"
-                data-search="default  unknown src/index.ts "
+                id="symbol-executesocialactionasync"
+                data-search="executeSocialActionAsync  value src/features/actions/application/executeSocialActionAsync.ts Validate and execute a social action through an explicit provider boundary. SocialActionCommand SocialAuthorizationPort SocialExecutionDecision SocialProviderPort (command: SocialActionCommand, authorization: SocialAuthorizationPort, provider: SocialProviderPort) =&gt; Promise&lt;SocialExecutionDecision&gt;"
               >
-                <h4>default</h4>
+                <h4>executeSocialActionAsync</h4>
 
-                <p class="muted">unknown • <code>src/index.ts:1:1</code></p>
+                <p class="muted">
+                  value •
+                  <code>src/features/actions/application/executeSocialActionAsync.ts:10:14</code>
+                </p>
+                <p>Validate and execute a social action through an explicit provider boundary.</p>
+
+                <p><strong>Export paths:</strong> <code>src/index.ts</code></p>
+                <div>
+                  <strong>Related symbols:</strong>
+                  <ul class="chips">
+                    <li class="chip">SocialActionCommand</li>
+                    <li class="chip">SocialAuthorizationPort</li>
+                    <li class="chip">SocialExecutionDecision</li>
+                    <li class="chip">SocialProviderPort</li>
+                  </ul>
+                </div>
+                <div>
+                  <h5>Signature</h5>
+                  <pre>
+(command: SocialActionCommand, authorization: SocialAuthorizationPort, provider: SocialProviderPort) =&gt; Promise&lt;SocialExecutionDecision&gt;</pre>
+                  <table>
+                    <thead>
+                      <tr>
+                        <th>Parameter</th>
+                        <th>Type</th>
+                        <th>Required</th>
+                        <th>Description</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      <tr>
+                        <td><code>authorization</code></td>
+                        <td><code>SocialAuthorizationPort</code></td>
+                        <td>yes</td>
+                        <td></td>
+                      </tr>
+                      <tr>
+                        <td><code>command</code></td>
+                        <td><code>SocialActionCommand</code></td>
+                        <td>yes</td>
+                        <td></td>
+                      </tr>
+                      <tr>
+                        <td><code>provider</code></td>
+                        <td><code>SocialProviderPort</code></td>
+                        <td>yes</td>
+                        <td></td>
+                      </tr>
+                    </tbody>
+                  </table>
+                  <p>
+                    <strong>Returns:</strong> <code>Promise&lt;SocialExecutionDecision&gt;</code>
+                  </p>
+                </div>
+              </article>
+            </section>
+            <section>
+              <h3>src/types/social.ts</h3>
+              <article
+                class="item"
+                id="symbol-socialaction"
+                data-search="SocialAction  unknown src/types/social.ts Provider-neutral social operations; provider-specific payloads belong in adapters."
+              >
+                <h4>SocialAction</h4>
+
+                <p class="muted">unknown • <code>src/types/social.ts:2:1</code></p>
+                <p>
+                  Provider-neutral social operations; provider-specific payloads belong in adapters.
+                </p>
 
                 <p><strong>Export paths:</strong> <code>src/index.ts</code></p>
                 <div><strong>Related symbols:</strong> <span class="empty">None</span></div>
+              </article>
+              <article
+                class="item"
+                id="symbol-socialactioncommand"
+                data-search="SocialActionCommand  type src/types/social.ts One idempotent social operation dispatched to an explicitly selected provider. SocialAction"
+              >
+                <h4>SocialActionCommand</h4>
+
+                <p class="muted">type • <code>src/types/social.ts:8:1</code></p>
+                <p>
+                  One idempotent social operation dispatched to an explicitly selected provider.
+                </p>
+
+                <p><strong>Export paths:</strong> <code>src/index.ts</code></p>
+                <div>
+                  <strong>Related symbols:</strong>
+                  <ul class="chips">
+                    <li class="chip">SocialAction</li>
+                  </ul>
+                </div>
+
+                <table>
+                  <thead>
+                    <tr>
+                      <th>Member</th>
+                      <th>Kind</th>
+                      <th>Type</th>
+                      <th>Required</th>
+                      <th>Description</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td><code>action</code></td>
+                      <td>property</td>
+                      <td><code>SocialAction</code></td>
+                      <td>yes</td>
+                      <td></td>
+                    </tr>
+                    <tr>
+                      <td><code>authorizationRef</code></td>
+                      <td>property</td>
+                      <td><code>string</code></td>
+                      <td>yes</td>
+                      <td></td>
+                    </tr>
+                    <tr>
+                      <td><code>idempotencyKey</code></td>
+                      <td>property</td>
+                      <td><code>string</code></td>
+                      <td>yes</td>
+                      <td></td>
+                    </tr>
+                    <tr>
+                      <td><code>provider</code></td>
+                      <td>property</td>
+                      <td><code>string</code></td>
+                      <td>yes</td>
+                      <td></td>
+                    </tr>
+                  </tbody>
+                </table>
+              </article>
+              <article
+                class="item"
+                id="symbol-socialauthorizationdecision"
+                data-search="SocialAuthorizationDecision  unknown src/types/social.ts Authorization result that reveals no credential or provider-specific authorization details."
+              >
+                <h4>SocialAuthorizationDecision</h4>
+
+                <p class="muted">unknown • <code>src/types/social.ts:35:1</code></p>
+                <p>
+                  Authorization result that reveals no credential or provider-specific authorization
+                  details.
+                </p>
+
+                <p><strong>Export paths:</strong> <code>src/index.ts</code></p>
+                <div><strong>Related symbols:</strong> <span class="empty">None</span></div>
+              </article>
+              <article
+                class="item"
+                id="symbol-socialauthorizationport"
+                data-search="SocialAuthorizationPort  type src/types/social.ts Trusted host boundary for verifying an opaque authorization reference before social effects. SocialActionCommand SocialAuthorizationDecision"
+              >
+                <h4>SocialAuthorizationPort</h4>
+
+                <p class="muted">type • <code>src/types/social.ts:30:1</code></p>
+                <p>
+                  Trusted host boundary for verifying an opaque authorization reference before
+                  social effects.
+                </p>
+
+                <p><strong>Export paths:</strong> <code>src/index.ts</code></p>
+                <div>
+                  <strong>Related symbols:</strong>
+                  <ul class="chips">
+                    <li class="chip">SocialActionCommand</li>
+                    <li class="chip">SocialAuthorizationDecision</li>
+                  </ul>
+                </div>
+
+                <table>
+                  <thead>
+                    <tr>
+                      <th>Member</th>
+                      <th>Kind</th>
+                      <th>Type</th>
+                      <th>Required</th>
+                      <th>Description</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td><code>verifyAsync</code></td>
+                      <td>property</td>
+                      <td>
+                        <code
+                          >(command: SocialActionCommand) =&gt;
+                          Promise&lt;SocialAuthorizationDecision&gt;</code
+                        >
+                      </td>
+                      <td>yes</td>
+                      <td></td>
+                    </tr>
+                  </tbody>
+                </table>
+              </article>
+              <article
+                class="item"
+                id="symbol-socialexecutiondecision"
+                data-search="SocialExecutionDecision  unknown src/types/social.ts The dispatch decision does not conceal provider execution errors or imply a durable receipt."
+              >
+                <h4>SocialExecutionDecision</h4>
+
+                <p class="muted">unknown • <code>src/types/social.ts:39:1</code></p>
+                <p>
+                  The dispatch decision does not conceal provider execution errors or imply a
+                  durable receipt.
+                </p>
+
+                <p><strong>Export paths:</strong> <code>src/index.ts</code></p>
+                <div><strong>Related symbols:</strong> <span class="empty">None</span></div>
+              </article>
+              <article
+                class="item"
+                id="symbol-socialproviderport"
+                data-search="SocialProviderPort  type src/types/social.ts Provider adapter contract; adapters own authorization and enforce platform rules. SocialActionCommand SocialReceipt"
+              >
+                <h4>SocialProviderPort</h4>
+
+                <p class="muted">type • <code>src/types/social.ts:23:1</code></p>
+                <p>
+                  Provider adapter contract; adapters own authorization and enforce platform rules.
+                </p>
+
+                <p><strong>Export paths:</strong> <code>src/index.ts</code></p>
+                <div>
+                  <strong>Related symbols:</strong>
+                  <ul class="chips">
+                    <li class="chip">SocialActionCommand</li>
+                    <li class="chip">SocialReceipt</li>
+                  </ul>
+                </div>
+
+                <table>
+                  <thead>
+                    <tr>
+                      <th>Member</th>
+                      <th>Kind</th>
+                      <th>Type</th>
+                      <th>Required</th>
+                      <th>Description</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td><code>executeAsync</code></td>
+                      <td>property</td>
+                      <td>
+                        <code
+                          >(command: SocialActionCommand) =&gt; Promise&lt;SocialReceipt&gt;</code
+                        >
+                      </td>
+                      <td>yes</td>
+                      <td></td>
+                    </tr>
+                    <tr>
+                      <td><code>provider</code></td>
+                      <td>property</td>
+                      <td><code>string</code></td>
+                      <td>yes</td>
+                      <td></td>
+                    </tr>
+                    <tr>
+                      <td><code>supportedActions</code></td>
+                      <td>property</td>
+                      <td>
+                        <code
+                          >readonly (&quot;publish&quot; | &quot;comment&quot; |
+                          &quot;react&quot;)[]</code
+                        >
+                      </td>
+                      <td>yes</td>
+                      <td></td>
+                    </tr>
+                  </tbody>
+                </table>
+              </article>
+              <article
+                class="item"
+                id="symbol-socialreceipt"
+                data-search="SocialReceipt  type src/types/social.ts Receipt supplied by the provider adapter; persistence and deduplication stay adapter-owned."
+              >
+                <h4>SocialReceipt</h4>
+
+                <p class="muted">type • <code>src/types/social.ts:16:1</code></p>
+                <p>
+                  Receipt supplied by the provider adapter; persistence and deduplication stay
+                  adapter-owned.
+                </p>
+
+                <p><strong>Export paths:</strong> <code>src/index.ts</code></p>
+                <div><strong>Related symbols:</strong> <span class="empty">None</span></div>
+
+                <table>
+                  <thead>
+                    <tr>
+                      <th>Member</th>
+                      <th>Kind</th>
+                      <th>Type</th>
+                      <th>Required</th>
+                      <th>Description</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td><code>receiptId</code></td>
+                      <td>property</td>
+                      <td><code>string</code></td>
+                      <td>yes</td>
+                      <td></td>
+                    </tr>
+                    <tr>
+                      <td><code>resourceId</code></td>
+                      <td>property</td>
+                      <td><code>string | undefined</code></td>
+                      <td>no</td>
+                      <td></td>
+                    </tr>
+                    <tr>
+                      <td><code>resourceUrl</code></td>
+                      <td>property</td>
+                      <td><code>string | undefined</code></td>
+                      <td>no</td>
+                      <td></td>
+                    </tr>
+                  </tbody>
+                </table>
               </article>
             </section>
           </section>
@@ -266,22 +645,35 @@
               <h3>Architecture overview</h3>
               <p class="muted"><code>diagrams/architecture-overview.mmd</code></p>
               <div class="mermaid">
-                graph TD package__ankhorage_social[&quot;@ankhorage/social&quot;]
+                graph TD package__ankhorage_social[&quot;Ankhorage Social&quot;]
                 entrypoint_src_index_ts[&quot;src/index.ts&quot;] package__ankhorage_social --&gt;
-                entrypoint_src_index_ts module_src_index_test_ts[&quot;src/index.test.ts&quot;]
-                package__ankhorage_social -.-&gt; module_src_index_test_ts
-                module_src_index_ts[&quot;src/index.ts&quot;]
+                entrypoint_src_index_ts
+                module_src_features_actions_application_executeSocialActionAsync_ts[&quot;src/features/actions/application/executeSocialActionAsync.ts&quot;]
+                package__ankhorage_social -.-&gt;
+                module_src_features_actions_application_executeSocialActionAsync_ts
+                module_src_features_actions_application_executeSocialActionAsync_ts --&gt;
+                module_src_types_social_ts module_src_index_test_ts[&quot;src/index.test.ts&quot;]
+                package__ankhorage_social -.-&gt; module_src_index_test_ts module_src_index_test_ts
+                --&gt; module_src_index_ts module_src_index_ts[&quot;src/index.ts&quot;]
+                module_src_types_social_ts[&quot;src/types/social.ts&quot;]
+                package__ankhorage_social -.-&gt; module_src_types_social_ts
               </div>
               <details>
                 <summary>View Mermaid source</summary>
                 <pre>
 graph TD
-  package__ankhorage_social[&quot;@ankhorage/social&quot;]
+  package__ankhorage_social[&quot;Ankhorage Social&quot;]
   entrypoint_src_index_ts[&quot;src/index.ts&quot;]
   package__ankhorage_social --&gt; entrypoint_src_index_ts
+  module_src_features_actions_application_executeSocialActionAsync_ts[&quot;src/features/actions/application/executeSocialActionAsync.ts&quot;]
+  package__ankhorage_social -.-&gt; module_src_features_actions_application_executeSocialActionAsync_ts
+  module_src_features_actions_application_executeSocialActionAsync_ts --&gt; module_src_types_social_ts
   module_src_index_test_ts[&quot;src/index.test.ts&quot;]
   package__ankhorage_social -.-&gt; module_src_index_test_ts
+  module_src_index_test_ts --&gt; module_src_index_ts
   module_src_index_ts[&quot;src/index.ts&quot;]
+  module_src_types_social_ts[&quot;src/types/social.ts&quot;]
+  package__ankhorage_social -.-&gt; module_src_types_social_ts
 </pre>
               </details>
             </article>
@@ -292,17 +684,24 @@ graph TD
               <h3>Module relationships</h3>
               <p class="muted"><code>diagrams/module-relationships.mmd</code></p>
               <div class="mermaid">
-                graph LR module_src_index_test_ts[&quot;src/index.test.ts&quot;]
-                module_src_index_ts[&quot;src/index.ts&quot;] module_src_index_test_ts -.-&gt;
-                module_src_index_ts
+                graph LR
+                module_src_features_actions_application_executeSocialActionAsync_ts[&quot;src/features/actions/application/executeSocialActionAsync.ts&quot;]
+                module_src_index_test_ts[&quot;src/index.test.ts&quot;]
+                module_src_index_ts[&quot;src/index.ts&quot;]
+                module_src_types_social_ts[&quot;src/types/social.ts&quot;]
+                module_src_features_actions_application_executeSocialActionAsync_ts --&gt;
+                module_src_types_social_ts module_src_index_test_ts --&gt; module_src_index_ts
               </div>
               <details>
                 <summary>View Mermaid source</summary>
                 <pre>
 graph LR
+  module_src_features_actions_application_executeSocialActionAsync_ts[&quot;src/features/actions/application/executeSocialActionAsync.ts&quot;]
   module_src_index_test_ts[&quot;src/index.test.ts&quot;]
   module_src_index_ts[&quot;src/index.ts&quot;]
-  module_src_index_test_ts -.-&gt; module_src_index_ts
+  module_src_types_social_ts[&quot;src/types/social.ts&quot;]
+  module_src_features_actions_application_executeSocialActionAsync_ts --&gt; module_src_types_social_ts
+  module_src_index_test_ts --&gt; module_src_index_ts
 </pre>
               </details>
             </article>
@@ -310,18 +709,107 @@ graph LR
               <h3>Export graph</h3>
               <p class="muted"><code>diagrams/export-graph.mmd</code></p>
               <div class="mermaid">
-                graph LR module_src_index_test_ts[&quot;src/index.test.ts&quot;]
-                module_src_index_ts[&quot;src/index.ts&quot;] export_default[&quot;default&quot;]
-                module_src_index_ts --&gt; export_default
+                graph LR
+                module_src_features_actions_application_executeSocialActionAsync_ts[&quot;src/features/actions/application/executeSocialActionAsync.ts&quot;]
+                module_src_index_test_ts[&quot;src/index.test.ts&quot;]
+                module_src_index_ts[&quot;src/index.ts&quot;]
+                module_src_types_social_ts[&quot;src/types/social.ts&quot;]
+                export_executeSocialActionAsync[&quot;executeSocialActionAsync&quot;]
+                module_src_features_actions_application_executeSocialActionAsync_ts --&gt;
+                export_executeSocialActionAsync export_executeSocialActionAsync -.-&gt;
+                export_SocialActionCommand export_executeSocialActionAsync -.-&gt;
+                export_SocialAuthorizationPort export_executeSocialActionAsync -.-&gt;
+                export_SocialExecutionDecision export_executeSocialActionAsync -.-&gt;
+                export_SocialProviderPort export_SocialAction[&quot;SocialAction&quot;]
+                module_src_types_social_ts --&gt; export_SocialAction
+                export_SocialActionCommand[&quot;SocialActionCommand&quot;]
+                module_src_types_social_ts --&gt; export_SocialActionCommand
+                export_SocialActionCommand -.-&gt; export_SocialAction
+                export_SocialAuthorizationDecision[&quot;SocialAuthorizationDecision&quot;]
+                module_src_types_social_ts --&gt; export_SocialAuthorizationDecision
+                export_SocialAuthorizationPort[&quot;SocialAuthorizationPort&quot;]
+                module_src_types_social_ts --&gt; export_SocialAuthorizationPort
+                export_SocialAuthorizationPort -.-&gt; export_SocialActionCommand
+                export_SocialAuthorizationPort -.-&gt; export_SocialAuthorizationDecision
+                export_SocialExecutionDecision[&quot;SocialExecutionDecision&quot;]
+                module_src_types_social_ts --&gt; export_SocialExecutionDecision
+                export_SocialProviderPort[&quot;SocialProviderPort&quot;] module_src_types_social_ts
+                --&gt; export_SocialProviderPort export_SocialProviderPort -.-&gt;
+                export_SocialActionCommand export_SocialProviderPort -.-&gt; export_SocialReceipt
+                export_SocialReceipt[&quot;SocialReceipt&quot;] module_src_types_social_ts --&gt;
+                export_SocialReceipt
               </div>
               <details>
                 <summary>View Mermaid source</summary>
                 <pre>
 graph LR
+  module_src_features_actions_application_executeSocialActionAsync_ts[&quot;src/features/actions/application/executeSocialActionAsync.ts&quot;]
   module_src_index_test_ts[&quot;src/index.test.ts&quot;]
   module_src_index_ts[&quot;src/index.ts&quot;]
-  export_default[&quot;default&quot;]
-  module_src_index_ts --&gt; export_default
+  module_src_types_social_ts[&quot;src/types/social.ts&quot;]
+  export_executeSocialActionAsync[&quot;executeSocialActionAsync&quot;]
+  module_src_features_actions_application_executeSocialActionAsync_ts --&gt; export_executeSocialActionAsync
+  export_executeSocialActionAsync -.-&gt; export_SocialActionCommand
+  export_executeSocialActionAsync -.-&gt; export_SocialAuthorizationPort
+  export_executeSocialActionAsync -.-&gt; export_SocialExecutionDecision
+  export_executeSocialActionAsync -.-&gt; export_SocialProviderPort
+  export_SocialAction[&quot;SocialAction&quot;]
+  module_src_types_social_ts --&gt; export_SocialAction
+  export_SocialActionCommand[&quot;SocialActionCommand&quot;]
+  module_src_types_social_ts --&gt; export_SocialActionCommand
+  export_SocialActionCommand -.-&gt; export_SocialAction
+  export_SocialAuthorizationDecision[&quot;SocialAuthorizationDecision&quot;]
+  module_src_types_social_ts --&gt; export_SocialAuthorizationDecision
+  export_SocialAuthorizationPort[&quot;SocialAuthorizationPort&quot;]
+  module_src_types_social_ts --&gt; export_SocialAuthorizationPort
+  export_SocialAuthorizationPort -.-&gt; export_SocialActionCommand
+  export_SocialAuthorizationPort -.-&gt; export_SocialAuthorizationDecision
+  export_SocialExecutionDecision[&quot;SocialExecutionDecision&quot;]
+  module_src_types_social_ts --&gt; export_SocialExecutionDecision
+  export_SocialProviderPort[&quot;SocialProviderPort&quot;]
+  module_src_types_social_ts --&gt; export_SocialProviderPort
+  export_SocialProviderPort -.-&gt; export_SocialActionCommand
+  export_SocialProviderPort -.-&gt; export_SocialReceipt
+  export_SocialReceipt[&quot;SocialReceipt&quot;]
+  module_src_types_social_ts --&gt; export_SocialReceipt
+</pre>
+              </details>
+            </article>
+            <article
+              class="item"
+              data-search="executeSocialActionAsync sequence diagrams/sequences/execute-social-action-async.mmd"
+            >
+              <h3>executeSocialActionAsync sequence</h3>
+              <p class="muted"><code>diagrams/sequences/execute-social-action-async.mmd</code></p>
+              <div class="mermaid">
+                sequenceDiagram participant participant_executeAsync as executeAsync participant
+                participant_executeSocialActionAsync as executeSocialActionAsync participant
+                participant_isValidSocialAction as isValidSocialAction participant
+                participant_verifyAsync as verifyAsync
+                participant_executeSocialActionAsync-&gt;&gt;participant_isValidSocialAction:
+                isValidSocialAction()
+                participant_isValidSocialAction--&gt;&gt;participant_executeSocialActionAsync:
+                return participant_executeSocialActionAsync-&gt;&gt;participant_verifyAsync:
+                authorization.verifyAsync()
+                participant_verifyAsync--&gt;&gt;participant_executeSocialActionAsync: return
+                participant_executeSocialActionAsync-&gt;&gt;participant_executeAsync:
+                provider.executeAsync()
+                participant_executeAsync--&gt;&gt;participant_executeSocialActionAsync: return
+              </div>
+              <details>
+                <summary>View Mermaid source</summary>
+                <pre>
+sequenceDiagram
+  participant participant_executeAsync as executeAsync
+  participant participant_executeSocialActionAsync as executeSocialActionAsync
+  participant participant_isValidSocialAction as isValidSocialAction
+  participant participant_verifyAsync as verifyAsync
+  participant_executeSocialActionAsync-&gt;&gt;participant_isValidSocialAction: isValidSocialAction()
+  participant_isValidSocialAction--&gt;&gt;participant_executeSocialActionAsync: return
+  participant_executeSocialActionAsync-&gt;&gt;participant_verifyAsync: authorization.verifyAsync()
+  participant_verifyAsync--&gt;&gt;participant_executeSocialActionAsync: return
+  participant_executeSocialActionAsync-&gt;&gt;participant_executeAsync: provider.executeAsync()
+  participant_executeAsync--&gt;&gt;participant_executeSocialActionAsync: return
 </pre>
               </details>
             </article>
@@ -330,6 +818,73 @@ graph LR
             <h2>Donation</h2>
             <p>If this project is useful to you, you can support its continued development.</p>
             <p><a href="https://github.com/sponsors/ankhorage">Support @ankhorage</a></p>
+          </section>
+        </section>
+        <section
+          id="view-src-features-actions-application-executesocialactionasync-ts"
+          class="view"
+          data-view="src/features/actions/application/executeSocialActionAsync.ts"
+          hidden
+        >
+          <section class="panel">
+            <h2>src/features/actions/application/executeSocialActionAsync.ts</h2>
+            <article
+              class="item"
+              data-search="executeSocialActionAsync src/features/actions/application/executeSocialActionAsync.ts Validate and execute a social action through an explicit provider boundary."
+            >
+              <h3>executeSocialActionAsync</h3>
+              <p class="muted">
+                <code>src/features/actions/application/executeSocialActionAsync.ts:10:14</code>
+              </p>
+              <p>Validate and execute a social action through an explicit provider boundary.</p>
+            </article>
+            <article
+              class="item"
+              data-search="isValidSocialAction src/features/actions/application/executeSocialActionAsync.ts Reject empty content before invoking an external provider."
+            >
+              <h3>isValidSocialAction</h3>
+              <p class="muted">
+                <code>src/features/actions/application/executeSocialActionAsync.ts:44:7</code>
+              </p>
+              <p>Reject empty content before invoking an external provider.</p>
+            </article>
+          </section>
+        </section>
+        <section id="view-src-index-test-ts" class="view" data-view="src/index.test.ts" hidden>
+          <section class="panel">
+            <h2>src/index.test.ts</h2>
+            <article
+              class="item"
+              data-search="registerSuccessfulDispatchTests src/index.test.ts Register unit tests for provider-approved social actions."
+            >
+              <h3>registerSuccessfulDispatchTests</h3>
+              <p class="muted"><code>src/index.test.ts:28:1</code></p>
+              <p>Register unit tests for provider-approved social actions.</p>
+            </article>
+            <article
+              class="item"
+              data-search="registerRejectionTests src/index.test.ts Register unit tests for dispatch rejections made before provider execution."
+            >
+              <h3>registerRejectionTests</h3>
+              <p class="muted"><code>src/index.test.ts:74:1</code></p>
+              <p>Register unit tests for dispatch rejections made before provider execution.</p>
+            </article>
+            <article
+              class="item"
+              data-search="registerInvalidCommandTest src/index.test.ts Register a unit test for malformed action commands."
+            >
+              <h3>registerInvalidCommandTest</h3>
+              <p class="muted"><code>src/index.test.ts:105:1</code></p>
+              <p>Register a unit test for malformed action commands.</p>
+            </article>
+            <article
+              class="item"
+              data-search="registerAuthorizationRejectionTest src/index.test.ts Register a unit test for authorization rejection before provider execution."
+            >
+              <h3>registerAuthorizationRejectionTest</h3>
+              <p class="muted"><code>src/index.test.ts:134:1</code></p>
+              <p>Register a unit test for authorization rejection before provider execution.</p>
+            </article>
           </section>
         </section>
       </main>
