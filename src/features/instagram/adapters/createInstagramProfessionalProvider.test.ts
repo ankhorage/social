@@ -188,6 +188,25 @@ describe('createInstagramProfessionalProvider', () => {
     expect(fixture.transport).toHaveBeenLastCalledWith(
       expect.objectContaining({ method: 'POST', path: '/comment-1', body: { hide: true } }),
     );
+    expect(fixture.operations[0]).toMatchObject({ state: 'comment-started', command: comment });
+  });
+
+  it('blocks retries after a claimed comment has an uncertain provider outcome', async () => {
+    const comment: SocialActionCommand = {
+      ...command,
+      action: { kind: 'comment', targetId: 'media-1', text: 'thanks' },
+    };
+    const fixture = createProviderFixture([], {
+      state: 'comment-started',
+      command: comment,
+      authorizationRef: 'authorization-1',
+    });
+
+    expect(await fixture.provider.executeAsync(comment, 'authorization-1')).toEqual({
+      state: 'ambiguous',
+      diagnostic: { code: 'comment-outcome-unknown' },
+    });
+    expect(fixture.transport).not.toHaveBeenCalled();
   });
 });
 
@@ -243,6 +262,12 @@ function createProviderFixture(
     mediaSource: { resolveAsync: resolveMedia },
     operations: {
       getAsync: () => Promise.resolve(initial ?? operations.at(-1) ?? null),
+      claimAsync: (operation) => {
+        const existing = initial ?? operations.at(-1) ?? null;
+        if (existing !== null) return Promise.resolve(existing);
+        operations.push(operation);
+        return Promise.resolve(null);
+      },
       saveAsync: (operation) => {
         operations.push(operation);
         return Promise.resolve();

@@ -58,11 +58,17 @@ const reconcileAsync = async (
   if (operation.state === 'completed') {
     return { state: 'found', receipt: operation.receipt };
   }
-  if (operation.state === 'publication-started' || operation.state === 'creating-children') {
+  if (
+    operation.state === 'publication-started' ||
+    operation.state === 'creating-children' ||
+    operation.state === 'comment-started'
+  ) {
     return ambiguous(
-      operation.state === 'publication-started'
-        ? 'publication-outcome-unknown'
-        : 'container-creation-pending',
+      operation.state === 'comment-started'
+        ? 'comment-outcome-unknown'
+        : operation.state === 'publication-started'
+          ? 'publication-outcome-unknown'
+          : 'container-creation-pending',
     );
   }
   const status = await getContainerStatusAsync(
@@ -98,10 +104,13 @@ const executeAsync = async (
   if (stored?.state === 'publication-started') {
     return ambiguous('publication-outcome-unknown');
   }
+  if (stored?.state === 'comment-started' && command.action.kind === 'publish') {
+    return ambiguous('operation-kind-invalid');
+  }
   if (command.action.kind === 'publish') {
     return executePublishAsync(command, authorizationRef, account, stored, options);
   }
-  return executeCommentAsync(command, authorizationRef, options);
+  return executeCommentAsync(command, authorizationRef, stored, options);
 };
 
 /*** Create a single, Reel, or eligible carousel container and publish it after a finished status. */
@@ -171,11 +180,14 @@ const executePublishAsync = async (
 const executeCommentAsync = async (
   command: SocialActionCommand,
   authorizationRef: string,
+  stored: InstagramProfessionalOperation | null,
   options: InstagramProfessionalProviderOptions,
 ): Promise<SocialProviderExecutionDecision> => {
   if (command.action.kind !== 'comment' && command.action.kind !== 'reply') {
     return unsupported();
   }
+  const claim = await claimCommentAsync(command, authorizationRef, stored, options);
+  if ('decision' in claim) return claim.decision;
   const suffix = command.action.kind === 'reply' ? '/replies' : '/comments';
   const response = await requestAsync(options, {
     target: command.target,
@@ -197,6 +209,41 @@ const executeCommentAsync = async (
   }
   return { state: 'completed', receipt };
 };
+
+/*** Atomically retain the exact comment operation before its first provider mutation. */
+const claimCommentAsync = async (
+  command: SocialActionCommand,
+  authorizationRef: string,
+  stored: InstagramProfessionalOperation | null,
+  options: InstagramProfessionalProviderOptions,
+): Promise<{ readonly decision: SocialProviderExecutionDecision } | { readonly claimed: true }> => {
+  if (stored !== null)
+    return { decision: storedCommentDecision(command, authorizationRef, stored) };
+  try {
+    const existing = await options.operations.claimAsync({
+      state: 'comment-started',
+      command,
+      authorizationRef,
+    });
+    return existing === null
+      ? { claimed: true }
+      : { decision: storedCommentDecision(command, authorizationRef, existing) };
+  } catch {
+    return { decision: ambiguous('comment-operation-start-persistence-failed') };
+  }
+};
+
+/*** Refuse a second comment mutation unless the retained operation proves its exact completed receipt. */
+const storedCommentDecision = (
+  command: SocialActionCommand,
+  authorizationRef: string,
+  operation: InstagramProfessionalOperation,
+): SocialProviderExecutionDecision =>
+  !isMatchingOperation(command, authorizationRef, operation)
+    ? failed('operation-binding-invalid')
+    : operation.state === 'completed'
+      ? { state: 'completed', receipt: operation.receipt }
+      : ambiguous('comment-outcome-unknown');
 
 /*** Perform only documented hide or delete moderation through the same trusted binding boundary. */
 const moderateCommentAsync = async (

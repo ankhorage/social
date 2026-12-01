@@ -72,6 +72,11 @@ export interface InstagramProfessionalTransport {
 /*** A durable adapter-owned operation stage used to prevent duplicate provider effects. */
 export type InstagramProfessionalOperation =
   | {
+      readonly state: 'comment-started';
+      readonly command: SocialActionCommand;
+      readonly authorizationRef: string;
+    }
+  | {
       readonly state: 'creating-children';
       readonly command: SocialActionCommand;
       readonly authorizationRef: string;
@@ -96,6 +101,9 @@ export interface InstagramProfessionalOperationStore {
     command: SocialActionCommand,
   ) => Promise<InstagramProfessionalOperation | null>;
   readonly saveAsync: (operation: InstagramProfessionalOperation) => Promise<void>;
+  readonly claimAsync: (
+    operation: InstagramProfessionalOperation,
+  ) => Promise<InstagramProfessionalOperation | null>;
 }
 
 /*** A moderation command intentionally limited to documented Instagram comment actions. */
