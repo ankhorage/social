@@ -8,35 +8,36 @@ Package: `@ankhorage/social`
 
 Title: Ankhorage Social
 
-Provides provider-neutral execution boundaries for publish, comment, and reaction actions.
+Provides provider-neutral capability, media-preflight, and idempotent execution boundaries for social actions.
 
 Purpose: Give independently released applications a typed social-action dispatch boundary without coupling workflows to Connection, Flow, OAuth, credential storage, or provider SDKs.
 
 Audience:
 
 - Application authors dispatching social actions through provider adapters.
-- Adapter authors implementing provider boundaries for social platforms.
+- Adapter authors implementing trusted authorization, media preflight, and provider boundaries for social platforms.
 
 ## Scope and boundaries
 
 Responsibilities:
 
-- Publish typed commands, receipts, and provider ports for social actions.
-- Verify an opaque authorization reference through a trusted host port before dispatching publish, comment, and reaction commands to an explicitly selected provider capability.
-- Propagate caller-provided idempotency keys without persisting them.
+- Publish typed commands, operation-target receipts, and generic authorization, media, and provider ports for social actions.
+- Preflight provider account and destination capabilities, content formats, media metadata, and current trusted scopes.
+- Reconcile stable operation keys before one provider execution attempt without persisting provider state.
 
 Boundaries:
 
-- Does not own Connection, Flow, OAuth, credential storage, provider SDK authentication, or provider-specific payloads.
+- Does not own Connection, Flow, OAuth, credential storage, media upload, provider SDK authentication, or provider-specific payloads.
 - Does not execute Flow orchestration or persist action state, idempotency records, or receipts.
 - Does not require consumers to use unpublished sibling sources or an Ankhorage application.
 
-Architecture role: Provider-neutral social action library with explicit authorization and provider ports.
+Architecture role: Provider-neutral social action library with explicit authorization, media preflight, and provider ports.
 
 Architectural invariants:
 
-- Social action dispatch remains independent from Connection, Flow, OAuth, credential storage, and provider SDKs.
-- A trusted host-provided authorization port verifies opaque authorization references before provider execution; provider adapters own platform-specific enforcement, durable idempotency, and receipt persistence.
+- Social action dispatch remains independent from Connection, Flow, OAuth, credential storage, media upload, and provider SDKs.
+- Trusted authorization binds the exact operation, tenant, actor, and target before every provider effect.
+- Provider adapters own platform authentication, durable idempotency, reconciliation, and receipt persistence.
 - Consumers use the published package entrypoint and declared dependencies.
 
 ## Task authority and scope
