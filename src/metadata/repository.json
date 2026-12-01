@@ -7,7 +7,7 @@
   "domain": "social action execution",
   "responsibilities": [
     "Publish typed commands, receipts, and provider ports for social actions.",
-    "Validate and dispatch publish, comment, and reaction commands through an explicitly selected provider capability.",
+    "Verify an opaque authorization reference through a trusted host port before dispatching publish, comment, and reaction commands to an explicitly selected provider capability.",
     "Propagate caller-provided idempotency keys without persisting them."
   ],
   "boundaries": [
@@ -27,7 +27,7 @@
     "role": "Provider-neutral social action library with explicit authorization and provider ports.",
     "invariants": [
       "Social action dispatch remains independent from Connection, Flow, OAuth, credential storage, and provider SDKs.",
-      "Provider adapters own platform authorization, durable idempotency, and receipt persistence.",
+      "A trusted host-provided authorization port verifies opaque authorization references before provider execution; provider adapters own platform-specific enforcement, durable idempotency, and receipt persistence.",
       "Consumers use the published package entrypoint and declared dependencies."
     ]
   },

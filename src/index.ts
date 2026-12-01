@@ -3,6 +3,8 @@ export { executeSocialActionAsync } from './features/actions/application/execute
 export type {
   SocialAction,
   SocialActionCommand,
+  SocialAuthorizationDecision,
+  SocialAuthorizationPort,
   SocialExecutionDecision,
   SocialProviderPort,
   SocialReceipt,

@@ -1,6 +1,7 @@
 import type {
   SocialAction,
   SocialActionCommand,
+  SocialAuthorizationPort,
   SocialExecutionDecision,
   SocialProviderPort,
 } from '../../../types/social.js';
@@ -8,10 +9,12 @@ import type {
 /*** Validate and execute a social action through an explicit provider boundary. */
 export const executeSocialActionAsync = async (
   command: SocialActionCommand,
+  authorization: SocialAuthorizationPort,
   provider: SocialProviderPort,
 ): Promise<SocialExecutionDecision> => {
   if (
     command.provider.trim().length === 0 ||
+    command.authorizationRef.trim().length === 0 ||
     command.idempotencyKey.trim().length === 0 ||
     !isValidSocialAction(command.action)
   ) {
@@ -24,6 +27,12 @@ export const executeSocialActionAsync = async (
 
   if (!provider.supportedActions.includes(command.action.kind)) {
     return { dispatched: false, reason: 'unsupported-action' };
+  }
+
+  const authorizationDecision = await authorization.verifyAsync(command);
+
+  if (!authorizationDecision.authorized) {
+    return { dispatched: false, reason: 'unauthorized' };
   }
 
   const receipt = await provider.executeAsync(command);

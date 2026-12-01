@@ -3,18 +3,25 @@ import { describe, expect, it, mock } from 'bun:test';
 import {
   executeSocialActionAsync,
   type SocialActionCommand,
+  type SocialAuthorizationPort,
   type SocialProviderPort,
 } from './index.js';
 
 const command: SocialActionCommand = {
   provider: 'linkedin',
+  authorizationRef: 'authorization-1',
   idempotencyKey: 'request-1',
   action: { kind: 'publish', text: 'Hello world' },
+};
+
+const authorization: SocialAuthorizationPort = {
+  verifyAsync: () => Promise.resolve({ authorized: true }),
 };
 
 describe('social action execution', () => {
   registerSuccessfulDispatchTests();
   registerRejectionTests();
+  registerAuthorizationRejectionTest();
 });
 
 /*** Register unit tests for provider-approved social actions. */
@@ -29,7 +36,7 @@ function registerSuccessfulDispatchTests(): void {
       executeAsync,
     };
 
-    expect(await executeSocialActionAsync(command, provider)).toEqual({
+    expect(await executeSocialActionAsync(command, authorization, provider)).toEqual({
       dispatched: true,
       receipt: { receiptId: 'receipt-1', resourceId: 'post-1' },
     });
@@ -48,12 +55,14 @@ function registerSuccessfulDispatchTests(): void {
     expect(
       await executeSocialActionAsync(
         { ...command, action: { kind: 'comment', targetId: 'post-1', text: 'Nice' } },
+        authorization,
         provider,
       ),
     ).toEqual({ dispatched: true, receipt: { receiptId: 'receipt-1' } });
     expect(
       await executeSocialActionAsync(
         { ...command, action: { kind: 'react', targetId: 'post-1', reaction: 'like' } },
+        authorization,
         provider,
       ),
     ).toEqual({ dispatched: true, receipt: { receiptId: 'receipt-1' } });
@@ -67,7 +76,7 @@ function registerRejectionTests(): void {
     const executeAsync = mock(() => Promise.resolve({ receiptId: 'receipt-1' }));
 
     expect(
-      await executeSocialActionAsync(command, {
+      await executeSocialActionAsync(command, authorization, {
         provider: 'instagram',
         supportedActions: ['publish'],
         executeAsync,
@@ -82,6 +91,7 @@ function registerRejectionTests(): void {
     expect(
       await executeSocialActionAsync(
         { ...command, action: { kind: 'comment', targetId: 'post-1', text: 'Hello' } },
+        authorization,
         { provider: 'linkedin', supportedActions: ['publish'], executeAsync },
       ),
     ).toEqual({ dispatched: false, reason: 'unsupported-action' });
@@ -102,6 +112,7 @@ function registerInvalidCommandTest(): void {
     };
     const requests: SocialActionCommand[] = [
       { ...command, idempotencyKey: ' ' },
+      { ...command, authorizationRef: ' ' },
       { ...command, action: { kind: 'publish', text: ' ' } },
       { ...command, action: { kind: 'comment', targetId: ' ', text: 'Hello' } },
       { ...command, action: { kind: 'comment', targetId: 'post-1', text: ' ' } },
@@ -110,11 +121,29 @@ function registerInvalidCommandTest(): void {
     ];
 
     for (const request of requests) {
-      expect(await executeSocialActionAsync(request, provider)).toEqual({
+      expect(await executeSocialActionAsync(request, authorization, provider)).toEqual({
         dispatched: false,
         reason: 'invalid-command',
       });
     }
+    expect(executeAsync).not.toHaveBeenCalled();
+  });
+}
+
+/*** Register a unit test for authorization rejection before provider execution. */
+function registerAuthorizationRejectionTest(): void {
+  it('rejects untrusted authorization before provider execution', async () => {
+    const executeAsync = mock(() => Promise.resolve({ receiptId: 'receipt-1' }));
+    const verifyAsync = mock(() => Promise.resolve({ authorized: false as const }));
+
+    expect(
+      await executeSocialActionAsync(
+        command,
+        { verifyAsync },
+        { provider: 'linkedin', supportedActions: ['publish'], executeAsync },
+      ),
+    ).toEqual({ dispatched: false, reason: 'unauthorized' });
+    expect(verifyAsync).toHaveBeenCalledWith(command);
     expect(executeAsync).not.toHaveBeenCalled();
   });
 }
