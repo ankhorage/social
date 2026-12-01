@@ -317,6 +317,9 @@ function createReceipt(
   return {
     receiptId: 'receipt-1',
     operationKey: command.operationKey,
+    tenantId: command.tenantId,
+    actorId: command.actorId,
+    authorizationRef: 'vault:authorization-1',
     target: command.target,
     resourceId: 'post-1',
     ...overrides,

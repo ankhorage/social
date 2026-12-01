@@ -40,13 +40,13 @@ export interface SocialActionCommand {
 export type SocialContentType = 'text' | 'image' | 'video' | 'link' | 'carousel';
 
 /*** The scopes currently required for one provider action. */
-interface SocialActionCapability {
+export interface SocialActionCapability {
   readonly kind: SocialAction['kind'];
   readonly requiredScopes: readonly string[];
 }
 
 /*** Supported media shape and maximum bytes for one provider capability. */
-interface SocialMediaCapability {
+export interface SocialMediaCapability {
   readonly kind: SocialMediaRef['kind'];
   readonly contentTypes: readonly string[];
   readonly maxByteLength: number;
@@ -67,7 +67,7 @@ export interface SocialProviderCapability {
 }
 
 /*** A diagnostic intentionally limited to a stable code and optional retry delay. */
-interface SocialDiagnostic {
+export interface SocialDiagnostic {
   readonly code: string;
   readonly retryAfterSeconds?: number;
 }
@@ -109,13 +109,16 @@ export interface SocialMediaPreflightPort {
 export interface SocialReceipt {
   readonly receiptId: string;
   readonly operationKey: string;
+  readonly tenantId: string;
+  readonly actorId: string;
+  readonly authorizationRef: string;
   readonly target: SocialTargetRef;
   readonly resourceId?: string;
   readonly resourceUrl?: string;
 }
 
 /*** Durable reconciliation state owned by the concrete provider adapter. */
-type SocialReconciliationDecision =
+export type SocialReconciliationDecision =
   | { readonly state: 'found'; readonly receipt: SocialReceipt }
   | { readonly state: 'absent' }
   | { readonly state: 'ambiguous'; readonly diagnostic?: SocialDiagnostic };

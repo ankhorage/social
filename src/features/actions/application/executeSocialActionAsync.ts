@@ -96,7 +96,7 @@ const reconcileAndExecuteAsync = async (
 ): Promise<SocialExecutionDecision> => {
   const reconciliation = await provider.reconcileAsync(command, authorizationRef);
   if (reconciliation.state === 'found') {
-    return isMatchingReceipt(command, reconciliation.receipt)
+    return isMatchingReceipt(command, authorizationRef, reconciliation.receipt)
       ? { dispatched: true, status: 'reconciled', receipt: reconciliation.receipt }
       : providerFailed('receipt-binding-invalid');
   }
@@ -106,7 +106,7 @@ const reconcileAndExecuteAsync = async (
 
   const execution = await provider.executeAsync(command, authorizationRef);
   return execution.state === 'completed'
-    ? completeExecution(command, execution.receipt)
+    ? completeExecution(command, authorizationRef, execution.receipt)
     : failedExecution(execution);
 };
 
@@ -256,18 +256,26 @@ const validateAuthorization = (
   return null;
 };
 
-/*** Match a receipt to the operation and target whose effect it proves. */
-const isMatchingReceipt = (command: SocialActionCommand, receipt: SocialReceipt): boolean =>
+/*** Match a trusted receipt to the complete operation identity and authorization that it proves. */
+const isMatchingReceipt = (
+  command: SocialActionCommand,
+  authorizationRef: string,
+  receipt: SocialReceipt,
+): boolean =>
   hasText(receipt.receiptId) &&
   receipt.operationKey === command.operationKey &&
+  receipt.tenantId === command.tenantId &&
+  receipt.actorId === command.actorId &&
+  receipt.authorizationRef === authorizationRef &&
   isSameTarget(receipt.target, command.target);
 
 /*** Preserve completed receipts only when they prove the requested operation and target. */
 const completeExecution = (
   command: SocialActionCommand,
+  authorizationRef: string,
   receipt: SocialReceipt,
 ): SocialExecutionDecision =>
-  isMatchingReceipt(command, receipt)
+  isMatchingReceipt(command, authorizationRef, receipt)
     ? { dispatched: true, status: 'executed', receipt }
     : providerFailed('receipt-binding-invalid');
 
