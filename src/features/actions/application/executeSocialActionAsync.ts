@@ -230,11 +230,13 @@ const getContentTypes = (action: SocialAction): readonly SocialContentType[] => 
 
 /*** Obtain the text subject to a provider character limit. */
 const getText = (action: SocialAction): string =>
-  action.kind === 'publish' || action.kind === 'repost'
+  action.kind === 'publish'
     ? (action.text ?? '')
-    : action.kind === 'react'
-      ? action.reaction
-      : action.text;
+    : action.kind === 'repost'
+      ? (action.text ?? '')
+      : action.kind === 'react'
+        ? action.reaction
+        : action.text;
 
 /*** Verify a trusted authorization response binds every caller-visible security identity. */
 const validateAuthorization = (
