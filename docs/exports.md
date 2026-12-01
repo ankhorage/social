@@ -1,5 +1,20 @@
 # Public API
 
+## areSocialAnalyticsObservationsComparable
+
+Kind: `value`
+Module: `src/features/analytics/domain/areSocialAnalyticsObservationsComparable.ts`
+Source: `src/features/analytics/domain/areSocialAnalyticsObservationsComparable.ts:4:14`
+
+Determines whether two observations have the same tenant-scoped source, provider-native metric definition, and measurement window.
+
+### Signatures
+
+- `(left: SocialAnalyticsObservation, right: SocialAnalyticsObservation) => boolean`
+  - left: `SocialAnalyticsObservation`
+  - right: `SocialAnalyticsObservation`
+  - returns: `boolean`
+
 ## executeSocialActionAsync
 
 Kind: `value`
@@ -16,6 +31,34 @@ Preflight, authorize, reconcile, and execute one provider-neutral social effect.
   - mediaPreflight: `SocialMediaPreflightPort`
   - provider: `SocialProviderPort`
   - returns: `Promise<SocialExecutionDecision>`
+
+## getSocialAnalyticsCapabilitiesAsync
+
+Kind: `value`
+Module: `src/features/analytics/domain/getSocialAnalyticsCapabilitiesAsync.ts`
+Source: `src/features/analytics/domain/getSocialAnalyticsCapabilitiesAsync.ts:7:14`
+
+Gets the provider-native metric capabilities for a tenant-scoped source.
+
+### Signatures
+
+- `(input: { adapter: { getCapabilitiesAsync: (query: SocialAnalyticsQuery) => Promise<readonly SocialAnalyticsCapability[]>; }; query: SocialAnalyticsQuery; }) => Promise<readonly SocialAnalyticsCapability[]>`
+  - input: `{ adapter: { getCapabilitiesAsync: (query: SocialAnalyticsQuery) => Promise<readonly SocialAnalyticsCapability[]>; }; query: SocialAnalyticsQuery; }`
+  - returns: `Promise<readonly SocialAnalyticsCapability[]>`
+
+## retrieveSocialAnalyticsAsync
+
+Kind: `value`
+Module: `src/features/analytics/domain/retrieveSocialAnalyticsAsync.ts`
+Source: `src/features/analytics/domain/retrieveSocialAnalyticsAsync.ts:11:14`
+
+Retrieves tenant-scoped provider-native observations without converting unlike provider metrics.
+
+### Signatures
+
+- `(input: SocialAnalyticsReadInput) => Promise<readonly SocialAnalyticsObservation[]>`
+  - input: `SocialAnalyticsReadInput`
+  - returns: `Promise<readonly SocialAnalyticsObservation[]>`
 
 ## SocialAction
 
@@ -57,6 +100,150 @@ One stable social effect that must be authorized and reconciled against its exac
 | operationKey | property | `string`          | yes      |             |
 | target       | property | `SocialTargetRef` | yes      |             |
 | tenantId     | property | `string`          | yes      |             |
+
+## SocialAnalyticsAdapter
+
+Kind: `type`
+Module: `src/types/socialAnalytics.ts`
+Source: `src/types/socialAnalytics.ts:61:1`
+
+### Members
+
+| Name                 | Kind     | Type                                                                             | Required | Description |
+| -------------------- | -------- | -------------------------------------------------------------------------------- | -------- | ----------- |
+| getCapabilitiesAsync | property | `(query: SocialAnalyticsQuery) => Promise<readonly SocialAnalyticsCapability[]>` | yes      |             |
+| retrieveAsync        | property | `(query: SocialAnalyticsQuery) => Promise<readonly SocialAnalyticsRetrieval[]>`  | yes      |             |
+
+## SocialAnalyticsAvailability
+
+Kind: `unknown`
+Module: `src/types/socialAnalytics.ts`
+Source: `src/types/socialAnalytics.ts:25:1`
+
+## SocialAnalyticsCapability
+
+Kind: `type`
+Module: `src/types/socialAnalytics.ts`
+Source: `src/types/socialAnalytics.ts:34:1`
+
+### Members
+
+| Name         | Kind     | Type                                                                                                                                                                                                   | Required | Description |
+| ------------ | -------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | -------- | ----------- |
+| availability | property | `{ kind: "supported"; } \| { kind: "unsupported"; } \| { kind: "unavailable"; reason: "hidden" \| "missing-permission" \| "provider-unavailable" \| "not-ready"; missingScopes?: readonly string[]; }` | yes      |             |
+| metric       | property | `SocialAnalyticsMetricDefinition`                                                                                                                                                                      | yes      |             |
+| provenance   | property | `SocialAnalyticsProvenance`                                                                                                                                                                            | yes      |             |
+
+## SocialAnalyticsFreshness
+
+Kind: `unknown`
+Module: `src/types/socialAnalytics.ts`
+Source: `src/types/socialAnalytics.ts:50:1`
+
+## SocialAnalyticsMetricDefinition
+
+Kind: `type`
+Module: `src/types/socialAnalytics.ts`
+Source: `src/types/socialAnalytics.ts:19:1`
+
+### Members
+
+| Name             | Kind     | Type                  | Required | Description |
+| ---------------- | -------- | --------------------- | -------- | ----------- |
+| meaning          | property | `string`              | yes      |             |
+| providerMetricId | property | `string`              | yes      |             |
+| unit             | property | `SocialAnalyticsUnit` | yes      |             |
+
+## SocialAnalyticsObservation
+
+Kind: `unknown`
+Module: `src/types/socialAnalytics.ts`
+Source: `src/types/socialAnalytics.ts:52:1`
+
+## SocialAnalyticsProvenance
+
+Kind: `type`
+Module: `src/types/socialAnalytics.ts`
+Source: `src/types/socialAnalytics.ts:6:1`
+
+### Members
+
+| Name      | Kind     | Type                      | Required | Description |
+| --------- | -------- | ------------------------- | -------- | ----------- |
+| accountId | property | `string`                  | yes      |             |
+| contentId | property | `string \| undefined`     | no       |             |
+| provider  | property | `SocialAnalyticsProvider` | yes      |             |
+| targetId  | property | `string`                  | yes      |             |
+| tenantId  | property | `string`                  | yes      |             |
+
+## SocialAnalyticsProvider
+
+Kind: `unknown`
+Module: `src/types/socialAnalytics.ts`
+Source: `src/types/socialAnalytics.ts:1:1`
+
+## SocialAnalyticsQuery
+
+Kind: `type`
+Module: `src/types/socialAnalytics.ts`
+Source: `src/types/socialAnalytics.ts:56:1`
+
+### Members
+
+| Name              | Kind     | Type                        | Required | Description |
+| ----------------- | -------- | --------------------------- | -------- | ----------- |
+| provenance        | property | `SocialAnalyticsProvenance` | yes      |             |
+| providerMetricIds | property | `readonly string[]`         | yes      |             |
+
+## SocialAnalyticsReadInput
+
+Kind: `type`
+Module: `src/types/socialAnalytics.ts`
+Source: `src/types/socialAnalytics.ts:68:1`
+
+### Members
+
+| Name         | Kind     | Type                     | Required | Description |
+| ------------ | -------- | ------------------------ | -------- | ----------- |
+| adapter      | property | `SocialAnalyticsAdapter` | yes      |             |
+| maximumAgeMs | property | `number`                 | yes      |             |
+| observedAt   | property | `string`                 | yes      |             |
+| query        | property | `SocialAnalyticsQuery`   | yes      |             |
+
+## SocialAnalyticsRetrieval
+
+Kind: `type`
+Module: `src/types/socialAnalytics.ts`
+Source: `src/types/socialAnalytics.ts:42:1`
+
+### Members
+
+| Name         | Kind     | Type                              | Required | Description |
+| ------------ | -------- | --------------------------------- | -------- | ----------- |
+| availability | property | `SocialAnalyticsAvailability`     | yes      |             |
+| metric       | property | `SocialAnalyticsMetricDefinition` | yes      |             |
+| provenance   | property | `SocialAnalyticsProvenance`       | yes      |             |
+| retrievedAt  | property | `string`                          | yes      |             |
+| window       | property | `SocialAnalyticsWindow`           | yes      |             |
+
+## SocialAnalyticsUnit
+
+Kind: `unknown`
+Module: `src/types/socialAnalytics.ts`
+Source: `src/types/socialAnalytics.ts:3:1`
+
+## SocialAnalyticsWindow
+
+Kind: `type`
+Module: `src/types/socialAnalytics.ts`
+Source: `src/types/socialAnalytics.ts:14:1`
+
+### Members
+
+| Name      | Kind     | Type     | Required | Description |
+| --------- | -------- | -------- | -------- | ----------- |
+| endedAt   | property | `string` | yes      |             |
+| startedAt | property | `string` | yes      |             |
 
 ## SocialAuthorizationDecision
 

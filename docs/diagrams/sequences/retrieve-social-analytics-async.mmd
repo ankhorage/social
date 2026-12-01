@@ -1,0 +1,17 @@
+sequenceDiagram
+  participant participant_assertEveryRequestedMetricHasCapability as assertEveryRequestedMetricHasCapability
+  participant participant_assertFreshnessInput as assertFreshnessInput
+  participant participant_getCapabilitiesAsync as getCapabilitiesAsync
+  participant participant_getSocialAnalyticsCapabilitiesAsync as getSocialAnalyticsCapabilitiesAsync
+  participant participant_retrieveAsync as retrieveAsync
+  participant participant_retrieveSocialAnalyticsAsync as retrieveSocialAnalyticsAsync
+  participant_retrieveSocialAnalyticsAsync->>participant_assertFreshnessInput: assertFreshnessInput()
+  participant_assertFreshnessInput-->>participant_retrieveSocialAnalyticsAsync: return
+  participant_retrieveSocialAnalyticsAsync->>participant_getSocialAnalyticsCapabilitiesAsync: getSocialAnalyticsCapabilitiesAsync()
+  participant_getSocialAnalyticsCapabilitiesAsync->>participant_getCapabilitiesAsync: input.adapter.getCapabilitiesAsync()
+  participant_getCapabilitiesAsync-->>participant_getSocialAnalyticsCapabilitiesAsync: return
+  participant_getSocialAnalyticsCapabilitiesAsync->>participant_assertEveryRequestedMetricHasCapability: assertEveryRequestedMetricHasCapability()
+  participant_assertEveryRequestedMetricHasCapability-->>participant_getSocialAnalyticsCapabilitiesAsync: return
+  participant_getSocialAnalyticsCapabilitiesAsync-->>participant_retrieveSocialAnalyticsAsync: return
+  participant_retrieveSocialAnalyticsAsync->>participant_retrieveAsync: input.adapter.retrieveAsync()
+  participant_retrieveAsync-->>participant_retrieveSocialAnalyticsAsync: return

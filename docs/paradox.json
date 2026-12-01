@@ -18,7 +18,7 @@
     {
       "id": "npm",
       "label": "npm",
-      "value": "v0.2.0",
+      "value": "v0.3.0",
       "color": "cb3837"
     },
     {
@@ -87,7 +87,28 @@
       "exports": ["executeSocialActionAsync"]
     },
     {
-      "path": "src/index.test.ts",
+      "path": "src/features/analytics/domain/areSocialAnalyticsObservationsComparable.ts",
+      "isEntrypoint": false,
+      "dependencies": ["src/types/socialAnalytics.ts"],
+      "exports": ["areSocialAnalyticsObservationsComparable"]
+    },
+    {
+      "path": "src/features/analytics/domain/getSocialAnalyticsCapabilitiesAsync.ts",
+      "isEntrypoint": false,
+      "dependencies": ["src/types/socialAnalytics.ts"],
+      "exports": ["getSocialAnalyticsCapabilitiesAsync"]
+    },
+    {
+      "path": "src/features/analytics/domain/retrieveSocialAnalyticsAsync.ts",
+      "isEntrypoint": false,
+      "dependencies": [
+        "src/features/analytics/domain/getSocialAnalyticsCapabilitiesAsync.ts",
+        "src/types/socialAnalytics.ts"
+      ],
+      "exports": ["retrieveSocialAnalyticsAsync"]
+    },
+    {
+      "path": "src/features/analytics/domain/socialAnalytics.test.ts",
       "isEntrypoint": false,
       "dependencies": ["src/index.ts"],
       "exports": []
@@ -97,10 +118,26 @@
       "isEntrypoint": true,
       "dependencies": [],
       "exports": [
+        "areSocialAnalyticsObservationsComparable",
         "executeSocialActionAsync",
+        "getSocialAnalyticsCapabilitiesAsync",
+        "retrieveSocialAnalyticsAsync",
         "SocialAction",
         "SocialActionCapability",
         "SocialActionCommand",
+        "SocialAnalyticsAdapter",
+        "SocialAnalyticsAvailability",
+        "SocialAnalyticsCapability",
+        "SocialAnalyticsFreshness",
+        "SocialAnalyticsMetricDefinition",
+        "SocialAnalyticsObservation",
+        "SocialAnalyticsProvenance",
+        "SocialAnalyticsProvider",
+        "SocialAnalyticsQuery",
+        "SocialAnalyticsReadInput",
+        "SocialAnalyticsRetrieval",
+        "SocialAnalyticsUnit",
+        "SocialAnalyticsWindow",
         "SocialAuthorizationDecision",
         "SocialAuthorizationPort",
         "SocialContentType",
@@ -140,9 +177,69 @@
         "SocialReconciliationDecision",
         "SocialTargetRef"
       ]
+    },
+    {
+      "path": "src/types/socialAnalytics.ts",
+      "isEntrypoint": false,
+      "dependencies": [],
+      "exports": [
+        "SocialAnalyticsAdapter",
+        "SocialAnalyticsAvailability",
+        "SocialAnalyticsCapability",
+        "SocialAnalyticsFreshness",
+        "SocialAnalyticsMetricDefinition",
+        "SocialAnalyticsObservation",
+        "SocialAnalyticsProvenance",
+        "SocialAnalyticsProvider",
+        "SocialAnalyticsQuery",
+        "SocialAnalyticsReadInput",
+        "SocialAnalyticsRetrieval",
+        "SocialAnalyticsUnit",
+        "SocialAnalyticsWindow"
+      ]
     }
   ],
   "exports": [
+    {
+      "name": "areSocialAnalyticsObservationsComparable",
+      "title": null,
+      "description": "Determines whether two observations have the same tenant-scoped source, provider-native metric definition, and measurement window.",
+      "isReadme": false,
+      "see": [],
+      "security": [],
+      "kind": "value",
+      "modulePath": "src/features/analytics/domain/areSocialAnalyticsObservationsComparable.ts",
+      "sourceLocation": {
+        "filePath": "src/features/analytics/domain/areSocialAnalyticsObservationsComparable.ts",
+        "line": 4,
+        "column": 14
+      },
+      "exportPaths": ["src/index.ts"],
+      "relatedSymbols": ["SocialAnalyticsObservation"],
+      "signatures": [
+        {
+          "label": "(left: SocialAnalyticsObservation, right: SocialAnalyticsObservation) => boolean",
+          "parameters": [
+            {
+              "name": "left",
+              "type": "SocialAnalyticsObservation",
+              "required": true,
+              "description": null
+            },
+            {
+              "name": "right",
+              "type": "SocialAnalyticsObservation",
+              "required": true,
+              "description": null
+            }
+          ],
+          "returnType": "boolean",
+          "returnDescription": null
+        }
+      ],
+      "members": [],
+      "structuredRows": []
+    },
     {
       "name": "executeSocialActionAsync",
       "title": null,
@@ -195,6 +292,74 @@
             }
           ],
           "returnType": "Promise<SocialExecutionDecision>",
+          "returnDescription": null
+        }
+      ],
+      "members": [],
+      "structuredRows": []
+    },
+    {
+      "name": "getSocialAnalyticsCapabilitiesAsync",
+      "title": null,
+      "description": "Gets the provider-native metric capabilities for a tenant-scoped source.",
+      "isReadme": false,
+      "see": [],
+      "security": [],
+      "kind": "value",
+      "modulePath": "src/features/analytics/domain/getSocialAnalyticsCapabilitiesAsync.ts",
+      "sourceLocation": {
+        "filePath": "src/features/analytics/domain/getSocialAnalyticsCapabilitiesAsync.ts",
+        "line": 7,
+        "column": 14
+      },
+      "exportPaths": ["src/index.ts"],
+      "relatedSymbols": ["SocialAnalyticsCapability", "SocialAnalyticsQuery"],
+      "signatures": [
+        {
+          "label": "(input: { adapter: { getCapabilitiesAsync: (query: SocialAnalyticsQuery) => Promise<readonly SocialAnalyticsCapability[]>; }; query: SocialAnalyticsQuery; }) => Promise<readonly SocialAnalyticsCapability[]>",
+          "parameters": [
+            {
+              "name": "input",
+              "type": "{ adapter: { getCapabilitiesAsync: (query: SocialAnalyticsQuery) => Promise<readonly SocialAnalyticsCapability[]>; }; query: SocialAnalyticsQuery; }",
+              "required": true,
+              "description": null
+            }
+          ],
+          "returnType": "Promise<readonly SocialAnalyticsCapability[]>",
+          "returnDescription": null
+        }
+      ],
+      "members": [],
+      "structuredRows": []
+    },
+    {
+      "name": "retrieveSocialAnalyticsAsync",
+      "title": null,
+      "description": "Retrieves tenant-scoped provider-native observations without converting unlike provider metrics.",
+      "isReadme": false,
+      "see": [],
+      "security": [],
+      "kind": "value",
+      "modulePath": "src/features/analytics/domain/retrieveSocialAnalyticsAsync.ts",
+      "sourceLocation": {
+        "filePath": "src/features/analytics/domain/retrieveSocialAnalyticsAsync.ts",
+        "line": 11,
+        "column": 14
+      },
+      "exportPaths": ["src/index.ts"],
+      "relatedSymbols": ["SocialAnalyticsObservation", "SocialAnalyticsReadInput"],
+      "signatures": [
+        {
+          "label": "(input: SocialAnalyticsReadInput) => Promise<readonly SocialAnalyticsObservation[]>",
+          "parameters": [
+            {
+              "name": "input",
+              "type": "SocialAnalyticsReadInput",
+              "required": true,
+              "description": null
+            }
+          ],
+          "returnType": "Promise<readonly SocialAnalyticsObservation[]>",
           "returnDescription": null
         }
       ],
@@ -304,6 +469,465 @@
         },
         {
           "name": "tenantId",
+          "kind": "property",
+          "type": "string",
+          "required": true,
+          "description": null
+        }
+      ],
+      "structuredRows": []
+    },
+    {
+      "name": "SocialAnalyticsAdapter",
+      "title": null,
+      "description": null,
+      "isReadme": false,
+      "see": [],
+      "security": [],
+      "kind": "type",
+      "modulePath": "src/types/socialAnalytics.ts",
+      "sourceLocation": {
+        "filePath": "src/types/socialAnalytics.ts",
+        "line": 61,
+        "column": 1
+      },
+      "exportPaths": ["src/index.ts"],
+      "relatedSymbols": [
+        "SocialAnalyticsCapability",
+        "SocialAnalyticsQuery",
+        "SocialAnalyticsRetrieval"
+      ],
+      "signatures": [],
+      "members": [
+        {
+          "name": "getCapabilitiesAsync",
+          "kind": "property",
+          "type": "(query: SocialAnalyticsQuery) => Promise<readonly SocialAnalyticsCapability[]>",
+          "required": true,
+          "description": null
+        },
+        {
+          "name": "retrieveAsync",
+          "kind": "property",
+          "type": "(query: SocialAnalyticsQuery) => Promise<readonly SocialAnalyticsRetrieval[]>",
+          "required": true,
+          "description": null
+        }
+      ],
+      "structuredRows": []
+    },
+    {
+      "name": "SocialAnalyticsAvailability",
+      "title": null,
+      "description": null,
+      "isReadme": false,
+      "see": [],
+      "security": [],
+      "kind": "unknown",
+      "modulePath": "src/types/socialAnalytics.ts",
+      "sourceLocation": {
+        "filePath": "src/types/socialAnalytics.ts",
+        "line": 25,
+        "column": 1
+      },
+      "exportPaths": ["src/index.ts"],
+      "relatedSymbols": [],
+      "signatures": [],
+      "members": [],
+      "structuredRows": []
+    },
+    {
+      "name": "SocialAnalyticsCapability",
+      "title": null,
+      "description": null,
+      "isReadme": false,
+      "see": [],
+      "security": [],
+      "kind": "type",
+      "modulePath": "src/types/socialAnalytics.ts",
+      "sourceLocation": {
+        "filePath": "src/types/socialAnalytics.ts",
+        "line": 34,
+        "column": 1
+      },
+      "exportPaths": ["src/index.ts"],
+      "relatedSymbols": ["SocialAnalyticsMetricDefinition", "SocialAnalyticsProvenance"],
+      "signatures": [],
+      "members": [
+        {
+          "name": "availability",
+          "kind": "property",
+          "type": "{ kind: \"supported\"; } | { kind: \"unsupported\"; } | { kind: \"unavailable\"; reason: \"hidden\" | \"missing-permission\" | \"provider-unavailable\" | \"not-ready\"; missingScopes?: readonly string[]; }",
+          "required": true,
+          "description": null
+        },
+        {
+          "name": "metric",
+          "kind": "property",
+          "type": "SocialAnalyticsMetricDefinition",
+          "required": true,
+          "description": null
+        },
+        {
+          "name": "provenance",
+          "kind": "property",
+          "type": "SocialAnalyticsProvenance",
+          "required": true,
+          "description": null
+        }
+      ],
+      "structuredRows": []
+    },
+    {
+      "name": "SocialAnalyticsFreshness",
+      "title": null,
+      "description": null,
+      "isReadme": false,
+      "see": [],
+      "security": [],
+      "kind": "unknown",
+      "modulePath": "src/types/socialAnalytics.ts",
+      "sourceLocation": {
+        "filePath": "src/types/socialAnalytics.ts",
+        "line": 50,
+        "column": 1
+      },
+      "exportPaths": ["src/index.ts"],
+      "relatedSymbols": [],
+      "signatures": [],
+      "members": [],
+      "structuredRows": []
+    },
+    {
+      "name": "SocialAnalyticsMetricDefinition",
+      "title": null,
+      "description": null,
+      "isReadme": false,
+      "see": [],
+      "security": [],
+      "kind": "type",
+      "modulePath": "src/types/socialAnalytics.ts",
+      "sourceLocation": {
+        "filePath": "src/types/socialAnalytics.ts",
+        "line": 19,
+        "column": 1
+      },
+      "exportPaths": ["src/index.ts"],
+      "relatedSymbols": ["SocialAnalyticsUnit"],
+      "signatures": [],
+      "members": [
+        {
+          "name": "meaning",
+          "kind": "property",
+          "type": "string",
+          "required": true,
+          "description": null
+        },
+        {
+          "name": "providerMetricId",
+          "kind": "property",
+          "type": "string",
+          "required": true,
+          "description": null
+        },
+        {
+          "name": "unit",
+          "kind": "property",
+          "type": "SocialAnalyticsUnit",
+          "required": true,
+          "description": null
+        }
+      ],
+      "structuredRows": []
+    },
+    {
+      "name": "SocialAnalyticsObservation",
+      "title": null,
+      "description": null,
+      "isReadme": false,
+      "see": [],
+      "security": [],
+      "kind": "unknown",
+      "modulePath": "src/types/socialAnalytics.ts",
+      "sourceLocation": {
+        "filePath": "src/types/socialAnalytics.ts",
+        "line": 52,
+        "column": 1
+      },
+      "exportPaths": ["src/index.ts"],
+      "relatedSymbols": [],
+      "signatures": [],
+      "members": [],
+      "structuredRows": []
+    },
+    {
+      "name": "SocialAnalyticsProvenance",
+      "title": null,
+      "description": null,
+      "isReadme": false,
+      "see": [],
+      "security": [],
+      "kind": "type",
+      "modulePath": "src/types/socialAnalytics.ts",
+      "sourceLocation": {
+        "filePath": "src/types/socialAnalytics.ts",
+        "line": 6,
+        "column": 1
+      },
+      "exportPaths": ["src/index.ts"],
+      "relatedSymbols": ["SocialAnalyticsProvider"],
+      "signatures": [],
+      "members": [
+        {
+          "name": "accountId",
+          "kind": "property",
+          "type": "string",
+          "required": true,
+          "description": null
+        },
+        {
+          "name": "contentId",
+          "kind": "property",
+          "type": "string | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "provider",
+          "kind": "property",
+          "type": "SocialAnalyticsProvider",
+          "required": true,
+          "description": null
+        },
+        {
+          "name": "targetId",
+          "kind": "property",
+          "type": "string",
+          "required": true,
+          "description": null
+        },
+        {
+          "name": "tenantId",
+          "kind": "property",
+          "type": "string",
+          "required": true,
+          "description": null
+        }
+      ],
+      "structuredRows": []
+    },
+    {
+      "name": "SocialAnalyticsProvider",
+      "title": null,
+      "description": null,
+      "isReadme": false,
+      "see": [],
+      "security": [],
+      "kind": "unknown",
+      "modulePath": "src/types/socialAnalytics.ts",
+      "sourceLocation": {
+        "filePath": "src/types/socialAnalytics.ts",
+        "line": 1,
+        "column": 1
+      },
+      "exportPaths": ["src/index.ts"],
+      "relatedSymbols": [],
+      "signatures": [],
+      "members": [],
+      "structuredRows": []
+    },
+    {
+      "name": "SocialAnalyticsQuery",
+      "title": null,
+      "description": null,
+      "isReadme": false,
+      "see": [],
+      "security": [],
+      "kind": "type",
+      "modulePath": "src/types/socialAnalytics.ts",
+      "sourceLocation": {
+        "filePath": "src/types/socialAnalytics.ts",
+        "line": 56,
+        "column": 1
+      },
+      "exportPaths": ["src/index.ts"],
+      "relatedSymbols": ["SocialAnalyticsProvenance"],
+      "signatures": [],
+      "members": [
+        {
+          "name": "provenance",
+          "kind": "property",
+          "type": "SocialAnalyticsProvenance",
+          "required": true,
+          "description": null
+        },
+        {
+          "name": "providerMetricIds",
+          "kind": "property",
+          "type": "readonly string[]",
+          "required": true,
+          "description": null
+        }
+      ],
+      "structuredRows": []
+    },
+    {
+      "name": "SocialAnalyticsReadInput",
+      "title": null,
+      "description": null,
+      "isReadme": false,
+      "see": [],
+      "security": [],
+      "kind": "type",
+      "modulePath": "src/types/socialAnalytics.ts",
+      "sourceLocation": {
+        "filePath": "src/types/socialAnalytics.ts",
+        "line": 68,
+        "column": 1
+      },
+      "exportPaths": ["src/index.ts"],
+      "relatedSymbols": ["SocialAnalyticsAdapter", "SocialAnalyticsQuery"],
+      "signatures": [],
+      "members": [
+        {
+          "name": "adapter",
+          "kind": "property",
+          "type": "SocialAnalyticsAdapter",
+          "required": true,
+          "description": null
+        },
+        {
+          "name": "maximumAgeMs",
+          "kind": "property",
+          "type": "number",
+          "required": true,
+          "description": null
+        },
+        {
+          "name": "observedAt",
+          "kind": "property",
+          "type": "string",
+          "required": true,
+          "description": null
+        },
+        {
+          "name": "query",
+          "kind": "property",
+          "type": "SocialAnalyticsQuery",
+          "required": true,
+          "description": null
+        }
+      ],
+      "structuredRows": []
+    },
+    {
+      "name": "SocialAnalyticsRetrieval",
+      "title": null,
+      "description": null,
+      "isReadme": false,
+      "see": [],
+      "security": [],
+      "kind": "type",
+      "modulePath": "src/types/socialAnalytics.ts",
+      "sourceLocation": {
+        "filePath": "src/types/socialAnalytics.ts",
+        "line": 42,
+        "column": 1
+      },
+      "exportPaths": ["src/index.ts"],
+      "relatedSymbols": [
+        "SocialAnalyticsAvailability",
+        "SocialAnalyticsMetricDefinition",
+        "SocialAnalyticsProvenance",
+        "SocialAnalyticsWindow"
+      ],
+      "signatures": [],
+      "members": [
+        {
+          "name": "availability",
+          "kind": "property",
+          "type": "SocialAnalyticsAvailability",
+          "required": true,
+          "description": null
+        },
+        {
+          "name": "metric",
+          "kind": "property",
+          "type": "SocialAnalyticsMetricDefinition",
+          "required": true,
+          "description": null
+        },
+        {
+          "name": "provenance",
+          "kind": "property",
+          "type": "SocialAnalyticsProvenance",
+          "required": true,
+          "description": null
+        },
+        {
+          "name": "retrievedAt",
+          "kind": "property",
+          "type": "string",
+          "required": true,
+          "description": null
+        },
+        {
+          "name": "window",
+          "kind": "property",
+          "type": "SocialAnalyticsWindow",
+          "required": true,
+          "description": null
+        }
+      ],
+      "structuredRows": []
+    },
+    {
+      "name": "SocialAnalyticsUnit",
+      "title": null,
+      "description": null,
+      "isReadme": false,
+      "see": [],
+      "security": [],
+      "kind": "unknown",
+      "modulePath": "src/types/socialAnalytics.ts",
+      "sourceLocation": {
+        "filePath": "src/types/socialAnalytics.ts",
+        "line": 3,
+        "column": 1
+      },
+      "exportPaths": ["src/index.ts"],
+      "relatedSymbols": [],
+      "signatures": [],
+      "members": [],
+      "structuredRows": []
+    },
+    {
+      "name": "SocialAnalyticsWindow",
+      "title": null,
+      "description": null,
+      "isReadme": false,
+      "see": [],
+      "security": [],
+      "kind": "type",
+      "modulePath": "src/types/socialAnalytics.ts",
+      "sourceLocation": {
+        "filePath": "src/types/socialAnalytics.ts",
+        "line": 14,
+        "column": 1
+      },
+      "exportPaths": ["src/index.ts"],
+      "relatedSymbols": [],
+      "signatures": [],
+      "members": [
+        {
+          "name": "endedAt",
+          "kind": "property",
+          "type": "string",
+          "required": true,
+          "description": null
+        },
+        {
+          "name": "startedAt",
           "kind": "property",
           "type": "string",
           "required": true,
@@ -1130,150 +1754,169 @@
       }
     },
     {
-      "name": "registerSuccessfulExecutionTests",
-      "description": "Register unit tests for an authorized action with preflighted media.",
+      "name": "areSocialAnalyticsObservationsComparable",
+      "description": "Determines whether two observations have the same tenant-scoped source, provider-native metric definition, and measurement window.",
       "see": [],
       "security": [],
       "sourceLocation": {
-        "filePath": "src/index.test.ts",
-        "line": 39,
-        "column": 1
+        "filePath": "src/features/analytics/domain/areSocialAnalyticsObservationsComparable.ts",
+        "line": 4,
+        "column": 14
       }
     },
     {
-      "name": "registerPreflightRejectionTests",
+      "name": "sameProvenance",
+      "description": "Determines whether two observations originate from exactly the same authorized source.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/analytics/domain/areSocialAnalyticsObservationsComparable.ts",
+        "line": 16,
+        "column": 7
+      }
+    },
+    {
+      "name": "getSocialAnalyticsCapabilitiesAsync",
+      "description": "Gets the provider-native metric capabilities for a tenant-scoped source.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/analytics/domain/getSocialAnalyticsCapabilitiesAsync.ts",
+        "line": 7,
+        "column": 14
+      }
+    },
+    {
+      "name": "assertCapabilityMatchesQuery",
+      "description": "Rejects adapter capability data that crosses the requested tenant or provider provenance boundary.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/analytics/domain/getSocialAnalyticsCapabilitiesAsync.ts",
+        "line": 26,
+        "column": 7
+      }
+    },
+    {
+      "name": "assertEveryRequestedMetricHasCapability",
+      "description": "Rejects an adapter response that omits a requested metric instead of declaring its capability.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/analytics/domain/getSocialAnalyticsCapabilitiesAsync.ts",
+        "line": 41,
+        "column": 7
+      }
+    },
+    {
+      "name": "provenanceMatches",
+      "description": "Determines whether adapter output belongs exactly to the requested tenant-scoped source.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/analytics/domain/getSocialAnalyticsCapabilitiesAsync.ts",
+        "line": 57,
+        "column": 7
+      }
+    },
+    {
+      "name": "retrieveSocialAnalyticsAsync",
+      "description": "Retrieves tenant-scoped provider-native observations without converting unlike provider metrics.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/analytics/domain/retrieveSocialAnalyticsAsync.ts",
+        "line": 11,
+        "column": 14
+      }
+    },
+    {
+      "name": "assertFreshnessInput",
+      "description": "Validates freshness policy before adapter output can be interpreted.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/analytics/domain/retrieveSocialAnalyticsAsync.ts",
+        "line": 22,
+        "column": 7
+      }
+    },
+    {
+      "name": "createObservation",
+      "description": "Retains native observation data and derives freshness from the caller's explicit observation time.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/analytics/domain/retrieveSocialAnalyticsAsync.ts",
+        "line": 33,
+        "column": 7
+      }
+    },
+    {
+      "name": "sameProvenance",
+      "description": "Determines whether a retrieval's full provenance matches the requested tenant-scoped source.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/analytics/domain/retrieveSocialAnalyticsAsync.ts",
+        "line": 73,
+        "column": 7
+      }
+    },
+    {
+      "name": "sameMetric",
+      "description": "Preserves native identity by accepting observations only when their declared capability has the same meaning and unit.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/analytics/domain/retrieveSocialAnalyticsAsync.ts",
+        "line": 84,
+        "column": 7
+      }
+    },
+    {
+      "name": "availabilityMatchesCapability",
+      "description": "Rejects available values for metrics the provider declared unsupported or unavailable.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/analytics/domain/retrieveSocialAnalyticsAsync.ts",
+        "line": 93,
+        "column": 7
+      }
+    },
+    {
+      "name": "getFreshness",
+      "description": "Classifies source data as stale only against an explicit caller-supplied freshness policy.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/analytics/domain/retrieveSocialAnalyticsAsync.ts",
+        "line": 100,
+        "column": 7
+      }
+    },
+    {
+      "name": "assertCapabilityRejectionAsync",
       "description": null,
       "see": [],
       "security": [],
       "sourceLocation": {
-        "filePath": "src/index.test.ts",
-        "line": 59,
-        "column": 1
-      }
-    },
-    {
-      "name": "registerInvalidMediaRejectionTest",
-      "description": null,
-      "see": [],
-      "security": [],
-      "sourceLocation": {
-        "filePath": "src/index.test.ts",
-        "line": 80,
-        "column": 1
-      }
-    },
-    {
-      "name": "registerChangedCapabilityRejectionTest",
-      "description": null,
-      "see": [],
-      "security": [],
-      "sourceLocation": {
-        "filePath": "src/index.test.ts",
-        "line": 102,
-        "column": 1
-      }
-    },
-    {
-      "name": "registerAuthorizationBindingTests",
-      "description": null,
-      "see": [],
-      "security": [],
-      "sourceLocation": {
-        "filePath": "src/index.test.ts",
-        "line": 121,
-        "column": 1
-      }
-    },
-    {
-      "name": "registerIdempotencyTests",
-      "description": null,
-      "see": [],
-      "security": [],
-      "sourceLocation": {
-        "filePath": "src/index.test.ts",
-        "line": 160,
-        "column": 1
-      }
-    },
-    {
-      "name": "registerProviderFailureTests",
-      "description": null,
-      "see": [],
-      "security": [],
-      "sourceLocation": {
-        "filePath": "src/index.test.ts",
-        "line": 196,
-        "column": 1
-      }
-    },
-    {
-      "name": "createAuthorization",
-      "description": null,
-      "see": [],
-      "security": [],
-      "sourceLocation": {
-        "filePath": "src/index.test.ts",
-        "line": 238,
-        "column": 1
-      }
-    },
-    {
-      "name": "createAcceptedMediaPreflight",
-      "description": null,
-      "see": [],
-      "security": [],
-      "sourceLocation": {
-        "filePath": "src/index.test.ts",
-        "line": 263,
-        "column": 1
-      }
-    },
-    {
-      "name": "createProvider",
-      "description": null,
-      "see": [],
-      "security": [],
-      "sourceLocation": {
-        "filePath": "src/index.test.ts",
-        "line": 269,
-        "column": 1
-      }
-    },
-    {
-      "name": "createCapability",
-      "description": null,
-      "see": [],
-      "security": [],
-      "sourceLocation": {
-        "filePath": "src/index.test.ts",
-        "line": 293,
-        "column": 1
-      }
-    },
-    {
-      "name": "createReceipt",
-      "description": null,
-      "see": [],
-      "security": [],
-      "sourceLocation": {
-        "filePath": "src/index.test.ts",
-        "line": 314,
-        "column": 1
-      }
-    },
-    {
-      "name": "createExecution",
-      "description": null,
-      "see": [],
-      "security": [],
-      "sourceLocation": {
-        "filePath": "src/index.test.ts",
-        "line": 329,
-        "column": 1
+        "filePath": "src/features/analytics/domain/socialAnalytics.test.ts",
+        "line": 212,
+        "column": 7
       }
     }
   ],
   "sequenceScenarios": [
+    {
+      "kind": "export",
+      "name": "areSocialAnalyticsObservationsComparable",
+      "sourcePath": "src/features/analytics/domain/areSocialAnalyticsObservationsComparable.ts",
+      "symbolName": "areSocialAnalyticsObservationsComparable",
+      "description": "Determines whether two observations have the same tenant-scoped source, provider-native metric definition, and measurement window.",
+      "isReadme": false
+    },
     {
       "kind": "export",
       "name": "executeSocialActionAsync",
@@ -1281,15 +1924,26 @@
       "symbolName": "executeSocialActionAsync",
       "description": "Preflight, authorize, reconcile, and execute one provider-neutral social effect.",
       "isReadme": false
+    },
+    {
+      "kind": "export",
+      "name": "getSocialAnalyticsCapabilitiesAsync",
+      "sourcePath": "src/features/analytics/domain/getSocialAnalyticsCapabilitiesAsync.ts",
+      "symbolName": "getSocialAnalyticsCapabilitiesAsync",
+      "description": "Gets the provider-native metric capabilities for a tenant-scoped source.",
+      "isReadme": false
+    },
+    {
+      "kind": "export",
+      "name": "retrieveSocialAnalyticsAsync",
+      "sourcePath": "src/features/analytics/domain/retrieveSocialAnalyticsAsync.ts",
+      "symbolName": "retrieveSocialAnalyticsAsync",
+      "description": "Retrieves tenant-scoped provider-native observations without converting unlike provider metrics.",
+      "isReadme": false
     }
   ],
   "graphs": {
     "imports": [
-      {
-        "fromPath": "src/index.test.ts",
-        "toPath": "src/index.ts",
-        "sourcePath": "src/index.test.ts"
-      },
       {
         "fromPath": "src/index.ts",
         "toPath": "src/features/actions/application/executeSocialActionAsync.ts",
@@ -1297,7 +1951,27 @@
       },
       {
         "fromPath": "src/index.ts",
+        "toPath": "src/features/analytics/domain/areSocialAnalyticsObservationsComparable.ts",
+        "sourcePath": "src/index.ts"
+      },
+      {
+        "fromPath": "src/index.ts",
+        "toPath": "src/features/analytics/domain/getSocialAnalyticsCapabilitiesAsync.ts",
+        "sourcePath": "src/index.ts"
+      },
+      {
+        "fromPath": "src/index.ts",
+        "toPath": "src/features/analytics/domain/retrieveSocialAnalyticsAsync.ts",
+        "sourcePath": "src/index.ts"
+      },
+      {
+        "fromPath": "src/index.ts",
         "toPath": "src/types/social.ts",
+        "sourcePath": "src/index.ts"
+      },
+      {
+        "fromPath": "src/index.ts",
+        "toPath": "src/types/socialAnalytics.ts",
         "sourcePath": "src/index.ts"
       },
       {
@@ -1309,183 +1983,34 @@
         "fromPath": "src/features/actions/application/executeSocialActionAsync.ts",
         "toPath": "src/types/social.ts",
         "sourcePath": "src/features/actions/application/executeSocialActionAsync.ts"
+      },
+      {
+        "fromPath": "src/features/analytics/domain/areSocialAnalyticsObservationsComparable.ts",
+        "toPath": "src/types/socialAnalytics.ts",
+        "sourcePath": "src/features/analytics/domain/areSocialAnalyticsObservationsComparable.ts"
+      },
+      {
+        "fromPath": "src/features/analytics/domain/getSocialAnalyticsCapabilitiesAsync.ts",
+        "toPath": "src/types/socialAnalytics.ts",
+        "sourcePath": "src/features/analytics/domain/getSocialAnalyticsCapabilitiesAsync.ts"
+      },
+      {
+        "fromPath": "src/features/analytics/domain/retrieveSocialAnalyticsAsync.ts",
+        "toPath": "src/types/socialAnalytics.ts",
+        "sourcePath": "src/features/analytics/domain/retrieveSocialAnalyticsAsync.ts"
+      },
+      {
+        "fromPath": "src/features/analytics/domain/retrieveSocialAnalyticsAsync.ts",
+        "toPath": "src/features/analytics/domain/getSocialAnalyticsCapabilitiesAsync.ts",
+        "sourcePath": "src/features/analytics/domain/retrieveSocialAnalyticsAsync.ts"
+      },
+      {
+        "fromPath": "src/features/analytics/domain/socialAnalytics.test.ts",
+        "toPath": "src/index.ts",
+        "sourcePath": "src/features/analytics/domain/socialAnalytics.test.ts"
       }
     ],
     "calls": [
-      {
-        "fromSymbol": "src/index.test.ts",
-        "toSymbol": "describe",
-        "callExpression": "describe",
-        "sourcePath": "src/index.test.ts"
-      },
-      {
-        "fromSymbol": "src/index.test.ts",
-        "toSymbol": "registerSuccessfulExecutionTests",
-        "callExpression": "registerSuccessfulExecutionTests",
-        "sourcePath": "src/index.test.ts"
-      },
-      {
-        "fromSymbol": "src/index.test.ts",
-        "toSymbol": "registerPreflightRejectionTests",
-        "callExpression": "registerPreflightRejectionTests",
-        "sourcePath": "src/index.test.ts"
-      },
-      {
-        "fromSymbol": "src/index.test.ts",
-        "toSymbol": "registerAuthorizationBindingTests",
-        "callExpression": "registerAuthorizationBindingTests",
-        "sourcePath": "src/index.test.ts"
-      },
-      {
-        "fromSymbol": "src/index.test.ts",
-        "toSymbol": "registerIdempotencyTests",
-        "callExpression": "registerIdempotencyTests",
-        "sourcePath": "src/index.test.ts"
-      },
-      {
-        "fromSymbol": "src/index.test.ts",
-        "toSymbol": "registerProviderFailureTests",
-        "callExpression": "registerProviderFailureTests",
-        "sourcePath": "src/index.test.ts"
-      },
-      {
-        "fromSymbol": "registerSuccessfulExecutionTests",
-        "toSymbol": "it",
-        "callExpression": "it",
-        "sourcePath": "src/index.test.ts"
-      },
-      {
-        "fromSymbol": "src/index.test.ts",
-        "toSymbol": "createAuthorization",
-        "callExpression": "createAuthorization",
-        "sourcePath": "src/index.test.ts"
-      },
-      {
-        "fromSymbol": "src/index.test.ts",
-        "toSymbol": "createAcceptedMediaPreflight",
-        "callExpression": "createAcceptedMediaPreflight",
-        "sourcePath": "src/index.test.ts"
-      },
-      {
-        "fromSymbol": "src/index.test.ts",
-        "toSymbol": "createProvider",
-        "callExpression": "createProvider",
-        "sourcePath": "src/index.test.ts"
-      },
-      {
-        "fromSymbol": "src/index.test.ts",
-        "toSymbol": "expect",
-        "callExpression": "expect",
-        "sourcePath": "src/index.test.ts"
-      },
-      {
-        "fromSymbol": "src/index.test.ts",
-        "toSymbol": "executeSocialActionAsync",
-        "callExpression": "executeSocialActionAsync",
-        "sourcePath": "src/index.test.ts"
-      },
-      {
-        "fromSymbol": "src/index.test.ts",
-        "toSymbol": "createReceipt",
-        "callExpression": "createReceipt",
-        "sourcePath": "src/index.test.ts"
-      },
-      {
-        "fromSymbol": "registerPreflightRejectionTests",
-        "toSymbol": "it",
-        "callExpression": "it",
-        "sourcePath": "src/index.test.ts"
-      },
-      {
-        "fromSymbol": "registerPreflightRejectionTests",
-        "toSymbol": "registerInvalidMediaRejectionTest",
-        "callExpression": "registerInvalidMediaRejectionTest",
-        "sourcePath": "src/index.test.ts"
-      },
-      {
-        "fromSymbol": "registerPreflightRejectionTests",
-        "toSymbol": "registerChangedCapabilityRejectionTest",
-        "callExpression": "registerChangedCapabilityRejectionTest",
-        "sourcePath": "src/index.test.ts"
-      },
-      {
-        "fromSymbol": "registerInvalidMediaRejectionTest",
-        "toSymbol": "it",
-        "callExpression": "it",
-        "sourcePath": "src/index.test.ts"
-      },
-      {
-        "fromSymbol": "src/index.test.ts",
-        "toSymbol": "mock",
-        "callExpression": "mock",
-        "sourcePath": "src/index.test.ts"
-      },
-      {
-        "fromSymbol": "registerChangedCapabilityRejectionTest",
-        "toSymbol": "it",
-        "callExpression": "it",
-        "sourcePath": "src/index.test.ts"
-      },
-      {
-        "fromSymbol": "src/index.test.ts",
-        "toSymbol": "createCapability",
-        "callExpression": "createCapability",
-        "sourcePath": "src/index.test.ts"
-      },
-      {
-        "fromSymbol": "registerAuthorizationBindingTests",
-        "toSymbol": "it",
-        "callExpression": "it",
-        "sourcePath": "src/index.test.ts"
-      },
-      {
-        "fromSymbol": "registerIdempotencyTests",
-        "toSymbol": "it",
-        "callExpression": "it",
-        "sourcePath": "src/index.test.ts"
-      },
-      {
-        "fromSymbol": "registerProviderFailureTests",
-        "toSymbol": "it",
-        "callExpression": "it",
-        "sourcePath": "src/index.test.ts"
-      },
-      {
-        "fromSymbol": "createAuthorization",
-        "toSymbol": "mock",
-        "callExpression": "mock",
-        "sourcePath": "src/index.test.ts"
-      },
-      {
-        "fromSymbol": "createAcceptedMediaPreflight",
-        "toSymbol": "mock",
-        "callExpression": "mock",
-        "sourcePath": "src/index.test.ts"
-      },
-      {
-        "fromSymbol": "createProvider",
-        "toSymbol": "createCapability",
-        "callExpression": "createCapability",
-        "sourcePath": "src/index.test.ts"
-      },
-      {
-        "fromSymbol": "createProvider",
-        "toSymbol": "mock",
-        "callExpression": "mock",
-        "sourcePath": "src/index.test.ts"
-      },
-      {
-        "fromSymbol": "src/index.test.ts",
-        "toSymbol": "createExecution",
-        "callExpression": "createExecution",
-        "sourcePath": "src/index.test.ts"
-      },
-      {
-        "fromSymbol": "createExecution",
-        "toSymbol": "createReceipt",
-        "callExpression": "createReceipt",
-        "sourcePath": "src/index.test.ts"
-      },
       {
         "fromSymbol": "src/features/actions/application/executeSocialActionAsync.test.ts",
         "toSymbol": "describe",
@@ -1725,6 +2250,132 @@
         "toSymbol": "providerFailed",
         "callExpression": "providerFailed",
         "sourcePath": "src/features/actions/application/executeSocialActionAsync.ts"
+      },
+      {
+        "fromSymbol": "areSocialAnalyticsObservationsComparable",
+        "toSymbol": "sameProvenance",
+        "callExpression": "sameProvenance",
+        "sourcePath": "src/features/analytics/domain/areSocialAnalyticsObservationsComparable.ts"
+      },
+      {
+        "fromSymbol": "getSocialAnalyticsCapabilitiesAsync",
+        "toSymbol": "getCapabilitiesAsync",
+        "callExpression": "input.adapter.getCapabilitiesAsync",
+        "sourcePath": "src/features/analytics/domain/getSocialAnalyticsCapabilitiesAsync.ts"
+      },
+      {
+        "fromSymbol": "src/features/analytics/domain/getSocialAnalyticsCapabilitiesAsync.ts",
+        "toSymbol": "assertCapabilityMatchesQuery",
+        "callExpression": "assertCapabilityMatchesQuery",
+        "sourcePath": "src/features/analytics/domain/getSocialAnalyticsCapabilitiesAsync.ts"
+      },
+      {
+        "fromSymbol": "getSocialAnalyticsCapabilitiesAsync",
+        "toSymbol": "assertEveryRequestedMetricHasCapability",
+        "callExpression": "assertEveryRequestedMetricHasCapability",
+        "sourcePath": "src/features/analytics/domain/getSocialAnalyticsCapabilitiesAsync.ts"
+      },
+      {
+        "fromSymbol": "assertCapabilityMatchesQuery",
+        "toSymbol": "provenanceMatches",
+        "callExpression": "provenanceMatches",
+        "sourcePath": "src/features/analytics/domain/getSocialAnalyticsCapabilitiesAsync.ts"
+      },
+      {
+        "fromSymbol": "retrieveSocialAnalyticsAsync",
+        "toSymbol": "assertFreshnessInput",
+        "callExpression": "assertFreshnessInput",
+        "sourcePath": "src/features/analytics/domain/retrieveSocialAnalyticsAsync.ts"
+      },
+      {
+        "fromSymbol": "retrieveSocialAnalyticsAsync",
+        "toSymbol": "getSocialAnalyticsCapabilitiesAsync",
+        "callExpression": "getSocialAnalyticsCapabilitiesAsync",
+        "sourcePath": "src/features/analytics/domain/retrieveSocialAnalyticsAsync.ts"
+      },
+      {
+        "fromSymbol": "retrieveSocialAnalyticsAsync",
+        "toSymbol": "retrieveAsync",
+        "callExpression": "input.adapter.retrieveAsync",
+        "sourcePath": "src/features/analytics/domain/retrieveSocialAnalyticsAsync.ts"
+      },
+      {
+        "fromSymbol": "src/features/analytics/domain/retrieveSocialAnalyticsAsync.ts",
+        "toSymbol": "createObservation",
+        "callExpression": "createObservation",
+        "sourcePath": "src/features/analytics/domain/retrieveSocialAnalyticsAsync.ts"
+      },
+      {
+        "fromSymbol": "createObservation",
+        "toSymbol": "sameProvenance",
+        "callExpression": "sameProvenance",
+        "sourcePath": "src/features/analytics/domain/retrieveSocialAnalyticsAsync.ts"
+      },
+      {
+        "fromSymbol": "createObservation",
+        "toSymbol": "sameMetric",
+        "callExpression": "sameMetric",
+        "sourcePath": "src/features/analytics/domain/retrieveSocialAnalyticsAsync.ts"
+      },
+      {
+        "fromSymbol": "createObservation",
+        "toSymbol": "availabilityMatchesCapability",
+        "callExpression": "availabilityMatchesCapability",
+        "sourcePath": "src/features/analytics/domain/retrieveSocialAnalyticsAsync.ts"
+      },
+      {
+        "fromSymbol": "createObservation",
+        "toSymbol": "getFreshness",
+        "callExpression": "getFreshness",
+        "sourcePath": "src/features/analytics/domain/retrieveSocialAnalyticsAsync.ts"
+      },
+      {
+        "fromSymbol": "src/features/analytics/domain/socialAnalytics.test.ts",
+        "toSymbol": "it",
+        "callExpression": "it",
+        "sourcePath": "src/features/analytics/domain/socialAnalytics.test.ts"
+      },
+      {
+        "fromSymbol": "src/features/analytics/domain/socialAnalytics.test.ts",
+        "toSymbol": "retrieveSocialAnalyticsAsync",
+        "callExpression": "retrieveSocialAnalyticsAsync",
+        "sourcePath": "src/features/analytics/domain/socialAnalytics.test.ts"
+      },
+      {
+        "fromSymbol": "src/features/analytics/domain/socialAnalytics.test.ts",
+        "toSymbol": "expect",
+        "callExpression": "expect",
+        "sourcePath": "src/features/analytics/domain/socialAnalytics.test.ts"
+      },
+      {
+        "fromSymbol": "src/features/analytics/domain/socialAnalytics.test.ts",
+        "toSymbol": "areSocialAnalyticsObservationsComparable",
+        "callExpression": "areSocialAnalyticsObservationsComparable",
+        "sourcePath": "src/features/analytics/domain/socialAnalytics.test.ts"
+      },
+      {
+        "fromSymbol": "src/features/analytics/domain/socialAnalytics.test.ts",
+        "toSymbol": "getSocialAnalyticsCapabilitiesAsync",
+        "callExpression": "getSocialAnalyticsCapabilitiesAsync",
+        "sourcePath": "src/features/analytics/domain/socialAnalytics.test.ts"
+      },
+      {
+        "fromSymbol": "src/features/analytics/domain/socialAnalytics.test.ts",
+        "toSymbol": "retrieveAsync",
+        "callExpression": "adapter.retrieveAsync",
+        "sourcePath": "src/features/analytics/domain/socialAnalytics.test.ts"
+      },
+      {
+        "fromSymbol": "src/features/analytics/domain/socialAnalytics.test.ts",
+        "toSymbol": "assertCapabilityRejectionAsync",
+        "callExpression": "assertCapabilityRejectionAsync",
+        "sourcePath": "src/features/analytics/domain/socialAnalytics.test.ts"
+      },
+      {
+        "fromSymbol": "assertCapabilityRejectionAsync",
+        "toSymbol": "expect",
+        "callExpression": "expect",
+        "sourcePath": "src/features/analytics/domain/socialAnalytics.test.ts"
       }
     ],
     "typeReferences": [
@@ -1752,6 +2403,31 @@
         "fromSymbol": "executeSocialActionAsync",
         "toType": "SocialProviderPort",
         "sourcePath": "src/features/actions/application/executeSocialActionAsync.ts"
+      },
+      {
+        "fromSymbol": "areSocialAnalyticsObservationsComparable",
+        "toType": "SocialAnalyticsObservation",
+        "sourcePath": "src/features/analytics/domain/areSocialAnalyticsObservationsComparable.ts"
+      },
+      {
+        "fromSymbol": "getSocialAnalyticsCapabilitiesAsync",
+        "toType": "SocialAnalyticsCapability",
+        "sourcePath": "src/features/analytics/domain/getSocialAnalyticsCapabilitiesAsync.ts"
+      },
+      {
+        "fromSymbol": "getSocialAnalyticsCapabilitiesAsync",
+        "toType": "SocialAnalyticsQuery",
+        "sourcePath": "src/features/analytics/domain/getSocialAnalyticsCapabilitiesAsync.ts"
+      },
+      {
+        "fromSymbol": "retrieveSocialAnalyticsAsync",
+        "toType": "SocialAnalyticsObservation",
+        "sourcePath": "src/features/analytics/domain/retrieveSocialAnalyticsAsync.ts"
+      },
+      {
+        "fromSymbol": "retrieveSocialAnalyticsAsync",
+        "toType": "SocialAnalyticsReadInput",
+        "sourcePath": "src/features/analytics/domain/retrieveSocialAnalyticsAsync.ts"
       },
       {
         "fromSymbol": "SocialActionCommand",
@@ -1832,6 +2508,76 @@
         "fromSymbol": "SocialReceipt",
         "toType": "SocialTargetRef",
         "sourcePath": "src/types/social.ts"
+      },
+      {
+        "fromSymbol": "SocialAnalyticsAdapter",
+        "toType": "SocialAnalyticsCapability",
+        "sourcePath": "src/types/socialAnalytics.ts"
+      },
+      {
+        "fromSymbol": "SocialAnalyticsAdapter",
+        "toType": "SocialAnalyticsQuery",
+        "sourcePath": "src/types/socialAnalytics.ts"
+      },
+      {
+        "fromSymbol": "SocialAnalyticsAdapter",
+        "toType": "SocialAnalyticsRetrieval",
+        "sourcePath": "src/types/socialAnalytics.ts"
+      },
+      {
+        "fromSymbol": "SocialAnalyticsCapability",
+        "toType": "SocialAnalyticsMetricDefinition",
+        "sourcePath": "src/types/socialAnalytics.ts"
+      },
+      {
+        "fromSymbol": "SocialAnalyticsCapability",
+        "toType": "SocialAnalyticsProvenance",
+        "sourcePath": "src/types/socialAnalytics.ts"
+      },
+      {
+        "fromSymbol": "SocialAnalyticsMetricDefinition",
+        "toType": "SocialAnalyticsUnit",
+        "sourcePath": "src/types/socialAnalytics.ts"
+      },
+      {
+        "fromSymbol": "SocialAnalyticsProvenance",
+        "toType": "SocialAnalyticsProvider",
+        "sourcePath": "src/types/socialAnalytics.ts"
+      },
+      {
+        "fromSymbol": "SocialAnalyticsQuery",
+        "toType": "SocialAnalyticsProvenance",
+        "sourcePath": "src/types/socialAnalytics.ts"
+      },
+      {
+        "fromSymbol": "SocialAnalyticsReadInput",
+        "toType": "SocialAnalyticsAdapter",
+        "sourcePath": "src/types/socialAnalytics.ts"
+      },
+      {
+        "fromSymbol": "SocialAnalyticsReadInput",
+        "toType": "SocialAnalyticsQuery",
+        "sourcePath": "src/types/socialAnalytics.ts"
+      },
+      {
+        "fromSymbol": "SocialAnalyticsRetrieval",
+        "toType": "SocialAnalyticsAvailability",
+        "sourcePath": "src/types/socialAnalytics.ts"
+      },
+      {
+        "fromSymbol": "SocialAnalyticsRetrieval",
+        "toType": "SocialAnalyticsMetricDefinition",
+        "sourcePath": "src/types/socialAnalytics.ts"
+      },
+      {
+        "fromSymbol": "SocialAnalyticsRetrieval",
+        "toType": "SocialAnalyticsProvenance",
+        "sourcePath": "src/types/socialAnalytics.ts"
+      },
+      {
+        "fromSymbol": "SocialAnalyticsRetrieval",
+        "toType": "SocialAnalyticsWindow",
+        "sourcePath": "src/types/socialAnalytics.ts"
       }
     ],
     "componentComposition": []

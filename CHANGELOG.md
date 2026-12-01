@@ -1,5 +1,11 @@
 # @ankhorage/social
 
+## 0.3.0
+
+### Minor Changes
+
+- 20ffa4f: Add a provider-neutral social analytics boundary that preserves provider-native metric provenance, availability, windows, and freshness.
+
 ## 0.2.0
 
 ### Minor Changes

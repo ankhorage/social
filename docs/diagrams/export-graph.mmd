@@ -1,9 +1,16 @@
 graph LR
   module_src_features_actions_application_executeSocialActionAsync_test_ts["src/features/actions/application/executeSocialActionAsync.test.ts"]
   module_src_features_actions_application_executeSocialActionAsync_ts["src/features/actions/application/executeSocialActionAsync.ts"]
-  module_src_index_test_ts["src/index.test.ts"]
+  module_src_features_analytics_domain_areSocialAnalyticsObservationsComparable_ts["src/features/analytics/domain/areSocialAnalyticsObservationsComparable.ts"]
+  module_src_features_analytics_domain_getSocialAnalyticsCapabilitiesAsync_ts["src/features/analytics/domain/getSocialAnalyticsCapabilitiesAsync.ts"]
+  module_src_features_analytics_domain_retrieveSocialAnalyticsAsync_ts["src/features/analytics/domain/retrieveSocialAnalyticsAsync.ts"]
+  module_src_features_analytics_domain_socialAnalytics_test_ts["src/features/analytics/domain/socialAnalytics.test.ts"]
   module_src_index_ts["src/index.ts"]
   module_src_types_social_ts["src/types/social.ts"]
+  module_src_types_socialAnalytics_ts["src/types/socialAnalytics.ts"]
+  export_areSocialAnalyticsObservationsComparable["areSocialAnalyticsObservationsComparable"]
+  module_src_features_analytics_domain_areSocialAnalyticsObservationsComparable_ts --> export_areSocialAnalyticsObservationsComparable
+  export_areSocialAnalyticsObservationsComparable -.-> export_SocialAnalyticsObservation
   export_executeSocialActionAsync["executeSocialActionAsync"]
   module_src_features_actions_application_executeSocialActionAsync_ts --> export_executeSocialActionAsync
   export_executeSocialActionAsync -.-> export_SocialActionCommand
@@ -11,6 +18,14 @@ graph LR
   export_executeSocialActionAsync -.-> export_SocialExecutionDecision
   export_executeSocialActionAsync -.-> export_SocialMediaPreflightPort
   export_executeSocialActionAsync -.-> export_SocialProviderPort
+  export_getSocialAnalyticsCapabilitiesAsync["getSocialAnalyticsCapabilitiesAsync"]
+  module_src_features_analytics_domain_getSocialAnalyticsCapabilitiesAsync_ts --> export_getSocialAnalyticsCapabilitiesAsync
+  export_getSocialAnalyticsCapabilitiesAsync -.-> export_SocialAnalyticsCapability
+  export_getSocialAnalyticsCapabilitiesAsync -.-> export_SocialAnalyticsQuery
+  export_retrieveSocialAnalyticsAsync["retrieveSocialAnalyticsAsync"]
+  module_src_features_analytics_domain_retrieveSocialAnalyticsAsync_ts --> export_retrieveSocialAnalyticsAsync
+  export_retrieveSocialAnalyticsAsync -.-> export_SocialAnalyticsObservation
+  export_retrieveSocialAnalyticsAsync -.-> export_SocialAnalyticsReadInput
   export_SocialAction["SocialAction"]
   module_src_types_social_ts --> export_SocialAction
   export_SocialActionCapability["SocialActionCapability"]
@@ -19,6 +34,46 @@ graph LR
   module_src_types_social_ts --> export_SocialActionCommand
   export_SocialActionCommand -.-> export_SocialAction
   export_SocialActionCommand -.-> export_SocialTargetRef
+  export_SocialAnalyticsAdapter["SocialAnalyticsAdapter"]
+  module_src_types_socialAnalytics_ts --> export_SocialAnalyticsAdapter
+  export_SocialAnalyticsAdapter -.-> export_SocialAnalyticsCapability
+  export_SocialAnalyticsAdapter -.-> export_SocialAnalyticsQuery
+  export_SocialAnalyticsAdapter -.-> export_SocialAnalyticsRetrieval
+  export_SocialAnalyticsAvailability["SocialAnalyticsAvailability"]
+  module_src_types_socialAnalytics_ts --> export_SocialAnalyticsAvailability
+  export_SocialAnalyticsCapability["SocialAnalyticsCapability"]
+  module_src_types_socialAnalytics_ts --> export_SocialAnalyticsCapability
+  export_SocialAnalyticsCapability -.-> export_SocialAnalyticsMetricDefinition
+  export_SocialAnalyticsCapability -.-> export_SocialAnalyticsProvenance
+  export_SocialAnalyticsFreshness["SocialAnalyticsFreshness"]
+  module_src_types_socialAnalytics_ts --> export_SocialAnalyticsFreshness
+  export_SocialAnalyticsMetricDefinition["SocialAnalyticsMetricDefinition"]
+  module_src_types_socialAnalytics_ts --> export_SocialAnalyticsMetricDefinition
+  export_SocialAnalyticsMetricDefinition -.-> export_SocialAnalyticsUnit
+  export_SocialAnalyticsObservation["SocialAnalyticsObservation"]
+  module_src_types_socialAnalytics_ts --> export_SocialAnalyticsObservation
+  export_SocialAnalyticsProvenance["SocialAnalyticsProvenance"]
+  module_src_types_socialAnalytics_ts --> export_SocialAnalyticsProvenance
+  export_SocialAnalyticsProvenance -.-> export_SocialAnalyticsProvider
+  export_SocialAnalyticsProvider["SocialAnalyticsProvider"]
+  module_src_types_socialAnalytics_ts --> export_SocialAnalyticsProvider
+  export_SocialAnalyticsQuery["SocialAnalyticsQuery"]
+  module_src_types_socialAnalytics_ts --> export_SocialAnalyticsQuery
+  export_SocialAnalyticsQuery -.-> export_SocialAnalyticsProvenance
+  export_SocialAnalyticsReadInput["SocialAnalyticsReadInput"]
+  module_src_types_socialAnalytics_ts --> export_SocialAnalyticsReadInput
+  export_SocialAnalyticsReadInput -.-> export_SocialAnalyticsAdapter
+  export_SocialAnalyticsReadInput -.-> export_SocialAnalyticsQuery
+  export_SocialAnalyticsRetrieval["SocialAnalyticsRetrieval"]
+  module_src_types_socialAnalytics_ts --> export_SocialAnalyticsRetrieval
+  export_SocialAnalyticsRetrieval -.-> export_SocialAnalyticsAvailability
+  export_SocialAnalyticsRetrieval -.-> export_SocialAnalyticsMetricDefinition
+  export_SocialAnalyticsRetrieval -.-> export_SocialAnalyticsProvenance
+  export_SocialAnalyticsRetrieval -.-> export_SocialAnalyticsWindow
+  export_SocialAnalyticsUnit["SocialAnalyticsUnit"]
+  module_src_types_socialAnalytics_ts --> export_SocialAnalyticsUnit
+  export_SocialAnalyticsWindow["SocialAnalyticsWindow"]
+  module_src_types_socialAnalytics_ts --> export_SocialAnalyticsWindow
   export_SocialAuthorizationDecision["SocialAuthorizationDecision"]
   module_src_types_social_ts --> export_SocialAuthorizationDecision
   export_SocialAuthorizationPort["SocialAuthorizationPort"]

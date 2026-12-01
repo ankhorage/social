@@ -223,9 +223,43 @@
               </button>
             </li>
             <li>
-              <button class="nav-button" type="button" data-target="src/index.test.ts">
-                src/index.test.ts
-                <small>13 functions</small>
+              <button
+                class="nav-button"
+                type="button"
+                data-target="src/features/analytics/domain/areSocialAnalyticsObservationsComparable.ts"
+              >
+                src/features/analytics/domain/areSocialAnalyticsObservationsComparable.ts
+                <small>2 functions</small>
+              </button>
+            </li>
+            <li>
+              <button
+                class="nav-button"
+                type="button"
+                data-target="src/features/analytics/domain/getSocialAnalyticsCapabilitiesAsync.ts"
+              >
+                src/features/analytics/domain/getSocialAnalyticsCapabilitiesAsync.ts
+                <small>4 functions</small>
+              </button>
+            </li>
+            <li>
+              <button
+                class="nav-button"
+                type="button"
+                data-target="src/features/analytics/domain/retrieveSocialAnalyticsAsync.ts"
+              >
+                src/features/analytics/domain/retrieveSocialAnalyticsAsync.ts
+                <small>7 functions</small>
+              </button>
+            </li>
+            <li>
+              <button
+                class="nav-button"
+                type="button"
+                data-target="src/features/analytics/domain/socialAnalytics.test.ts"
+              >
+                src/features/analytics/domain/socialAnalytics.test.ts
+                <small>1 function</small>
               </button>
             </li>
           </ul>
@@ -236,9 +270,9 @@
           <section class="panel">
             <h2>Package overview</h2>
             <div class="summary">
-              <div><strong>18</strong><span class="muted">public exports</span></div>
+              <div><strong>34</strong><span class="muted">public exports</span></div>
               <div><strong>0</strong><span class="muted">components</span></div>
-              <div><strong>5</strong><span class="muted">modules</span></div>
+              <div><strong>9</strong><span class="muted">modules</span></div>
               <div><strong>1</strong><span class="muted">entrypoints</span></div>
             </div>
             <h3>Entrypoints</h3>
@@ -271,30 +305,73 @@
               <p><strong>Dependencies:</strong> <code>src/types/social.ts</code></p>
               <p><strong>Exports:</strong> <code>executeSocialActionAsync</code></p>
             </article>
-            <article class="item" data-search="src/index.test.ts src/index.ts">
-              <h3>src/index.test.ts</h3>
+            <article
+              class="item"
+              data-search="src/features/analytics/domain/areSocialAnalyticsObservationsComparable.ts src/types/socialAnalytics.ts areSocialAnalyticsObservationsComparable"
+            >
+              <h3>src/features/analytics/domain/areSocialAnalyticsObservationsComparable.ts</h3>
+              <p class="muted">Referenced module</p>
+              <p><strong>Dependencies:</strong> <code>src/types/socialAnalytics.ts</code></p>
+              <p><strong>Exports:</strong> <code>areSocialAnalyticsObservationsComparable</code></p>
+            </article>
+            <article
+              class="item"
+              data-search="src/features/analytics/domain/getSocialAnalyticsCapabilitiesAsync.ts src/types/socialAnalytics.ts getSocialAnalyticsCapabilitiesAsync"
+            >
+              <h3>src/features/analytics/domain/getSocialAnalyticsCapabilitiesAsync.ts</h3>
+              <p class="muted">Referenced module</p>
+              <p><strong>Dependencies:</strong> <code>src/types/socialAnalytics.ts</code></p>
+              <p><strong>Exports:</strong> <code>getSocialAnalyticsCapabilitiesAsync</code></p>
+            </article>
+            <article
+              class="item"
+              data-search="src/features/analytics/domain/retrieveSocialAnalyticsAsync.ts src/features/analytics/domain/getSocialAnalyticsCapabilitiesAsync.ts src/types/socialAnalytics.ts retrieveSocialAnalyticsAsync"
+            >
+              <h3>src/features/analytics/domain/retrieveSocialAnalyticsAsync.ts</h3>
+              <p class="muted">Referenced module</p>
+              <p>
+                <strong>Dependencies:</strong>
+                <code>src/features/analytics/domain/getSocialAnalyticsCapabilitiesAsync.ts</code>,
+                <code>src/types/socialAnalytics.ts</code>
+              </p>
+              <p><strong>Exports:</strong> <code>retrieveSocialAnalyticsAsync</code></p>
+            </article>
+            <article
+              class="item"
+              data-search="src/features/analytics/domain/socialAnalytics.test.ts src/index.ts"
+            >
+              <h3>src/features/analytics/domain/socialAnalytics.test.ts</h3>
               <p class="muted">Referenced module</p>
               <p><strong>Dependencies:</strong> <code>src/index.ts</code></p>
               <p><strong>Exports:</strong> <span class="empty">None</span></p>
             </article>
             <article
               class="item"
-              data-search="src/index.ts executeSocialActionAsync SocialAction SocialActionCapability SocialActionCommand SocialAuthorizationDecision SocialAuthorizationPort SocialContentType SocialDiagnostic SocialExecutionDecision SocialMediaCapability SocialMediaPreflightPort SocialMediaRef SocialProviderCapability SocialProviderExecutionDecision SocialProviderPort SocialReceipt SocialReconciliationDecision SocialTargetRef"
+              data-search="src/index.ts areSocialAnalyticsObservationsComparable executeSocialActionAsync getSocialAnalyticsCapabilitiesAsync retrieveSocialAnalyticsAsync SocialAction SocialActionCapability SocialActionCommand SocialAnalyticsAdapter SocialAnalyticsAvailability SocialAnalyticsCapability SocialAnalyticsFreshness SocialAnalyticsMetricDefinition SocialAnalyticsObservation SocialAnalyticsProvenance SocialAnalyticsProvider SocialAnalyticsQuery SocialAnalyticsReadInput SocialAnalyticsRetrieval SocialAnalyticsUnit SocialAnalyticsWindow SocialAuthorizationDecision SocialAuthorizationPort SocialContentType SocialDiagnostic SocialExecutionDecision SocialMediaCapability SocialMediaPreflightPort SocialMediaRef SocialProviderCapability SocialProviderExecutionDecision SocialProviderPort SocialReceipt SocialReconciliationDecision SocialTargetRef"
             >
               <h3>src/index.ts</h3>
               <p class="muted">Configured entrypoint</p>
               <p><strong>Dependencies:</strong> <span class="empty">None</span></p>
               <p>
-                <strong>Exports:</strong> <code>executeSocialActionAsync</code>,
-                <code>SocialAction</code>, <code>SocialActionCapability</code>,
-                <code>SocialActionCommand</code>, <code>SocialAuthorizationDecision</code>,
-                <code>SocialAuthorizationPort</code>, <code>SocialContentType</code>,
-                <code>SocialDiagnostic</code>, <code>SocialExecutionDecision</code>,
-                <code>SocialMediaCapability</code>, <code>SocialMediaPreflightPort</code>,
-                <code>SocialMediaRef</code>, <code>SocialProviderCapability</code>,
-                <code>SocialProviderExecutionDecision</code>, <code>SocialProviderPort</code>,
-                <code>SocialReceipt</code>, <code>SocialReconciliationDecision</code>,
-                <code>SocialTargetRef</code>
+                <strong>Exports:</strong> <code>areSocialAnalyticsObservationsComparable</code>,
+                <code>executeSocialActionAsync</code>,
+                <code>getSocialAnalyticsCapabilitiesAsync</code>,
+                <code>retrieveSocialAnalyticsAsync</code>, <code>SocialAction</code>,
+                <code>SocialActionCapability</code>, <code>SocialActionCommand</code>,
+                <code>SocialAnalyticsAdapter</code>, <code>SocialAnalyticsAvailability</code>,
+                <code>SocialAnalyticsCapability</code>, <code>SocialAnalyticsFreshness</code>,
+                <code>SocialAnalyticsMetricDefinition</code>,
+                <code>SocialAnalyticsObservation</code>, <code>SocialAnalyticsProvenance</code>,
+                <code>SocialAnalyticsProvider</code>, <code>SocialAnalyticsQuery</code>,
+                <code>SocialAnalyticsReadInput</code>, <code>SocialAnalyticsRetrieval</code>,
+                <code>SocialAnalyticsUnit</code>, <code>SocialAnalyticsWindow</code>,
+                <code>SocialAuthorizationDecision</code>, <code>SocialAuthorizationPort</code>,
+                <code>SocialContentType</code>, <code>SocialDiagnostic</code>,
+                <code>SocialExecutionDecision</code>, <code>SocialMediaCapability</code>,
+                <code>SocialMediaPreflightPort</code>, <code>SocialMediaRef</code>,
+                <code>SocialProviderCapability</code>, <code>SocialProviderExecutionDecision</code>,
+                <code>SocialProviderPort</code>, <code>SocialReceipt</code>,
+                <code>SocialReconciliationDecision</code>, <code>SocialTargetRef</code>
               </p>
             </article>
             <article
@@ -314,6 +391,23 @@
                 <code>SocialProviderCapability</code>, <code>SocialProviderExecutionDecision</code>,
                 <code>SocialProviderPort</code>, <code>SocialReceipt</code>,
                 <code>SocialReconciliationDecision</code>, <code>SocialTargetRef</code>
+              </p>
+            </article>
+            <article
+              class="item"
+              data-search="src/types/socialAnalytics.ts SocialAnalyticsAdapter SocialAnalyticsAvailability SocialAnalyticsCapability SocialAnalyticsFreshness SocialAnalyticsMetricDefinition SocialAnalyticsObservation SocialAnalyticsProvenance SocialAnalyticsProvider SocialAnalyticsQuery SocialAnalyticsReadInput SocialAnalyticsRetrieval SocialAnalyticsUnit SocialAnalyticsWindow"
+            >
+              <h3>src/types/socialAnalytics.ts</h3>
+              <p class="muted">Referenced module</p>
+              <p><strong>Dependencies:</strong> <span class="empty">None</span></p>
+              <p>
+                <strong>Exports:</strong> <code>SocialAnalyticsAdapter</code>,
+                <code>SocialAnalyticsAvailability</code>, <code>SocialAnalyticsCapability</code>,
+                <code>SocialAnalyticsFreshness</code>, <code>SocialAnalyticsMetricDefinition</code>,
+                <code>SocialAnalyticsObservation</code>, <code>SocialAnalyticsProvenance</code>,
+                <code>SocialAnalyticsProvider</code>, <code>SocialAnalyticsQuery</code>,
+                <code>SocialAnalyticsReadInput</code>, <code>SocialAnalyticsRetrieval</code>,
+                <code>SocialAnalyticsUnit</code>, <code>SocialAnalyticsWindow</code>
               </p>
             </article>
           </section>
@@ -390,6 +484,180 @@
                   </table>
                   <p>
                     <strong>Returns:</strong> <code>Promise&lt;SocialExecutionDecision&gt;</code>
+                  </p>
+                </div>
+              </article>
+            </section>
+            <section>
+              <h3>src/features/analytics/domain/areSocialAnalyticsObservationsComparable.ts</h3>
+              <article
+                class="item"
+                id="symbol-aresocialanalyticsobservationscomparable"
+                data-search="areSocialAnalyticsObservationsComparable  value src/features/analytics/domain/areSocialAnalyticsObservationsComparable.ts Determines whether two observations have the same tenant-scoped source, provider-native metric definition, and measurement window. SocialAnalyticsObservation (left: SocialAnalyticsObservation, right: SocialAnalyticsObservation) =&gt; boolean"
+              >
+                <h4>areSocialAnalyticsObservationsComparable</h4>
+
+                <p class="muted">
+                  value •
+                  <code
+                    >src/features/analytics/domain/areSocialAnalyticsObservationsComparable.ts:4:14</code
+                  >
+                </p>
+                <p>
+                  Determines whether two observations have the same tenant-scoped source,
+                  provider-native metric definition, and measurement window.
+                </p>
+
+                <p><strong>Export paths:</strong> <code>src/index.ts</code></p>
+                <div>
+                  <strong>Related symbols:</strong>
+                  <ul class="chips">
+                    <li class="chip">SocialAnalyticsObservation</li>
+                  </ul>
+                </div>
+                <div>
+                  <h5>Signature</h5>
+                  <pre>
+(left: SocialAnalyticsObservation, right: SocialAnalyticsObservation) =&gt; boolean</pre>
+                  <table>
+                    <thead>
+                      <tr>
+                        <th>Parameter</th>
+                        <th>Type</th>
+                        <th>Required</th>
+                        <th>Description</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      <tr>
+                        <td><code>left</code></td>
+                        <td><code>SocialAnalyticsObservation</code></td>
+                        <td>yes</td>
+                        <td></td>
+                      </tr>
+                      <tr>
+                        <td><code>right</code></td>
+                        <td><code>SocialAnalyticsObservation</code></td>
+                        <td>yes</td>
+                        <td></td>
+                      </tr>
+                    </tbody>
+                  </table>
+                  <p><strong>Returns:</strong> <code>boolean</code></p>
+                </div>
+              </article>
+            </section>
+            <section>
+              <h3>src/features/analytics/domain/getSocialAnalyticsCapabilitiesAsync.ts</h3>
+              <article
+                class="item"
+                id="symbol-getsocialanalyticscapabilitiesasync"
+                data-search="getSocialAnalyticsCapabilitiesAsync  value src/features/analytics/domain/getSocialAnalyticsCapabilitiesAsync.ts Gets the provider-native metric capabilities for a tenant-scoped source. SocialAnalyticsCapability SocialAnalyticsQuery (input: { adapter: { getCapabilitiesAsync: (query: SocialAnalyticsQuery) =&gt; Promise&lt;readonly SocialAnalyticsCapability[]&gt;; }; query: SocialAnalyticsQuery; }) =&gt; Promise&lt;readonly SocialAnalyticsCapability[]&gt;"
+              >
+                <h4>getSocialAnalyticsCapabilitiesAsync</h4>
+
+                <p class="muted">
+                  value •
+                  <code
+                    >src/features/analytics/domain/getSocialAnalyticsCapabilitiesAsync.ts:7:14</code
+                  >
+                </p>
+                <p>Gets the provider-native metric capabilities for a tenant-scoped source.</p>
+
+                <p><strong>Export paths:</strong> <code>src/index.ts</code></p>
+                <div>
+                  <strong>Related symbols:</strong>
+                  <ul class="chips">
+                    <li class="chip">SocialAnalyticsCapability</li>
+                    <li class="chip">SocialAnalyticsQuery</li>
+                  </ul>
+                </div>
+                <div>
+                  <h5>Signature</h5>
+                  <pre>
+(input: { adapter: { getCapabilitiesAsync: (query: SocialAnalyticsQuery) =&gt; Promise&lt;readonly SocialAnalyticsCapability[]&gt;; }; query: SocialAnalyticsQuery; }) =&gt; Promise&lt;readonly SocialAnalyticsCapability[]&gt;</pre>
+                  <table>
+                    <thead>
+                      <tr>
+                        <th>Parameter</th>
+                        <th>Type</th>
+                        <th>Required</th>
+                        <th>Description</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      <tr>
+                        <td><code>input</code></td>
+                        <td>
+                          <code
+                            >{ adapter: { getCapabilitiesAsync: (query: SocialAnalyticsQuery) =&gt;
+                            Promise&lt;readonly SocialAnalyticsCapability[]&gt;; }; query:
+                            SocialAnalyticsQuery; }</code
+                          >
+                        </td>
+                        <td>yes</td>
+                        <td></td>
+                      </tr>
+                    </tbody>
+                  </table>
+                  <p>
+                    <strong>Returns:</strong>
+                    <code>Promise&lt;readonly SocialAnalyticsCapability[]&gt;</code>
+                  </p>
+                </div>
+              </article>
+            </section>
+            <section>
+              <h3>src/features/analytics/domain/retrieveSocialAnalyticsAsync.ts</h3>
+              <article
+                class="item"
+                id="symbol-retrievesocialanalyticsasync"
+                data-search="retrieveSocialAnalyticsAsync  value src/features/analytics/domain/retrieveSocialAnalyticsAsync.ts Retrieves tenant-scoped provider-native observations without converting unlike provider metrics. SocialAnalyticsObservation SocialAnalyticsReadInput (input: SocialAnalyticsReadInput) =&gt; Promise&lt;readonly SocialAnalyticsObservation[]&gt;"
+              >
+                <h4>retrieveSocialAnalyticsAsync</h4>
+
+                <p class="muted">
+                  value •
+                  <code>src/features/analytics/domain/retrieveSocialAnalyticsAsync.ts:11:14</code>
+                </p>
+                <p>
+                  Retrieves tenant-scoped provider-native observations without converting unlike
+                  provider metrics.
+                </p>
+
+                <p><strong>Export paths:</strong> <code>src/index.ts</code></p>
+                <div>
+                  <strong>Related symbols:</strong>
+                  <ul class="chips">
+                    <li class="chip">SocialAnalyticsObservation</li>
+                    <li class="chip">SocialAnalyticsReadInput</li>
+                  </ul>
+                </div>
+                <div>
+                  <h5>Signature</h5>
+                  <pre>
+(input: SocialAnalyticsReadInput) =&gt; Promise&lt;readonly SocialAnalyticsObservation[]&gt;</pre>
+                  <table>
+                    <thead>
+                      <tr>
+                        <th>Parameter</th>
+                        <th>Type</th>
+                        <th>Required</th>
+                        <th>Description</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      <tr>
+                        <td><code>input</code></td>
+                        <td><code>SocialAnalyticsReadInput</code></td>
+                        <td>yes</td>
+                        <td></td>
+                      </tr>
+                    </tbody>
+                  </table>
+                  <p>
+                    <strong>Returns:</strong>
+                    <code>Promise&lt;readonly SocialAnalyticsObservation[]&gt;</code>
                   </p>
                 </div>
               </article>
@@ -1185,6 +1453,518 @@
                 </table>
               </article>
             </section>
+            <section>
+              <h3>src/types/socialAnalytics.ts</h3>
+              <article
+                class="item"
+                id="symbol-socialanalyticsadapter"
+                data-search="SocialAnalyticsAdapter  type src/types/socialAnalytics.ts  SocialAnalyticsCapability SocialAnalyticsQuery SocialAnalyticsRetrieval"
+              >
+                <h4>SocialAnalyticsAdapter</h4>
+
+                <p class="muted">type • <code>src/types/socialAnalytics.ts:61:1</code></p>
+
+                <p><strong>Export paths:</strong> <code>src/index.ts</code></p>
+                <div>
+                  <strong>Related symbols:</strong>
+                  <ul class="chips">
+                    <li class="chip">SocialAnalyticsCapability</li>
+                    <li class="chip">SocialAnalyticsQuery</li>
+                    <li class="chip">SocialAnalyticsRetrieval</li>
+                  </ul>
+                </div>
+
+                <table>
+                  <thead>
+                    <tr>
+                      <th>Member</th>
+                      <th>Kind</th>
+                      <th>Type</th>
+                      <th>Required</th>
+                      <th>Description</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td><code>getCapabilitiesAsync</code></td>
+                      <td>property</td>
+                      <td>
+                        <code
+                          >(query: SocialAnalyticsQuery) =&gt; Promise&lt;readonly
+                          SocialAnalyticsCapability[]&gt;</code
+                        >
+                      </td>
+                      <td>yes</td>
+                      <td></td>
+                    </tr>
+                    <tr>
+                      <td><code>retrieveAsync</code></td>
+                      <td>property</td>
+                      <td>
+                        <code
+                          >(query: SocialAnalyticsQuery) =&gt; Promise&lt;readonly
+                          SocialAnalyticsRetrieval[]&gt;</code
+                        >
+                      </td>
+                      <td>yes</td>
+                      <td></td>
+                    </tr>
+                  </tbody>
+                </table>
+              </article>
+              <article
+                class="item"
+                id="symbol-socialanalyticsavailability"
+                data-search="SocialAnalyticsAvailability  unknown src/types/socialAnalytics.ts "
+              >
+                <h4>SocialAnalyticsAvailability</h4>
+
+                <p class="muted">unknown • <code>src/types/socialAnalytics.ts:25:1</code></p>
+
+                <p><strong>Export paths:</strong> <code>src/index.ts</code></p>
+                <div><strong>Related symbols:</strong> <span class="empty">None</span></div>
+              </article>
+              <article
+                class="item"
+                id="symbol-socialanalyticscapability"
+                data-search="SocialAnalyticsCapability  type src/types/socialAnalytics.ts  SocialAnalyticsMetricDefinition SocialAnalyticsProvenance"
+              >
+                <h4>SocialAnalyticsCapability</h4>
+
+                <p class="muted">type • <code>src/types/socialAnalytics.ts:34:1</code></p>
+
+                <p><strong>Export paths:</strong> <code>src/index.ts</code></p>
+                <div>
+                  <strong>Related symbols:</strong>
+                  <ul class="chips">
+                    <li class="chip">SocialAnalyticsMetricDefinition</li>
+                    <li class="chip">SocialAnalyticsProvenance</li>
+                  </ul>
+                </div>
+
+                <table>
+                  <thead>
+                    <tr>
+                      <th>Member</th>
+                      <th>Kind</th>
+                      <th>Type</th>
+                      <th>Required</th>
+                      <th>Description</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td><code>availability</code></td>
+                      <td>property</td>
+                      <td>
+                        <code
+                          >{ kind: &quot;supported&quot;; } | { kind: &quot;unsupported&quot;; } | {
+                          kind: &quot;unavailable&quot;; reason: &quot;hidden&quot; |
+                          &quot;missing-permission&quot; | &quot;provider-unavailable&quot; |
+                          &quot;not-ready&quot;; missingScopes?: readonly string[]; }</code
+                        >
+                      </td>
+                      <td>yes</td>
+                      <td></td>
+                    </tr>
+                    <tr>
+                      <td><code>metric</code></td>
+                      <td>property</td>
+                      <td><code>SocialAnalyticsMetricDefinition</code></td>
+                      <td>yes</td>
+                      <td></td>
+                    </tr>
+                    <tr>
+                      <td><code>provenance</code></td>
+                      <td>property</td>
+                      <td><code>SocialAnalyticsProvenance</code></td>
+                      <td>yes</td>
+                      <td></td>
+                    </tr>
+                  </tbody>
+                </table>
+              </article>
+              <article
+                class="item"
+                id="symbol-socialanalyticsfreshness"
+                data-search="SocialAnalyticsFreshness  unknown src/types/socialAnalytics.ts "
+              >
+                <h4>SocialAnalyticsFreshness</h4>
+
+                <p class="muted">unknown • <code>src/types/socialAnalytics.ts:50:1</code></p>
+
+                <p><strong>Export paths:</strong> <code>src/index.ts</code></p>
+                <div><strong>Related symbols:</strong> <span class="empty">None</span></div>
+              </article>
+              <article
+                class="item"
+                id="symbol-socialanalyticsmetricdefinition"
+                data-search="SocialAnalyticsMetricDefinition  type src/types/socialAnalytics.ts  SocialAnalyticsUnit"
+              >
+                <h4>SocialAnalyticsMetricDefinition</h4>
+
+                <p class="muted">type • <code>src/types/socialAnalytics.ts:19:1</code></p>
+
+                <p><strong>Export paths:</strong> <code>src/index.ts</code></p>
+                <div>
+                  <strong>Related symbols:</strong>
+                  <ul class="chips">
+                    <li class="chip">SocialAnalyticsUnit</li>
+                  </ul>
+                </div>
+
+                <table>
+                  <thead>
+                    <tr>
+                      <th>Member</th>
+                      <th>Kind</th>
+                      <th>Type</th>
+                      <th>Required</th>
+                      <th>Description</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td><code>meaning</code></td>
+                      <td>property</td>
+                      <td><code>string</code></td>
+                      <td>yes</td>
+                      <td></td>
+                    </tr>
+                    <tr>
+                      <td><code>providerMetricId</code></td>
+                      <td>property</td>
+                      <td><code>string</code></td>
+                      <td>yes</td>
+                      <td></td>
+                    </tr>
+                    <tr>
+                      <td><code>unit</code></td>
+                      <td>property</td>
+                      <td><code>SocialAnalyticsUnit</code></td>
+                      <td>yes</td>
+                      <td></td>
+                    </tr>
+                  </tbody>
+                </table>
+              </article>
+              <article
+                class="item"
+                id="symbol-socialanalyticsobservation"
+                data-search="SocialAnalyticsObservation  unknown src/types/socialAnalytics.ts "
+              >
+                <h4>SocialAnalyticsObservation</h4>
+
+                <p class="muted">unknown • <code>src/types/socialAnalytics.ts:52:1</code></p>
+
+                <p><strong>Export paths:</strong> <code>src/index.ts</code></p>
+                <div><strong>Related symbols:</strong> <span class="empty">None</span></div>
+              </article>
+              <article
+                class="item"
+                id="symbol-socialanalyticsprovenance"
+                data-search="SocialAnalyticsProvenance  type src/types/socialAnalytics.ts  SocialAnalyticsProvider"
+              >
+                <h4>SocialAnalyticsProvenance</h4>
+
+                <p class="muted">type • <code>src/types/socialAnalytics.ts:6:1</code></p>
+
+                <p><strong>Export paths:</strong> <code>src/index.ts</code></p>
+                <div>
+                  <strong>Related symbols:</strong>
+                  <ul class="chips">
+                    <li class="chip">SocialAnalyticsProvider</li>
+                  </ul>
+                </div>
+
+                <table>
+                  <thead>
+                    <tr>
+                      <th>Member</th>
+                      <th>Kind</th>
+                      <th>Type</th>
+                      <th>Required</th>
+                      <th>Description</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td><code>accountId</code></td>
+                      <td>property</td>
+                      <td><code>string</code></td>
+                      <td>yes</td>
+                      <td></td>
+                    </tr>
+                    <tr>
+                      <td><code>contentId</code></td>
+                      <td>property</td>
+                      <td><code>string | undefined</code></td>
+                      <td>no</td>
+                      <td></td>
+                    </tr>
+                    <tr>
+                      <td><code>provider</code></td>
+                      <td>property</td>
+                      <td><code>SocialAnalyticsProvider</code></td>
+                      <td>yes</td>
+                      <td></td>
+                    </tr>
+                    <tr>
+                      <td><code>targetId</code></td>
+                      <td>property</td>
+                      <td><code>string</code></td>
+                      <td>yes</td>
+                      <td></td>
+                    </tr>
+                    <tr>
+                      <td><code>tenantId</code></td>
+                      <td>property</td>
+                      <td><code>string</code></td>
+                      <td>yes</td>
+                      <td></td>
+                    </tr>
+                  </tbody>
+                </table>
+              </article>
+              <article
+                class="item"
+                id="symbol-socialanalyticsprovider"
+                data-search="SocialAnalyticsProvider  unknown src/types/socialAnalytics.ts "
+              >
+                <h4>SocialAnalyticsProvider</h4>
+
+                <p class="muted">unknown • <code>src/types/socialAnalytics.ts:1:1</code></p>
+
+                <p><strong>Export paths:</strong> <code>src/index.ts</code></p>
+                <div><strong>Related symbols:</strong> <span class="empty">None</span></div>
+              </article>
+              <article
+                class="item"
+                id="symbol-socialanalyticsquery"
+                data-search="SocialAnalyticsQuery  type src/types/socialAnalytics.ts  SocialAnalyticsProvenance"
+              >
+                <h4>SocialAnalyticsQuery</h4>
+
+                <p class="muted">type • <code>src/types/socialAnalytics.ts:56:1</code></p>
+
+                <p><strong>Export paths:</strong> <code>src/index.ts</code></p>
+                <div>
+                  <strong>Related symbols:</strong>
+                  <ul class="chips">
+                    <li class="chip">SocialAnalyticsProvenance</li>
+                  </ul>
+                </div>
+
+                <table>
+                  <thead>
+                    <tr>
+                      <th>Member</th>
+                      <th>Kind</th>
+                      <th>Type</th>
+                      <th>Required</th>
+                      <th>Description</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td><code>provenance</code></td>
+                      <td>property</td>
+                      <td><code>SocialAnalyticsProvenance</code></td>
+                      <td>yes</td>
+                      <td></td>
+                    </tr>
+                    <tr>
+                      <td><code>providerMetricIds</code></td>
+                      <td>property</td>
+                      <td><code>readonly string[]</code></td>
+                      <td>yes</td>
+                      <td></td>
+                    </tr>
+                  </tbody>
+                </table>
+              </article>
+              <article
+                class="item"
+                id="symbol-socialanalyticsreadinput"
+                data-search="SocialAnalyticsReadInput  type src/types/socialAnalytics.ts  SocialAnalyticsAdapter SocialAnalyticsQuery"
+              >
+                <h4>SocialAnalyticsReadInput</h4>
+
+                <p class="muted">type • <code>src/types/socialAnalytics.ts:68:1</code></p>
+
+                <p><strong>Export paths:</strong> <code>src/index.ts</code></p>
+                <div>
+                  <strong>Related symbols:</strong>
+                  <ul class="chips">
+                    <li class="chip">SocialAnalyticsAdapter</li>
+                    <li class="chip">SocialAnalyticsQuery</li>
+                  </ul>
+                </div>
+
+                <table>
+                  <thead>
+                    <tr>
+                      <th>Member</th>
+                      <th>Kind</th>
+                      <th>Type</th>
+                      <th>Required</th>
+                      <th>Description</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td><code>adapter</code></td>
+                      <td>property</td>
+                      <td><code>SocialAnalyticsAdapter</code></td>
+                      <td>yes</td>
+                      <td></td>
+                    </tr>
+                    <tr>
+                      <td><code>maximumAgeMs</code></td>
+                      <td>property</td>
+                      <td><code>number</code></td>
+                      <td>yes</td>
+                      <td></td>
+                    </tr>
+                    <tr>
+                      <td><code>observedAt</code></td>
+                      <td>property</td>
+                      <td><code>string</code></td>
+                      <td>yes</td>
+                      <td></td>
+                    </tr>
+                    <tr>
+                      <td><code>query</code></td>
+                      <td>property</td>
+                      <td><code>SocialAnalyticsQuery</code></td>
+                      <td>yes</td>
+                      <td></td>
+                    </tr>
+                  </tbody>
+                </table>
+              </article>
+              <article
+                class="item"
+                id="symbol-socialanalyticsretrieval"
+                data-search="SocialAnalyticsRetrieval  type src/types/socialAnalytics.ts  SocialAnalyticsAvailability SocialAnalyticsMetricDefinition SocialAnalyticsProvenance SocialAnalyticsWindow"
+              >
+                <h4>SocialAnalyticsRetrieval</h4>
+
+                <p class="muted">type • <code>src/types/socialAnalytics.ts:42:1</code></p>
+
+                <p><strong>Export paths:</strong> <code>src/index.ts</code></p>
+                <div>
+                  <strong>Related symbols:</strong>
+                  <ul class="chips">
+                    <li class="chip">SocialAnalyticsAvailability</li>
+                    <li class="chip">SocialAnalyticsMetricDefinition</li>
+                    <li class="chip">SocialAnalyticsProvenance</li>
+                    <li class="chip">SocialAnalyticsWindow</li>
+                  </ul>
+                </div>
+
+                <table>
+                  <thead>
+                    <tr>
+                      <th>Member</th>
+                      <th>Kind</th>
+                      <th>Type</th>
+                      <th>Required</th>
+                      <th>Description</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td><code>availability</code></td>
+                      <td>property</td>
+                      <td><code>SocialAnalyticsAvailability</code></td>
+                      <td>yes</td>
+                      <td></td>
+                    </tr>
+                    <tr>
+                      <td><code>metric</code></td>
+                      <td>property</td>
+                      <td><code>SocialAnalyticsMetricDefinition</code></td>
+                      <td>yes</td>
+                      <td></td>
+                    </tr>
+                    <tr>
+                      <td><code>provenance</code></td>
+                      <td>property</td>
+                      <td><code>SocialAnalyticsProvenance</code></td>
+                      <td>yes</td>
+                      <td></td>
+                    </tr>
+                    <tr>
+                      <td><code>retrievedAt</code></td>
+                      <td>property</td>
+                      <td><code>string</code></td>
+                      <td>yes</td>
+                      <td></td>
+                    </tr>
+                    <tr>
+                      <td><code>window</code></td>
+                      <td>property</td>
+                      <td><code>SocialAnalyticsWindow</code></td>
+                      <td>yes</td>
+                      <td></td>
+                    </tr>
+                  </tbody>
+                </table>
+              </article>
+              <article
+                class="item"
+                id="symbol-socialanalyticsunit"
+                data-search="SocialAnalyticsUnit  unknown src/types/socialAnalytics.ts "
+              >
+                <h4>SocialAnalyticsUnit</h4>
+
+                <p class="muted">unknown • <code>src/types/socialAnalytics.ts:3:1</code></p>
+
+                <p><strong>Export paths:</strong> <code>src/index.ts</code></p>
+                <div><strong>Related symbols:</strong> <span class="empty">None</span></div>
+              </article>
+              <article
+                class="item"
+                id="symbol-socialanalyticswindow"
+                data-search="SocialAnalyticsWindow  type src/types/socialAnalytics.ts "
+              >
+                <h4>SocialAnalyticsWindow</h4>
+
+                <p class="muted">type • <code>src/types/socialAnalytics.ts:14:1</code></p>
+
+                <p><strong>Export paths:</strong> <code>src/index.ts</code></p>
+                <div><strong>Related symbols:</strong> <span class="empty">None</span></div>
+
+                <table>
+                  <thead>
+                    <tr>
+                      <th>Member</th>
+                      <th>Kind</th>
+                      <th>Type</th>
+                      <th>Required</th>
+                      <th>Description</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td><code>endedAt</code></td>
+                      <td>property</td>
+                      <td><code>string</code></td>
+                      <td>yes</td>
+                      <td></td>
+                    </tr>
+                    <tr>
+                      <td><code>startedAt</code></td>
+                      <td>property</td>
+                      <td><code>string</code></td>
+                      <td>yes</td>
+                      <td></td>
+                    </tr>
+                  </tbody>
+                </table>
+              </article>
+            </section>
           </section>
           <section class="panel">
             <h2>Component registry</h2>
@@ -1211,11 +1991,33 @@
                 package__ankhorage_social -.-&gt;
                 module_src_features_actions_application_executeSocialActionAsync_ts
                 module_src_features_actions_application_executeSocialActionAsync_ts --&gt;
-                module_src_types_social_ts module_src_index_test_ts[&quot;src/index.test.ts&quot;]
-                package__ankhorage_social -.-&gt; module_src_index_test_ts module_src_index_test_ts
-                --&gt; module_src_index_ts module_src_index_ts[&quot;src/index.ts&quot;]
+                module_src_types_social_ts
+                module_src_features_analytics_domain_areSocialAnalyticsObservationsComparable_ts[&quot;src/features/analytics/domain/areSocialAnalyticsObservationsComparable.ts&quot;]
+                package__ankhorage_social -.-&gt;
+                module_src_features_analytics_domain_areSocialAnalyticsObservationsComparable_ts
+                module_src_features_analytics_domain_areSocialAnalyticsObservationsComparable_ts
+                --&gt; module_src_types_socialAnalytics_ts
+                module_src_features_analytics_domain_getSocialAnalyticsCapabilitiesAsync_ts[&quot;src/features/analytics/domain/getSocialAnalyticsCapabilitiesAsync.ts&quot;]
+                package__ankhorage_social -.-&gt;
+                module_src_features_analytics_domain_getSocialAnalyticsCapabilitiesAsync_ts
+                module_src_features_analytics_domain_getSocialAnalyticsCapabilitiesAsync_ts --&gt;
+                module_src_types_socialAnalytics_ts
+                module_src_features_analytics_domain_retrieveSocialAnalyticsAsync_ts[&quot;src/features/analytics/domain/retrieveSocialAnalyticsAsync.ts&quot;]
+                package__ankhorage_social -.-&gt;
+                module_src_features_analytics_domain_retrieveSocialAnalyticsAsync_ts
+                module_src_features_analytics_domain_retrieveSocialAnalyticsAsync_ts --&gt;
+                module_src_features_analytics_domain_getSocialAnalyticsCapabilitiesAsync_ts
+                module_src_features_analytics_domain_retrieveSocialAnalyticsAsync_ts --&gt;
+                module_src_types_socialAnalytics_ts
+                module_src_features_analytics_domain_socialAnalytics_test_ts[&quot;src/features/analytics/domain/socialAnalytics.test.ts&quot;]
+                package__ankhorage_social -.-&gt;
+                module_src_features_analytics_domain_socialAnalytics_test_ts
+                module_src_features_analytics_domain_socialAnalytics_test_ts --&gt;
+                module_src_index_ts module_src_index_ts[&quot;src/index.ts&quot;]
                 module_src_types_social_ts[&quot;src/types/social.ts&quot;]
                 package__ankhorage_social -.-&gt; module_src_types_social_ts
+                module_src_types_socialAnalytics_ts[&quot;src/types/socialAnalytics.ts&quot;]
+                package__ankhorage_social -.-&gt; module_src_types_socialAnalytics_ts
               </div>
               <details>
                 <summary>View Mermaid source</summary>
@@ -1230,12 +2032,24 @@ graph TD
   module_src_features_actions_application_executeSocialActionAsync_ts[&quot;src/features/actions/application/executeSocialActionAsync.ts&quot;]
   package__ankhorage_social -.-&gt; module_src_features_actions_application_executeSocialActionAsync_ts
   module_src_features_actions_application_executeSocialActionAsync_ts --&gt; module_src_types_social_ts
-  module_src_index_test_ts[&quot;src/index.test.ts&quot;]
-  package__ankhorage_social -.-&gt; module_src_index_test_ts
-  module_src_index_test_ts --&gt; module_src_index_ts
+  module_src_features_analytics_domain_areSocialAnalyticsObservationsComparable_ts[&quot;src/features/analytics/domain/areSocialAnalyticsObservationsComparable.ts&quot;]
+  package__ankhorage_social -.-&gt; module_src_features_analytics_domain_areSocialAnalyticsObservationsComparable_ts
+  module_src_features_analytics_domain_areSocialAnalyticsObservationsComparable_ts --&gt; module_src_types_socialAnalytics_ts
+  module_src_features_analytics_domain_getSocialAnalyticsCapabilitiesAsync_ts[&quot;src/features/analytics/domain/getSocialAnalyticsCapabilitiesAsync.ts&quot;]
+  package__ankhorage_social -.-&gt; module_src_features_analytics_domain_getSocialAnalyticsCapabilitiesAsync_ts
+  module_src_features_analytics_domain_getSocialAnalyticsCapabilitiesAsync_ts --&gt; module_src_types_socialAnalytics_ts
+  module_src_features_analytics_domain_retrieveSocialAnalyticsAsync_ts[&quot;src/features/analytics/domain/retrieveSocialAnalyticsAsync.ts&quot;]
+  package__ankhorage_social -.-&gt; module_src_features_analytics_domain_retrieveSocialAnalyticsAsync_ts
+  module_src_features_analytics_domain_retrieveSocialAnalyticsAsync_ts --&gt; module_src_features_analytics_domain_getSocialAnalyticsCapabilitiesAsync_ts
+  module_src_features_analytics_domain_retrieveSocialAnalyticsAsync_ts --&gt; module_src_types_socialAnalytics_ts
+  module_src_features_analytics_domain_socialAnalytics_test_ts[&quot;src/features/analytics/domain/socialAnalytics.test.ts&quot;]
+  package__ankhorage_social -.-&gt; module_src_features_analytics_domain_socialAnalytics_test_ts
+  module_src_features_analytics_domain_socialAnalytics_test_ts --&gt; module_src_index_ts
   module_src_index_ts[&quot;src/index.ts&quot;]
   module_src_types_social_ts[&quot;src/types/social.ts&quot;]
   package__ankhorage_social -.-&gt; module_src_types_social_ts
+  module_src_types_socialAnalytics_ts[&quot;src/types/socialAnalytics.ts&quot;]
+  package__ankhorage_social -.-&gt; module_src_types_socialAnalytics_ts
 </pre>
               </details>
             </article>
@@ -1249,13 +2063,27 @@ graph TD
                 graph LR
                 module_src_features_actions_application_executeSocialActionAsync_test_ts[&quot;src/features/actions/application/executeSocialActionAsync.test.ts&quot;]
                 module_src_features_actions_application_executeSocialActionAsync_ts[&quot;src/features/actions/application/executeSocialActionAsync.ts&quot;]
-                module_src_index_test_ts[&quot;src/index.test.ts&quot;]
+                module_src_features_analytics_domain_areSocialAnalyticsObservationsComparable_ts[&quot;src/features/analytics/domain/areSocialAnalyticsObservationsComparable.ts&quot;]
+                module_src_features_analytics_domain_getSocialAnalyticsCapabilitiesAsync_ts[&quot;src/features/analytics/domain/getSocialAnalyticsCapabilitiesAsync.ts&quot;]
+                module_src_features_analytics_domain_retrieveSocialAnalyticsAsync_ts[&quot;src/features/analytics/domain/retrieveSocialAnalyticsAsync.ts&quot;]
+                module_src_features_analytics_domain_socialAnalytics_test_ts[&quot;src/features/analytics/domain/socialAnalytics.test.ts&quot;]
                 module_src_index_ts[&quot;src/index.ts&quot;]
                 module_src_types_social_ts[&quot;src/types/social.ts&quot;]
+                module_src_types_socialAnalytics_ts[&quot;src/types/socialAnalytics.ts&quot;]
                 module_src_features_actions_application_executeSocialActionAsync_test_ts --&gt;
                 module_src_index_ts
                 module_src_features_actions_application_executeSocialActionAsync_ts --&gt;
-                module_src_types_social_ts module_src_index_test_ts --&gt; module_src_index_ts
+                module_src_types_social_ts
+                module_src_features_analytics_domain_areSocialAnalyticsObservationsComparable_ts
+                --&gt; module_src_types_socialAnalytics_ts
+                module_src_features_analytics_domain_getSocialAnalyticsCapabilitiesAsync_ts --&gt;
+                module_src_types_socialAnalytics_ts
+                module_src_features_analytics_domain_retrieveSocialAnalyticsAsync_ts --&gt;
+                module_src_features_analytics_domain_getSocialAnalyticsCapabilitiesAsync_ts
+                module_src_features_analytics_domain_retrieveSocialAnalyticsAsync_ts --&gt;
+                module_src_types_socialAnalytics_ts
+                module_src_features_analytics_domain_socialAnalytics_test_ts --&gt;
+                module_src_index_ts
               </div>
               <details>
                 <summary>View Mermaid source</summary>
@@ -1263,12 +2091,20 @@ graph TD
 graph LR
   module_src_features_actions_application_executeSocialActionAsync_test_ts[&quot;src/features/actions/application/executeSocialActionAsync.test.ts&quot;]
   module_src_features_actions_application_executeSocialActionAsync_ts[&quot;src/features/actions/application/executeSocialActionAsync.ts&quot;]
-  module_src_index_test_ts[&quot;src/index.test.ts&quot;]
+  module_src_features_analytics_domain_areSocialAnalyticsObservationsComparable_ts[&quot;src/features/analytics/domain/areSocialAnalyticsObservationsComparable.ts&quot;]
+  module_src_features_analytics_domain_getSocialAnalyticsCapabilitiesAsync_ts[&quot;src/features/analytics/domain/getSocialAnalyticsCapabilitiesAsync.ts&quot;]
+  module_src_features_analytics_domain_retrieveSocialAnalyticsAsync_ts[&quot;src/features/analytics/domain/retrieveSocialAnalyticsAsync.ts&quot;]
+  module_src_features_analytics_domain_socialAnalytics_test_ts[&quot;src/features/analytics/domain/socialAnalytics.test.ts&quot;]
   module_src_index_ts[&quot;src/index.ts&quot;]
   module_src_types_social_ts[&quot;src/types/social.ts&quot;]
+  module_src_types_socialAnalytics_ts[&quot;src/types/socialAnalytics.ts&quot;]
   module_src_features_actions_application_executeSocialActionAsync_test_ts --&gt; module_src_index_ts
   module_src_features_actions_application_executeSocialActionAsync_ts --&gt; module_src_types_social_ts
-  module_src_index_test_ts --&gt; module_src_index_ts
+  module_src_features_analytics_domain_areSocialAnalyticsObservationsComparable_ts --&gt; module_src_types_socialAnalytics_ts
+  module_src_features_analytics_domain_getSocialAnalyticsCapabilitiesAsync_ts --&gt; module_src_types_socialAnalytics_ts
+  module_src_features_analytics_domain_retrieveSocialAnalyticsAsync_ts --&gt; module_src_features_analytics_domain_getSocialAnalyticsCapabilitiesAsync_ts
+  module_src_features_analytics_domain_retrieveSocialAnalyticsAsync_ts --&gt; module_src_types_socialAnalytics_ts
+  module_src_features_analytics_domain_socialAnalytics_test_ts --&gt; module_src_index_ts
 </pre>
               </details>
             </article>
@@ -1279,9 +2115,18 @@ graph LR
                 graph LR
                 module_src_features_actions_application_executeSocialActionAsync_test_ts[&quot;src/features/actions/application/executeSocialActionAsync.test.ts&quot;]
                 module_src_features_actions_application_executeSocialActionAsync_ts[&quot;src/features/actions/application/executeSocialActionAsync.ts&quot;]
-                module_src_index_test_ts[&quot;src/index.test.ts&quot;]
+                module_src_features_analytics_domain_areSocialAnalyticsObservationsComparable_ts[&quot;src/features/analytics/domain/areSocialAnalyticsObservationsComparable.ts&quot;]
+                module_src_features_analytics_domain_getSocialAnalyticsCapabilitiesAsync_ts[&quot;src/features/analytics/domain/getSocialAnalyticsCapabilitiesAsync.ts&quot;]
+                module_src_features_analytics_domain_retrieveSocialAnalyticsAsync_ts[&quot;src/features/analytics/domain/retrieveSocialAnalyticsAsync.ts&quot;]
+                module_src_features_analytics_domain_socialAnalytics_test_ts[&quot;src/features/analytics/domain/socialAnalytics.test.ts&quot;]
                 module_src_index_ts[&quot;src/index.ts&quot;]
                 module_src_types_social_ts[&quot;src/types/social.ts&quot;]
+                module_src_types_socialAnalytics_ts[&quot;src/types/socialAnalytics.ts&quot;]
+                export_areSocialAnalyticsObservationsComparable[&quot;areSocialAnalyticsObservationsComparable&quot;]
+                module_src_features_analytics_domain_areSocialAnalyticsObservationsComparable_ts
+                --&gt; export_areSocialAnalyticsObservationsComparable
+                export_areSocialAnalyticsObservationsComparable -.-&gt;
+                export_SocialAnalyticsObservation
                 export_executeSocialActionAsync[&quot;executeSocialActionAsync&quot;]
                 module_src_features_actions_application_executeSocialActionAsync_ts --&gt;
                 export_executeSocialActionAsync export_executeSocialActionAsync -.-&gt;
@@ -1289,7 +2134,17 @@ graph LR
                 export_SocialAuthorizationPort export_executeSocialActionAsync -.-&gt;
                 export_SocialExecutionDecision export_executeSocialActionAsync -.-&gt;
                 export_SocialMediaPreflightPort export_executeSocialActionAsync -.-&gt;
-                export_SocialProviderPort export_SocialAction[&quot;SocialAction&quot;]
+                export_SocialProviderPort
+                export_getSocialAnalyticsCapabilitiesAsync[&quot;getSocialAnalyticsCapabilitiesAsync&quot;]
+                module_src_features_analytics_domain_getSocialAnalyticsCapabilitiesAsync_ts --&gt;
+                export_getSocialAnalyticsCapabilitiesAsync
+                export_getSocialAnalyticsCapabilitiesAsync -.-&gt; export_SocialAnalyticsCapability
+                export_getSocialAnalyticsCapabilitiesAsync -.-&gt; export_SocialAnalyticsQuery
+                export_retrieveSocialAnalyticsAsync[&quot;retrieveSocialAnalyticsAsync&quot;]
+                module_src_features_analytics_domain_retrieveSocialAnalyticsAsync_ts --&gt;
+                export_retrieveSocialAnalyticsAsync export_retrieveSocialAnalyticsAsync -.-&gt;
+                export_SocialAnalyticsObservation export_retrieveSocialAnalyticsAsync -.-&gt;
+                export_SocialAnalyticsReadInput export_SocialAction[&quot;SocialAction&quot;]
                 module_src_types_social_ts --&gt; export_SocialAction
                 export_SocialActionCapability[&quot;SocialActionCapability&quot;]
                 module_src_types_social_ts --&gt; export_SocialActionCapability
@@ -1297,6 +2152,46 @@ graph LR
                 module_src_types_social_ts --&gt; export_SocialActionCommand
                 export_SocialActionCommand -.-&gt; export_SocialAction export_SocialActionCommand
                 -.-&gt; export_SocialTargetRef
+                export_SocialAnalyticsAdapter[&quot;SocialAnalyticsAdapter&quot;]
+                module_src_types_socialAnalytics_ts --&gt; export_SocialAnalyticsAdapter
+                export_SocialAnalyticsAdapter -.-&gt; export_SocialAnalyticsCapability
+                export_SocialAnalyticsAdapter -.-&gt; export_SocialAnalyticsQuery
+                export_SocialAnalyticsAdapter -.-&gt; export_SocialAnalyticsRetrieval
+                export_SocialAnalyticsAvailability[&quot;SocialAnalyticsAvailability&quot;]
+                module_src_types_socialAnalytics_ts --&gt; export_SocialAnalyticsAvailability
+                export_SocialAnalyticsCapability[&quot;SocialAnalyticsCapability&quot;]
+                module_src_types_socialAnalytics_ts --&gt; export_SocialAnalyticsCapability
+                export_SocialAnalyticsCapability -.-&gt; export_SocialAnalyticsMetricDefinition
+                export_SocialAnalyticsCapability -.-&gt; export_SocialAnalyticsProvenance
+                export_SocialAnalyticsFreshness[&quot;SocialAnalyticsFreshness&quot;]
+                module_src_types_socialAnalytics_ts --&gt; export_SocialAnalyticsFreshness
+                export_SocialAnalyticsMetricDefinition[&quot;SocialAnalyticsMetricDefinition&quot;]
+                module_src_types_socialAnalytics_ts --&gt; export_SocialAnalyticsMetricDefinition
+                export_SocialAnalyticsMetricDefinition -.-&gt; export_SocialAnalyticsUnit
+                export_SocialAnalyticsObservation[&quot;SocialAnalyticsObservation&quot;]
+                module_src_types_socialAnalytics_ts --&gt; export_SocialAnalyticsObservation
+                export_SocialAnalyticsProvenance[&quot;SocialAnalyticsProvenance&quot;]
+                module_src_types_socialAnalytics_ts --&gt; export_SocialAnalyticsProvenance
+                export_SocialAnalyticsProvenance -.-&gt; export_SocialAnalyticsProvider
+                export_SocialAnalyticsProvider[&quot;SocialAnalyticsProvider&quot;]
+                module_src_types_socialAnalytics_ts --&gt; export_SocialAnalyticsProvider
+                export_SocialAnalyticsQuery[&quot;SocialAnalyticsQuery&quot;]
+                module_src_types_socialAnalytics_ts --&gt; export_SocialAnalyticsQuery
+                export_SocialAnalyticsQuery -.-&gt; export_SocialAnalyticsProvenance
+                export_SocialAnalyticsReadInput[&quot;SocialAnalyticsReadInput&quot;]
+                module_src_types_socialAnalytics_ts --&gt; export_SocialAnalyticsReadInput
+                export_SocialAnalyticsReadInput -.-&gt; export_SocialAnalyticsAdapter
+                export_SocialAnalyticsReadInput -.-&gt; export_SocialAnalyticsQuery
+                export_SocialAnalyticsRetrieval[&quot;SocialAnalyticsRetrieval&quot;]
+                module_src_types_socialAnalytics_ts --&gt; export_SocialAnalyticsRetrieval
+                export_SocialAnalyticsRetrieval -.-&gt; export_SocialAnalyticsAvailability
+                export_SocialAnalyticsRetrieval -.-&gt; export_SocialAnalyticsMetricDefinition
+                export_SocialAnalyticsRetrieval -.-&gt; export_SocialAnalyticsProvenance
+                export_SocialAnalyticsRetrieval -.-&gt; export_SocialAnalyticsWindow
+                export_SocialAnalyticsUnit[&quot;SocialAnalyticsUnit&quot;]
+                module_src_types_socialAnalytics_ts --&gt; export_SocialAnalyticsUnit
+                export_SocialAnalyticsWindow[&quot;SocialAnalyticsWindow&quot;]
+                module_src_types_socialAnalytics_ts --&gt; export_SocialAnalyticsWindow
                 export_SocialAuthorizationDecision[&quot;SocialAuthorizationDecision&quot;]
                 module_src_types_social_ts --&gt; export_SocialAuthorizationDecision
                 export_SocialAuthorizationPort[&quot;SocialAuthorizationPort&quot;]
@@ -1345,9 +2240,16 @@ graph LR
 graph LR
   module_src_features_actions_application_executeSocialActionAsync_test_ts[&quot;src/features/actions/application/executeSocialActionAsync.test.ts&quot;]
   module_src_features_actions_application_executeSocialActionAsync_ts[&quot;src/features/actions/application/executeSocialActionAsync.ts&quot;]
-  module_src_index_test_ts[&quot;src/index.test.ts&quot;]
+  module_src_features_analytics_domain_areSocialAnalyticsObservationsComparable_ts[&quot;src/features/analytics/domain/areSocialAnalyticsObservationsComparable.ts&quot;]
+  module_src_features_analytics_domain_getSocialAnalyticsCapabilitiesAsync_ts[&quot;src/features/analytics/domain/getSocialAnalyticsCapabilitiesAsync.ts&quot;]
+  module_src_features_analytics_domain_retrieveSocialAnalyticsAsync_ts[&quot;src/features/analytics/domain/retrieveSocialAnalyticsAsync.ts&quot;]
+  module_src_features_analytics_domain_socialAnalytics_test_ts[&quot;src/features/analytics/domain/socialAnalytics.test.ts&quot;]
   module_src_index_ts[&quot;src/index.ts&quot;]
   module_src_types_social_ts[&quot;src/types/social.ts&quot;]
+  module_src_types_socialAnalytics_ts[&quot;src/types/socialAnalytics.ts&quot;]
+  export_areSocialAnalyticsObservationsComparable[&quot;areSocialAnalyticsObservationsComparable&quot;]
+  module_src_features_analytics_domain_areSocialAnalyticsObservationsComparable_ts --&gt; export_areSocialAnalyticsObservationsComparable
+  export_areSocialAnalyticsObservationsComparable -.-&gt; export_SocialAnalyticsObservation
   export_executeSocialActionAsync[&quot;executeSocialActionAsync&quot;]
   module_src_features_actions_application_executeSocialActionAsync_ts --&gt; export_executeSocialActionAsync
   export_executeSocialActionAsync -.-&gt; export_SocialActionCommand
@@ -1355,6 +2257,14 @@ graph LR
   export_executeSocialActionAsync -.-&gt; export_SocialExecutionDecision
   export_executeSocialActionAsync -.-&gt; export_SocialMediaPreflightPort
   export_executeSocialActionAsync -.-&gt; export_SocialProviderPort
+  export_getSocialAnalyticsCapabilitiesAsync[&quot;getSocialAnalyticsCapabilitiesAsync&quot;]
+  module_src_features_analytics_domain_getSocialAnalyticsCapabilitiesAsync_ts --&gt; export_getSocialAnalyticsCapabilitiesAsync
+  export_getSocialAnalyticsCapabilitiesAsync -.-&gt; export_SocialAnalyticsCapability
+  export_getSocialAnalyticsCapabilitiesAsync -.-&gt; export_SocialAnalyticsQuery
+  export_retrieveSocialAnalyticsAsync[&quot;retrieveSocialAnalyticsAsync&quot;]
+  module_src_features_analytics_domain_retrieveSocialAnalyticsAsync_ts --&gt; export_retrieveSocialAnalyticsAsync
+  export_retrieveSocialAnalyticsAsync -.-&gt; export_SocialAnalyticsObservation
+  export_retrieveSocialAnalyticsAsync -.-&gt; export_SocialAnalyticsReadInput
   export_SocialAction[&quot;SocialAction&quot;]
   module_src_types_social_ts --&gt; export_SocialAction
   export_SocialActionCapability[&quot;SocialActionCapability&quot;]
@@ -1363,6 +2273,46 @@ graph LR
   module_src_types_social_ts --&gt; export_SocialActionCommand
   export_SocialActionCommand -.-&gt; export_SocialAction
   export_SocialActionCommand -.-&gt; export_SocialTargetRef
+  export_SocialAnalyticsAdapter[&quot;SocialAnalyticsAdapter&quot;]
+  module_src_types_socialAnalytics_ts --&gt; export_SocialAnalyticsAdapter
+  export_SocialAnalyticsAdapter -.-&gt; export_SocialAnalyticsCapability
+  export_SocialAnalyticsAdapter -.-&gt; export_SocialAnalyticsQuery
+  export_SocialAnalyticsAdapter -.-&gt; export_SocialAnalyticsRetrieval
+  export_SocialAnalyticsAvailability[&quot;SocialAnalyticsAvailability&quot;]
+  module_src_types_socialAnalytics_ts --&gt; export_SocialAnalyticsAvailability
+  export_SocialAnalyticsCapability[&quot;SocialAnalyticsCapability&quot;]
+  module_src_types_socialAnalytics_ts --&gt; export_SocialAnalyticsCapability
+  export_SocialAnalyticsCapability -.-&gt; export_SocialAnalyticsMetricDefinition
+  export_SocialAnalyticsCapability -.-&gt; export_SocialAnalyticsProvenance
+  export_SocialAnalyticsFreshness[&quot;SocialAnalyticsFreshness&quot;]
+  module_src_types_socialAnalytics_ts --&gt; export_SocialAnalyticsFreshness
+  export_SocialAnalyticsMetricDefinition[&quot;SocialAnalyticsMetricDefinition&quot;]
+  module_src_types_socialAnalytics_ts --&gt; export_SocialAnalyticsMetricDefinition
+  export_SocialAnalyticsMetricDefinition -.-&gt; export_SocialAnalyticsUnit
+  export_SocialAnalyticsObservation[&quot;SocialAnalyticsObservation&quot;]
+  module_src_types_socialAnalytics_ts --&gt; export_SocialAnalyticsObservation
+  export_SocialAnalyticsProvenance[&quot;SocialAnalyticsProvenance&quot;]
+  module_src_types_socialAnalytics_ts --&gt; export_SocialAnalyticsProvenance
+  export_SocialAnalyticsProvenance -.-&gt; export_SocialAnalyticsProvider
+  export_SocialAnalyticsProvider[&quot;SocialAnalyticsProvider&quot;]
+  module_src_types_socialAnalytics_ts --&gt; export_SocialAnalyticsProvider
+  export_SocialAnalyticsQuery[&quot;SocialAnalyticsQuery&quot;]
+  module_src_types_socialAnalytics_ts --&gt; export_SocialAnalyticsQuery
+  export_SocialAnalyticsQuery -.-&gt; export_SocialAnalyticsProvenance
+  export_SocialAnalyticsReadInput[&quot;SocialAnalyticsReadInput&quot;]
+  module_src_types_socialAnalytics_ts --&gt; export_SocialAnalyticsReadInput
+  export_SocialAnalyticsReadInput -.-&gt; export_SocialAnalyticsAdapter
+  export_SocialAnalyticsReadInput -.-&gt; export_SocialAnalyticsQuery
+  export_SocialAnalyticsRetrieval[&quot;SocialAnalyticsRetrieval&quot;]
+  module_src_types_socialAnalytics_ts --&gt; export_SocialAnalyticsRetrieval
+  export_SocialAnalyticsRetrieval -.-&gt; export_SocialAnalyticsAvailability
+  export_SocialAnalyticsRetrieval -.-&gt; export_SocialAnalyticsMetricDefinition
+  export_SocialAnalyticsRetrieval -.-&gt; export_SocialAnalyticsProvenance
+  export_SocialAnalyticsRetrieval -.-&gt; export_SocialAnalyticsWindow
+  export_SocialAnalyticsUnit[&quot;SocialAnalyticsUnit&quot;]
+  module_src_types_socialAnalytics_ts --&gt; export_SocialAnalyticsUnit
+  export_SocialAnalyticsWindow[&quot;SocialAnalyticsWindow&quot;]
+  module_src_types_socialAnalytics_ts --&gt; export_SocialAnalyticsWindow
   export_SocialAuthorizationDecision[&quot;SocialAuthorizationDecision&quot;]
   module_src_types_social_ts --&gt; export_SocialAuthorizationDecision
   export_SocialAuthorizationPort[&quot;SocialAuthorizationPort&quot;]
@@ -1405,6 +2355,128 @@ graph LR
   module_src_types_social_ts --&gt; export_SocialReconciliationDecision
   export_SocialTargetRef[&quot;SocialTargetRef&quot;]
   module_src_types_social_ts --&gt; export_SocialTargetRef
+</pre>
+              </details>
+            </article>
+            <article
+              class="item"
+              data-search="areSocialAnalyticsObservationsComparable sequence diagrams/sequences/are-social-analytics-observations-comparable.mmd"
+            >
+              <h3>areSocialAnalyticsObservationsComparable sequence</h3>
+              <p class="muted">
+                <code>diagrams/sequences/are-social-analytics-observations-comparable.mmd</code>
+              </p>
+              <div class="mermaid">
+                sequenceDiagram participant participant_areSocialAnalyticsObservationsComparable as
+                areSocialAnalyticsObservationsComparable participant participant_sameProvenance as
+                sameProvenance
+                participant_areSocialAnalyticsObservationsComparable-&gt;&gt;participant_sameProvenance:
+                sameProvenance()
+                participant_sameProvenance--&gt;&gt;participant_areSocialAnalyticsObservationsComparable:
+                return
+              </div>
+              <details>
+                <summary>View Mermaid source</summary>
+                <pre>
+sequenceDiagram
+  participant participant_areSocialAnalyticsObservationsComparable as areSocialAnalyticsObservationsComparable
+  participant participant_sameProvenance as sameProvenance
+  participant_areSocialAnalyticsObservationsComparable-&gt;&gt;participant_sameProvenance: sameProvenance()
+  participant_sameProvenance--&gt;&gt;participant_areSocialAnalyticsObservationsComparable: return
+</pre>
+              </details>
+            </article>
+            <article
+              class="item"
+              data-search="getSocialAnalyticsCapabilitiesAsync sequence diagrams/sequences/get-social-analytics-capabilities-async.mmd"
+            >
+              <h3>getSocialAnalyticsCapabilitiesAsync sequence</h3>
+              <p class="muted">
+                <code>diagrams/sequences/get-social-analytics-capabilities-async.mmd</code>
+              </p>
+              <div class="mermaid">
+                sequenceDiagram participant participant_assertEveryRequestedMetricHasCapability as
+                assertEveryRequestedMetricHasCapability participant participant_getCapabilitiesAsync
+                as getCapabilitiesAsync participant participant_getSocialAnalyticsCapabilitiesAsync
+                as getSocialAnalyticsCapabilitiesAsync
+                participant_getSocialAnalyticsCapabilitiesAsync-&gt;&gt;participant_getCapabilitiesAsync:
+                input.adapter.getCapabilitiesAsync()
+                participant_getCapabilitiesAsync--&gt;&gt;participant_getSocialAnalyticsCapabilitiesAsync:
+                return
+                participant_getSocialAnalyticsCapabilitiesAsync-&gt;&gt;participant_assertEveryRequestedMetricHasCapability:
+                assertEveryRequestedMetricHasCapability()
+                participant_assertEveryRequestedMetricHasCapability--&gt;&gt;participant_getSocialAnalyticsCapabilitiesAsync:
+                return
+              </div>
+              <details>
+                <summary>View Mermaid source</summary>
+                <pre>
+sequenceDiagram
+  participant participant_assertEveryRequestedMetricHasCapability as assertEveryRequestedMetricHasCapability
+  participant participant_getCapabilitiesAsync as getCapabilitiesAsync
+  participant participant_getSocialAnalyticsCapabilitiesAsync as getSocialAnalyticsCapabilitiesAsync
+  participant_getSocialAnalyticsCapabilitiesAsync-&gt;&gt;participant_getCapabilitiesAsync: input.adapter.getCapabilitiesAsync()
+  participant_getCapabilitiesAsync--&gt;&gt;participant_getSocialAnalyticsCapabilitiesAsync: return
+  participant_getSocialAnalyticsCapabilitiesAsync-&gt;&gt;participant_assertEveryRequestedMetricHasCapability: assertEveryRequestedMetricHasCapability()
+  participant_assertEveryRequestedMetricHasCapability--&gt;&gt;participant_getSocialAnalyticsCapabilitiesAsync: return
+</pre>
+              </details>
+            </article>
+            <article
+              class="item"
+              data-search="retrieveSocialAnalyticsAsync sequence diagrams/sequences/retrieve-social-analytics-async.mmd"
+            >
+              <h3>retrieveSocialAnalyticsAsync sequence</h3>
+              <p class="muted">
+                <code>diagrams/sequences/retrieve-social-analytics-async.mmd</code>
+              </p>
+              <div class="mermaid">
+                sequenceDiagram participant participant_assertEveryRequestedMetricHasCapability as
+                assertEveryRequestedMetricHasCapability participant participant_assertFreshnessInput
+                as assertFreshnessInput participant participant_getCapabilitiesAsync as
+                getCapabilitiesAsync participant participant_getSocialAnalyticsCapabilitiesAsync as
+                getSocialAnalyticsCapabilitiesAsync participant participant_retrieveAsync as
+                retrieveAsync participant participant_retrieveSocialAnalyticsAsync as
+                retrieveSocialAnalyticsAsync
+                participant_retrieveSocialAnalyticsAsync-&gt;&gt;participant_assertFreshnessInput:
+                assertFreshnessInput()
+                participant_assertFreshnessInput--&gt;&gt;participant_retrieveSocialAnalyticsAsync:
+                return
+                participant_retrieveSocialAnalyticsAsync-&gt;&gt;participant_getSocialAnalyticsCapabilitiesAsync:
+                getSocialAnalyticsCapabilitiesAsync()
+                participant_getSocialAnalyticsCapabilitiesAsync-&gt;&gt;participant_getCapabilitiesAsync:
+                input.adapter.getCapabilitiesAsync()
+                participant_getCapabilitiesAsync--&gt;&gt;participant_getSocialAnalyticsCapabilitiesAsync:
+                return
+                participant_getSocialAnalyticsCapabilitiesAsync-&gt;&gt;participant_assertEveryRequestedMetricHasCapability:
+                assertEveryRequestedMetricHasCapability()
+                participant_assertEveryRequestedMetricHasCapability--&gt;&gt;participant_getSocialAnalyticsCapabilitiesAsync:
+                return
+                participant_getSocialAnalyticsCapabilitiesAsync--&gt;&gt;participant_retrieveSocialAnalyticsAsync:
+                return participant_retrieveSocialAnalyticsAsync-&gt;&gt;participant_retrieveAsync:
+                input.adapter.retrieveAsync()
+                participant_retrieveAsync--&gt;&gt;participant_retrieveSocialAnalyticsAsync: return
+              </div>
+              <details>
+                <summary>View Mermaid source</summary>
+                <pre>
+sequenceDiagram
+  participant participant_assertEveryRequestedMetricHasCapability as assertEveryRequestedMetricHasCapability
+  participant participant_assertFreshnessInput as assertFreshnessInput
+  participant participant_getCapabilitiesAsync as getCapabilitiesAsync
+  participant participant_getSocialAnalyticsCapabilitiesAsync as getSocialAnalyticsCapabilitiesAsync
+  participant participant_retrieveAsync as retrieveAsync
+  participant participant_retrieveSocialAnalyticsAsync as retrieveSocialAnalyticsAsync
+  participant_retrieveSocialAnalyticsAsync-&gt;&gt;participant_assertFreshnessInput: assertFreshnessInput()
+  participant_assertFreshnessInput--&gt;&gt;participant_retrieveSocialAnalyticsAsync: return
+  participant_retrieveSocialAnalyticsAsync-&gt;&gt;participant_getSocialAnalyticsCapabilitiesAsync: getSocialAnalyticsCapabilitiesAsync()
+  participant_getSocialAnalyticsCapabilitiesAsync-&gt;&gt;participant_getCapabilitiesAsync: input.adapter.getCapabilitiesAsync()
+  participant_getCapabilitiesAsync--&gt;&gt;participant_getSocialAnalyticsCapabilitiesAsync: return
+  participant_getSocialAnalyticsCapabilitiesAsync-&gt;&gt;participant_assertEveryRequestedMetricHasCapability: assertEveryRequestedMetricHasCapability()
+  participant_assertEveryRequestedMetricHasCapability--&gt;&gt;participant_getSocialAnalyticsCapabilitiesAsync: return
+  participant_getSocialAnalyticsCapabilitiesAsync--&gt;&gt;participant_retrieveSocialAnalyticsAsync: return
+  participant_retrieveSocialAnalyticsAsync-&gt;&gt;participant_retrieveAsync: input.adapter.retrieveAsync()
+  participant_retrieveAsync--&gt;&gt;participant_retrieveSocialAnalyticsAsync: return
 </pre>
               </details>
             </article>
@@ -1705,84 +2777,227 @@ graph LR
             </article>
           </section>
         </section>
-        <section id="view-src-index-test-ts" class="view" data-view="src/index.test.ts" hidden>
+        <section
+          id="view-src-features-analytics-domain-aresocialanalyticsobservationscomparable-ts"
+          class="view"
+          data-view="src/features/analytics/domain/areSocialAnalyticsObservationsComparable.ts"
+          hidden
+        >
           <section class="panel">
-            <h2>src/index.test.ts</h2>
+            <h2>src/features/analytics/domain/areSocialAnalyticsObservationsComparable.ts</h2>
             <article
               class="item"
-              data-search="registerSuccessfulExecutionTests src/index.test.ts Register unit tests for an authorized action with preflighted media."
+              data-search="areSocialAnalyticsObservationsComparable src/features/analytics/domain/areSocialAnalyticsObservationsComparable.ts Determines whether two observations have the same tenant-scoped source, provider-native metric definition, and measurement window."
             >
-              <h3>registerSuccessfulExecutionTests</h3>
-              <p class="muted"><code>src/index.test.ts:39:1</code></p>
-              <p>Register unit tests for an authorized action with preflighted media.</p>
-            </article>
-            <article class="item" data-search="registerPreflightRejectionTests src/index.test.ts ">
-              <h3>registerPreflightRejectionTests</h3>
-              <p class="muted"><code>src/index.test.ts:59:1</code></p>
-              <p class="empty">No description available.</p>
-            </article>
-            <article
-              class="item"
-              data-search="registerInvalidMediaRejectionTest src/index.test.ts "
-            >
-              <h3>registerInvalidMediaRejectionTest</h3>
-              <p class="muted"><code>src/index.test.ts:80:1</code></p>
-              <p class="empty">No description available.</p>
+              <h3>areSocialAnalyticsObservationsComparable</h3>
+              <p class="muted">
+                <code
+                  >src/features/analytics/domain/areSocialAnalyticsObservationsComparable.ts:4:14</code
+                >
+              </p>
+              <p>
+                Determines whether two observations have the same tenant-scoped source,
+                provider-native metric definition, and measurement window.
+              </p>
             </article>
             <article
               class="item"
-              data-search="registerChangedCapabilityRejectionTest src/index.test.ts "
+              data-search="sameProvenance src/features/analytics/domain/areSocialAnalyticsObservationsComparable.ts Determines whether two observations originate from exactly the same authorized source."
             >
-              <h3>registerChangedCapabilityRejectionTest</h3>
-              <p class="muted"><code>src/index.test.ts:102:1</code></p>
-              <p class="empty">No description available.</p>
+              <h3>sameProvenance</h3>
+              <p class="muted">
+                <code
+                  >src/features/analytics/domain/areSocialAnalyticsObservationsComparable.ts:16:7</code
+                >
+              </p>
+              <p>
+                Determines whether two observations originate from exactly the same authorized
+                source.
+              </p>
+            </article>
+          </section>
+        </section>
+        <section
+          id="view-src-features-analytics-domain-getsocialanalyticscapabilitiesasync-ts"
+          class="view"
+          data-view="src/features/analytics/domain/getSocialAnalyticsCapabilitiesAsync.ts"
+          hidden
+        >
+          <section class="panel">
+            <h2>src/features/analytics/domain/getSocialAnalyticsCapabilitiesAsync.ts</h2>
+            <article
+              class="item"
+              data-search="getSocialAnalyticsCapabilitiesAsync src/features/analytics/domain/getSocialAnalyticsCapabilitiesAsync.ts Gets the provider-native metric capabilities for a tenant-scoped source."
+            >
+              <h3>getSocialAnalyticsCapabilitiesAsync</h3>
+              <p class="muted">
+                <code
+                  >src/features/analytics/domain/getSocialAnalyticsCapabilitiesAsync.ts:7:14</code
+                >
+              </p>
+              <p>Gets the provider-native metric capabilities for a tenant-scoped source.</p>
             </article>
             <article
               class="item"
-              data-search="registerAuthorizationBindingTests src/index.test.ts "
+              data-search="assertCapabilityMatchesQuery src/features/analytics/domain/getSocialAnalyticsCapabilitiesAsync.ts Rejects adapter capability data that crosses the requested tenant or provider provenance boundary."
             >
-              <h3>registerAuthorizationBindingTests</h3>
-              <p class="muted"><code>src/index.test.ts:121:1</code></p>
-              <p class="empty">No description available.</p>
+              <h3>assertCapabilityMatchesQuery</h3>
+              <p class="muted">
+                <code
+                  >src/features/analytics/domain/getSocialAnalyticsCapabilitiesAsync.ts:26:7</code
+                >
+              </p>
+              <p>
+                Rejects adapter capability data that crosses the requested tenant or provider
+                provenance boundary.
+              </p>
             </article>
-            <article class="item" data-search="registerIdempotencyTests src/index.test.ts ">
-              <h3>registerIdempotencyTests</h3>
-              <p class="muted"><code>src/index.test.ts:160:1</code></p>
-              <p class="empty">No description available.</p>
+            <article
+              class="item"
+              data-search="assertEveryRequestedMetricHasCapability src/features/analytics/domain/getSocialAnalyticsCapabilitiesAsync.ts Rejects an adapter response that omits a requested metric instead of declaring its capability."
+            >
+              <h3>assertEveryRequestedMetricHasCapability</h3>
+              <p class="muted">
+                <code
+                  >src/features/analytics/domain/getSocialAnalyticsCapabilitiesAsync.ts:41:7</code
+                >
+              </p>
+              <p>
+                Rejects an adapter response that omits a requested metric instead of declaring its
+                capability.
+              </p>
             </article>
-            <article class="item" data-search="registerProviderFailureTests src/index.test.ts ">
-              <h3>registerProviderFailureTests</h3>
-              <p class="muted"><code>src/index.test.ts:196:1</code></p>
-              <p class="empty">No description available.</p>
+            <article
+              class="item"
+              data-search="provenanceMatches src/features/analytics/domain/getSocialAnalyticsCapabilitiesAsync.ts Determines whether adapter output belongs exactly to the requested tenant-scoped source."
+            >
+              <h3>provenanceMatches</h3>
+              <p class="muted">
+                <code
+                  >src/features/analytics/domain/getSocialAnalyticsCapabilitiesAsync.ts:57:7</code
+                >
+              </p>
+              <p>
+                Determines whether adapter output belongs exactly to the requested tenant-scoped
+                source.
+              </p>
             </article>
-            <article class="item" data-search="createAuthorization src/index.test.ts ">
-              <h3>createAuthorization</h3>
-              <p class="muted"><code>src/index.test.ts:238:1</code></p>
-              <p class="empty">No description available.</p>
+          </section>
+        </section>
+        <section
+          id="view-src-features-analytics-domain-retrievesocialanalyticsasync-ts"
+          class="view"
+          data-view="src/features/analytics/domain/retrieveSocialAnalyticsAsync.ts"
+          hidden
+        >
+          <section class="panel">
+            <h2>src/features/analytics/domain/retrieveSocialAnalyticsAsync.ts</h2>
+            <article
+              class="item"
+              data-search="retrieveSocialAnalyticsAsync src/features/analytics/domain/retrieveSocialAnalyticsAsync.ts Retrieves tenant-scoped provider-native observations without converting unlike provider metrics."
+            >
+              <h3>retrieveSocialAnalyticsAsync</h3>
+              <p class="muted">
+                <code>src/features/analytics/domain/retrieveSocialAnalyticsAsync.ts:11:14</code>
+              </p>
+              <p>
+                Retrieves tenant-scoped provider-native observations without converting unlike
+                provider metrics.
+              </p>
             </article>
-            <article class="item" data-search="createAcceptedMediaPreflight src/index.test.ts ">
-              <h3>createAcceptedMediaPreflight</h3>
-              <p class="muted"><code>src/index.test.ts:263:1</code></p>
-              <p class="empty">No description available.</p>
+            <article
+              class="item"
+              data-search="assertFreshnessInput src/features/analytics/domain/retrieveSocialAnalyticsAsync.ts Validates freshness policy before adapter output can be interpreted."
+            >
+              <h3>assertFreshnessInput</h3>
+              <p class="muted">
+                <code>src/features/analytics/domain/retrieveSocialAnalyticsAsync.ts:22:7</code>
+              </p>
+              <p>Validates freshness policy before adapter output can be interpreted.</p>
             </article>
-            <article class="item" data-search="createProvider src/index.test.ts ">
-              <h3>createProvider</h3>
-              <p class="muted"><code>src/index.test.ts:269:1</code></p>
-              <p class="empty">No description available.</p>
+            <article
+              class="item"
+              data-search="createObservation src/features/analytics/domain/retrieveSocialAnalyticsAsync.ts Retains native observation data and derives freshness from the caller&#39;s explicit observation time."
+            >
+              <h3>createObservation</h3>
+              <p class="muted">
+                <code>src/features/analytics/domain/retrieveSocialAnalyticsAsync.ts:33:7</code>
+              </p>
+              <p>
+                Retains native observation data and derives freshness from the caller&#39;s explicit
+                observation time.
+              </p>
             </article>
-            <article class="item" data-search="createCapability src/index.test.ts ">
-              <h3>createCapability</h3>
-              <p class="muted"><code>src/index.test.ts:293:1</code></p>
-              <p class="empty">No description available.</p>
+            <article
+              class="item"
+              data-search="sameProvenance src/features/analytics/domain/retrieveSocialAnalyticsAsync.ts Determines whether a retrieval&#39;s full provenance matches the requested tenant-scoped source."
+            >
+              <h3>sameProvenance</h3>
+              <p class="muted">
+                <code>src/features/analytics/domain/retrieveSocialAnalyticsAsync.ts:73:7</code>
+              </p>
+              <p>
+                Determines whether a retrieval&#39;s full provenance matches the requested
+                tenant-scoped source.
+              </p>
             </article>
-            <article class="item" data-search="createReceipt src/index.test.ts ">
-              <h3>createReceipt</h3>
-              <p class="muted"><code>src/index.test.ts:314:1</code></p>
-              <p class="empty">No description available.</p>
+            <article
+              class="item"
+              data-search="sameMetric src/features/analytics/domain/retrieveSocialAnalyticsAsync.ts Preserves native identity by accepting observations only when their declared capability has the same meaning and unit."
+            >
+              <h3>sameMetric</h3>
+              <p class="muted">
+                <code>src/features/analytics/domain/retrieveSocialAnalyticsAsync.ts:84:7</code>
+              </p>
+              <p>
+                Preserves native identity by accepting observations only when their declared
+                capability has the same meaning and unit.
+              </p>
             </article>
-            <article class="item" data-search="createExecution src/index.test.ts ">
-              <h3>createExecution</h3>
-              <p class="muted"><code>src/index.test.ts:329:1</code></p>
+            <article
+              class="item"
+              data-search="availabilityMatchesCapability src/features/analytics/domain/retrieveSocialAnalyticsAsync.ts Rejects available values for metrics the provider declared unsupported or unavailable."
+            >
+              <h3>availabilityMatchesCapability</h3>
+              <p class="muted">
+                <code>src/features/analytics/domain/retrieveSocialAnalyticsAsync.ts:93:7</code>
+              </p>
+              <p>
+                Rejects available values for metrics the provider declared unsupported or
+                unavailable.
+              </p>
+            </article>
+            <article
+              class="item"
+              data-search="getFreshness src/features/analytics/domain/retrieveSocialAnalyticsAsync.ts Classifies source data as stale only against an explicit caller-supplied freshness policy."
+            >
+              <h3>getFreshness</h3>
+              <p class="muted">
+                <code>src/features/analytics/domain/retrieveSocialAnalyticsAsync.ts:100:7</code>
+              </p>
+              <p>
+                Classifies source data as stale only against an explicit caller-supplied freshness
+                policy.
+              </p>
+            </article>
+          </section>
+        </section>
+        <section
+          id="view-src-features-analytics-domain-socialanalytics-test-ts"
+          class="view"
+          data-view="src/features/analytics/domain/socialAnalytics.test.ts"
+          hidden
+        >
+          <section class="panel">
+            <h2>src/features/analytics/domain/socialAnalytics.test.ts</h2>
+            <article
+              class="item"
+              data-search="assertCapabilityRejectionAsync src/features/analytics/domain/socialAnalytics.test.ts "
+            >
+              <h3>assertCapabilityRejectionAsync</h3>
+              <p class="muted">
+                <code>src/features/analytics/domain/socialAnalytics.test.ts:212:7</code>
+              </p>
               <p class="empty">No description available.</p>
             </article>
           </section>
