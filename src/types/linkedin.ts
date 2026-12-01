@@ -1,4 +1,4 @@
-import type { SocialProviderPort, SocialReceipt } from './social.js';
+import type { SocialActionCommand, SocialProviderPort, SocialReceipt } from './social.js';
 import type { SocialAnalyticsAdapter } from './socialAnalytics.js';
 
 /*** A transport authenticated by the host; it never accepts or exposes OAuth tokens. */
@@ -28,15 +28,34 @@ export interface LinkedinMediaSource {
   ) => Promise<{ readonly owner: string; readonly bytes: Uint8Array }>;
 }
 
-/*** Durable provider-owned receipt storage, keyed and validated by the exact Social operation. */
-export interface LinkedinReceiptStore {
-  readonly findAsync: (input: {
-    readonly operationKey: string;
-    readonly tenantId: string;
-    readonly actorId: string;
-    readonly authorizationRef: string;
-  }) => Promise<SocialReceipt | null>;
-  readonly saveAsync: (receipt: SocialReceipt) => Promise<void>;
+/*** A durable LinkedIn operation whose exact trusted binding prevents duplicate provider effects. */
+export type LinkedinOperation =
+  | {
+      readonly state: 'started';
+      readonly command: SocialActionCommand;
+      readonly authorizationRef: string;
+    }
+  | {
+      readonly state: 'completed';
+      readonly command: SocialActionCommand;
+      readonly authorizationRef: string;
+      readonly receipt: SocialReceipt;
+    }
+  | {
+      readonly state: 'rejected';
+      readonly command: SocialActionCommand;
+      readonly authorizationRef: string;
+    };
+
+/*** Atomically claims and persists exact LinkedIn operation state before any external effect. */
+export interface LinkedinOperationStore {
+  readonly getAsync: (command: SocialActionCommand) => Promise<LinkedinOperation | null>;
+  readonly claimAsync: (
+    operation: Extract<LinkedinOperation, { readonly state: 'started' }>,
+  ) => Promise<
+    { readonly state: 'claimed' } | { readonly state: 'existing'; operation: LinkedinOperation }
+  >;
+  readonly saveAsync: (operation: LinkedinOperation) => Promise<void>;
 }
 
 /*** Approved LinkedIn product access known by the host at execution time. */
@@ -62,7 +81,7 @@ export interface LinkedinProviderAdapterOptions {
   readonly access: LinkedinAccess;
   readonly transport: LinkedinAuthenticatedTransport;
   readonly mediaSource: LinkedinMediaSource;
-  readonly receipts: LinkedinReceiptStore;
+  readonly operations: LinkedinOperationStore;
 }
 
 /*** A provider adapter that also exposes explicit unavailable outcomes for LinkedIn analytics reads. */

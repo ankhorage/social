@@ -23,7 +23,8 @@ export type {
   LinkedinMediaSource,
   LinkedinProviderAdapter,
   LinkedinProviderAdapterOptions,
-  LinkedinReceiptStore,
+  LinkedinOperation,
+  LinkedinOperationStore,
   LinkedinTransportRequest,
   LinkedinTransportResponse,
 } from './types/linkedin.js';

@@ -189,7 +189,12 @@ it('maps Retry-After, media-owner, restricted-reader, and duplicate-operation ou
   };
   const duplicate = createLinkedinProviderAdapter(
     createOptions({
-      receipt: duplicateReceipt,
+      operation: {
+        state: 'completed',
+        command,
+        authorizationRef: 'authorization-1',
+        receipt: duplicateReceipt,
+      },
       requestAsync: () => Promise.resolve(response(201)),
     }),
   );
@@ -243,7 +248,9 @@ function createOptions(input: {
     request: LinkedinTransportRequest,
   ) => Promise<ReturnType<typeof response>>;
   readonly mediaOwner?: string;
-  readonly receipt?: Awaited<ReturnType<LinkedinProviderAdapterOptions['receipts']['findAsync']>>;
+  readonly operation?: Awaited<
+    ReturnType<LinkedinProviderAdapterOptions['operations']['getAsync']>
+  >;
 }): LinkedinProviderAdapterOptions {
   return {
     apiVersion: '202601',
@@ -261,8 +268,9 @@ function createOptions(input: {
           bytes: new Uint8Array([1, 2, 3]),
         }),
     },
-    receipts: {
-      findAsync: () => Promise.resolve(input.receipt ?? null),
+    operations: {
+      getAsync: () => Promise.resolve(input.operation ?? null),
+      claimAsync: () => Promise.resolve({ state: 'claimed' as const }),
       saveAsync: () => Promise.resolve(),
     },
   };
