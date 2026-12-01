@@ -1,23 +1,23 @@
 import type {
   FacebookGraphResponse,
   FacebookPageDiscovery,
+  FacebookPagesOperationStore,
   FacebookPagesProvider,
-  FacebookPagesReceiptPort,
   FacebookPagesTransport,
 } from '../../../types/facebookPages.js';
 import type {
   SocialActionCommand,
   SocialProviderCapability,
   SocialProviderExecutionDecision,
-  SocialReceipt,
   SocialTargetRef,
 } from '../../../types/social.js';
 import { asFacebookRecord } from './asFacebookRecord.js';
 import { createFacebookPagesAnalyticsAdapter } from './createFacebookPagesAnalyticsAdapter.js';
+import { facebookPagesOperations } from './facebookPagesOperations.js';
+import { facebookPagesResponse } from './facebookPagesResponse.js';
+import { isFacebookPageTarget } from './isFacebookPageTarget.js';
 
 const FACEBOOK_PROVIDER = 'facebook';
-const PAGE_ACCOUNT_TYPE = 'page';
-const PAGE_DESTINATION_TYPE = 'page';
 const DISCOVERY_FIELDS = 'id,name,tasks';
 const PAGE_SCOPES = ['pages_show_list', 'pages_read_engagement'] as const;
 const PUBLISH_SCOPES = [...PAGE_SCOPES, 'pages_manage_posts'] as const;
@@ -25,13 +25,13 @@ const PUBLISH_SCOPES = [...PAGE_SCOPES, 'pages_manage_posts'] as const;
 /*** Creates a Facebook Pages-only Graph adapter with host-owned authentication and durable receipts. */
 export const createFacebookPagesProvider = (input: {
   readonly transport: FacebookPagesTransport;
-  readonly receipts: FacebookPagesReceiptPort;
+  readonly operations: FacebookPagesOperationStore;
 }): FacebookPagesProvider => ({
   provider: {
     provider: FACEBOOK_PROVIDER,
     getCapabilityAsync: (target) => getCapabilityAsync(input.transport, target),
     reconcileAsync: (command, authorizationRef) =>
-      reconcileAsync(input.receipts, command, authorizationRef),
+      facebookPagesOperations.reconcileAsync(input.operations, command, authorizationRef),
     executeAsync: (command, authorizationRef) => executeAsync(input, command, authorizationRef),
   },
   analytics: createFacebookPagesAnalyticsAdapter(input.transport),
@@ -50,7 +50,7 @@ const discoverPagesAsync = async (
     path: '/me/accounts',
     query: { fields: DISCOVERY_FIELDS },
   });
-  return isSuccessful(response) ? getPages(response.body, accountId) : [];
+  return facebookPagesResponse.isSuccessful(response) ? getPages(response.body, accountId) : [];
 };
 
 /*** Resolves a page-bound capability matrix and rejects personal Timeline targets by construction. */
@@ -67,8 +67,8 @@ const getCapabilityAsync = async (
   const canModerate = page.tasks.includes('MODERATE');
   return {
     provider: FACEBOOK_PROVIDER,
-    accountType: PAGE_ACCOUNT_TYPE,
-    destinationType: PAGE_DESTINATION_TYPE,
+    accountType: 'page',
+    destinationType: 'page',
     enabled: page.eligible,
     publishingAllowed: canPublish,
     actions: [
@@ -95,21 +95,11 @@ const getCapabilityAsync = async (
   };
 };
 
-/*** Reconciles only a receipt that remains exactly bound to the operation, actor, tenant, and Page. */
-const reconcileAsync = async (
-  receipts: FacebookPagesReceiptPort,
-  command: SocialActionCommand,
-  authorizationRef: string,
-) => {
-  const receipt = await receipts.findByOperationAsync({ ...command, authorizationRef });
-  return receipt === null ? { state: 'absent' as const } : { state: 'found' as const, receipt };
-};
-
 /*** Executes one currently supported Page operation and persists its exact operation receipt. */
 const executeAsync = async (
   input: {
     readonly transport: FacebookPagesTransport;
-    readonly receipts: FacebookPagesReceiptPort;
+    readonly operations: FacebookPagesOperationStore;
   },
   command: SocialActionCommand,
   authorizationRef: string,
@@ -118,14 +108,79 @@ const executeAsync = async (
   if (!capability?.actions.some(({ kind }) => kind === command.action.kind)) {
     return { state: 'unsupported', diagnostic: { code: 'facebook-page-action-unsupported' } };
   }
-  const response = await performActionAsync(input.transport, command, authorizationRef);
-  if (!isSuccessful(response)) return mapFailure(response);
-  const resourceId = getResourceId(response.body);
+  return executeWithOperationAsync(input, command, authorizationRef);
+};
+
+/*** Starts a durable operation before a Page mutation and blocks an already recorded operation. */
+const executeWithOperationAsync = async (
+  input: {
+    readonly transport: FacebookPagesTransport;
+    readonly operations: FacebookPagesOperationStore;
+  },
+  command: SocialActionCommand,
+  authorizationRef: string,
+): Promise<SocialProviderExecutionDecision> => {
+  const stored = await input.operations.getAsync(command);
+  if (stored !== null) {
+    const reconciliation = await facebookPagesOperations.reconcileAsync(
+      input.operations,
+      command,
+      authorizationRef,
+    );
+    return reconciliation.state === 'found'
+      ? { state: 'completed', receipt: reconciliation.receipt }
+      : {
+          state: 'ambiguous',
+          ...(reconciliation.state === 'ambiguous' && reconciliation.diagnostic !== undefined
+            ? { diagnostic: reconciliation.diagnostic }
+            : {}),
+        };
+  }
+  try {
+    await input.operations.saveAsync({ state: 'started', command, authorizationRef });
+  } catch {
+    return {
+      state: 'ambiguous',
+      diagnostic: { code: 'facebook-operation-start-persistence-failed' },
+    };
+  }
+  return executeStartedOperationAsync(input, command, authorizationRef);
+};
+
+/*** Executes an operation that has a durable started record and completes it only after receipt persistence. */
+const executeStartedOperationAsync = async (
+  input: {
+    readonly transport: FacebookPagesTransport;
+    readonly operations: FacebookPagesOperationStore;
+  },
+  command: SocialActionCommand,
+  authorizationRef: string,
+): Promise<SocialProviderExecutionDecision> => {
+  const response = await performActionAsync(input.transport, command, authorizationRef).catch(
+    () => null,
+  );
+  if (response === null) {
+    return { state: 'ambiguous', diagnostic: { code: 'facebook-request-outcome-unknown' } };
+  }
+  if (!facebookPagesResponse.isSuccessful(response)) {
+    return facebookPagesOperations.saveRejectedAsync(
+      input.operations,
+      command,
+      authorizationRef,
+      response,
+      facebookPagesResponse.mapFailure,
+    );
+  }
+  const resourceId = facebookPagesResponse.getResourceId(response.body);
   if (!resourceId)
     return { state: 'ambiguous', diagnostic: { code: 'facebook-response-resource-id-missing' } };
-  const receipt = createReceipt(command, authorizationRef, resourceId);
-  await input.receipts.saveAsync(receipt);
-  return { state: 'completed', receipt };
+  const receipt = facebookPagesResponse.createReceipt(command, authorizationRef, resourceId);
+  try {
+    await input.operations.saveAsync({ state: 'completed', command, authorizationRef, receipt });
+    return { state: 'completed', receipt };
+  } catch {
+    return { state: 'ambiguous', diagnostic: { code: 'facebook-receipt-persistence-failed' } };
+  }
 };
 
 /*** Sends Graph requests for only the Page operations represented by the neutral Social action union. */
@@ -177,10 +232,12 @@ const publishAsync = async (
       transport.uploadMediaAsync({ ...item, target: command.target, authorizationRef }),
     ),
   );
-  if (uploaded.some((response) => !isSuccessful(response)))
-    return uploaded.find((response) => !isSuccessful(response)) ?? { status: 500 };
+  if (uploaded.some((response) => !facebookPagesResponse.isSuccessful(response)))
+    return (
+      uploaded.find((response) => !facebookPagesResponse.isSuccessful(response)) ?? { status: 500 }
+    );
   const uploadedIds = uploaded
-    .map((response) => getResourceId(response.body))
+    .map((response) => facebookPagesResponse.getResourceId(response.body))
     .filter((id): id is string => id !== null);
   if (uploadedIds.length !== media.length) return { status: 502 };
   const path =
@@ -224,7 +281,7 @@ const lookupPostAsync = async (
   });
   const body = asFacebookRecord(response.body);
   const from = asFacebookRecord(body?.from);
-  return isSuccessful(response) &&
+  return facebookPagesResponse.isSuccessful(response) &&
     typeof body?.id === 'string' &&
     from?.id === input.target.destinationId
     ? {
@@ -249,9 +306,9 @@ const getPages = (body: unknown, accountId: string): readonly FacebookPageDiscov
                 target: {
                   provider: FACEBOOK_PROVIDER,
                   accountId,
-                  accountType: PAGE_ACCOUNT_TYPE,
+                  accountType: 'page',
                   destinationId: page.id,
-                  destinationType: PAGE_DESTINATION_TYPE,
+                  destinationType: 'page',
                 },
                 name: page.name,
                 tasks,
@@ -262,72 +319,3 @@ const getPages = (body: unknown, accountId: string): readonly FacebookPageDiscov
       })
     : [];
 };
-
-/*** Produces a redacted exact-binding receipt after a confirmed Graph mutation. */
-const createReceipt = (
-  command: SocialActionCommand,
-  authorizationRef: string,
-  resourceId: string,
-): SocialReceipt => ({
-  receiptId: `facebook:${command.operationKey}:${resourceId}`,
-  operationKey: command.operationKey,
-  tenantId: command.tenantId,
-  actorId: command.actorId,
-  authorizationRef,
-  target: command.target,
-  resourceId,
-});
-
-/*** Maps Graph HTTP and OAuth failures into the neutral retry-safe execution vocabulary. */
-const mapFailure = (response: FacebookGraphResponse): SocialProviderExecutionDecision => {
-  const retryAfterSeconds = getRetryAfterSeconds(response.headers);
-  if (response.status === 401 || getGraphErrorCode(response.body) === 190)
-    return { state: 'expired', diagnostic: { code: 'facebook-token-expired' } };
-  if (response.status === 429 || [4, 17, 32, 613].includes(getGraphErrorCode(response.body) ?? -1))
-    return {
-      state: 'rate-limited',
-      diagnostic: {
-        code: 'facebook-rate-limited',
-        ...(retryAfterSeconds === undefined ? {} : { retryAfterSeconds }),
-      },
-    };
-  if (response.status === 403)
-    return { state: 'denied', diagnostic: { code: 'facebook-access-denied' } };
-  if (response.status === 501)
-    return { state: 'unsupported', diagnostic: { code: 'facebook-operation-unsupported' } };
-  return { state: 'provider-failed', diagnostic: { code: `facebook-http-${response.status}` } };
-};
-
-/*** Reads successful Graph mutation IDs without retaining any raw provider response. */
-const getResourceId = (body: unknown): string | null => {
-  const record = asFacebookRecord(body);
-  return typeof record?.id === 'string'
-    ? record.id
-    : typeof record?.post_id === 'string'
-      ? record.post_id
-      : null;
-};
-
-/*** Reads Graph's OAuth error code without exposing its message, trace, or token details. */
-const getGraphErrorCode = (body: unknown): number | undefined => {
-  const error = asFacebookRecord(asFacebookRecord(body)?.error);
-  return typeof error?.code === 'number' ? error.code : undefined;
-};
-
-/*** Converts a Retry-After response header into a bounded integer delay. */
-const getRetryAfterSeconds = (
-  headers: Readonly<Record<string, string>> | undefined,
-): number | undefined => {
-  const value = headers?.['retry-after'] ?? headers?.['Retry-After'];
-  const seconds = value === undefined ? Number.NaN : Number(value);
-  return Number.isInteger(seconds) && seconds >= 0 ? seconds : undefined;
-};
-
-/*** Identifies the only Facebook target shape this adapter may operate on. */
-const isFacebookPageTarget = (target: SocialTargetRef): boolean =>
-  target.provider === FACEBOOK_PROVIDER &&
-  target.accountType === PAGE_ACCOUNT_TYPE &&
-  target.destinationType === PAGE_DESTINATION_TYPE;
-
-/*** Identifies success without interpreting or surfacing Graph response payloads. */
-const isSuccessful = ({ status }: FacebookGraphResponse): boolean => status >= 200 && status < 300;
