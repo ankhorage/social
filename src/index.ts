@@ -6,6 +6,7 @@ export { retrieveSocialAnalyticsAsync } from './features/analytics/domain/retrie
 export { createFacebookPagesProvider } from './features/facebookPages/adapters/createFacebookPagesProvider.js';
 export { createInstagramProfessionalProvider } from './features/instagram/adapters/createInstagramProfessionalProvider.js';
 export { createLinkedinProviderAdapter } from './features/linkedin/adapters/createLinkedinProviderAdapter.js';
+export { createPinterestProvider } from './features/pinterest/adapters/createPinterestProvider.js';
 export type {
   FacebookGraphRequest,
   FacebookGraphResponse,
@@ -16,11 +17,13 @@ export type {
   FacebookPagesProvider,
   FacebookPagesTransport,
 } from './types/facebookPages.js';
-export { createPinterestProvider } from './features/pinterest/adapters/createPinterestProvider.js';
 export type {
   PinterestAccessTier,
   PinterestDestination,
   PinterestMediaResolverPort,
+  PinterestOperation,
+  PinterestOperationClaim,
+  PinterestOperationStore,
   PinterestProvider,
   PinterestProviderOptions,
   PinterestTransport,

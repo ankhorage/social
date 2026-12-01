@@ -1,4 +1,10 @@
-import type { SocialMediaRef, SocialProviderPort, SocialTargetRef } from './social.js';
+import type {
+  SocialActionCommand,
+  SocialMediaRef,
+  SocialProviderPort,
+  SocialReceipt,
+  SocialTargetRef,
+} from './social.js';
 import type {
   SocialAnalyticsAdapter,
   SocialAnalyticsQuery,
@@ -39,6 +45,39 @@ export interface PinterestMediaResolverPort {
   >;
 }
 
+/*** A durable Pinterest operation whose exact trusted identity prevents receipt cross-contamination. */
+export type PinterestOperation =
+  | {
+      readonly state: 'started';
+      readonly command: SocialActionCommand;
+      readonly authorizationRef: string;
+    }
+  | {
+      readonly state: 'rejected';
+      readonly command: SocialActionCommand;
+      readonly authorizationRef: string;
+    }
+  | {
+      readonly state: 'completed';
+      readonly command: SocialActionCommand;
+      readonly authorizationRef: string;
+      readonly receipt: SocialReceipt;
+    };
+
+/*** The result of atomically claiming an exact Pinterest operation identity. */
+export type PinterestOperationClaim =
+  | { readonly state: 'claimed' }
+  | { readonly state: 'existing'; readonly operation: PinterestOperation };
+
+/*** Persists exact Pinterest operation state before any write and receipt state after known outcomes. */
+export interface PinterestOperationStore {
+  readonly getAsync: (command: SocialActionCommand) => Promise<PinterestOperation | null>;
+  readonly claimAsync: (
+    operation: Extract<PinterestOperation, { readonly state: 'started' }>,
+  ) => Promise<PinterestOperationClaim>;
+  readonly saveAsync: (operation: PinterestOperation) => Promise<void>;
+}
+
 /*** Pinterest access tiers with deliberately conservative public-publication semantics. */
 export type PinterestAccessTier = 'trial' | 'standard' | 'unknown';
 
@@ -53,6 +92,7 @@ export interface PinterestDestination {
 export interface PinterestProviderOptions {
   readonly transport: PinterestTransport;
   readonly mediaResolver: PinterestMediaResolverPort;
+  readonly operations: PinterestOperationStore;
   readonly accessTier: PinterestAccessTier;
   readonly now: () => string;
 }

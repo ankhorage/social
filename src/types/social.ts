@@ -19,7 +19,6 @@ export interface SocialMediaRef {
 export type SocialAction =
   | {
       readonly kind: 'publish';
-      readonly title?: string;
       readonly text?: string;
       readonly media?: readonly SocialMediaRef[];
       readonly link?: string;

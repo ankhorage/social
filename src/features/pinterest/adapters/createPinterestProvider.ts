@@ -8,15 +8,17 @@ import type {
   SocialActionCommand,
   SocialProviderCapability,
   SocialProviderExecutionDecision,
-  SocialReceipt,
   SocialReconciliationDecision,
   SocialTargetRef,
 } from '../../../types/social.js';
+import { isEligiblePinterestDestinationAsync } from './isEligiblePinterestDestinationAsync.js';
 import {
   getPinterestAnalyticsCapabilitiesAsync,
   retrievePinterestAnalyticsAsync,
   unavailablePinterestAnalyticsAsync,
 } from './pinterestAnalytics.js';
+import { pinterestOperations } from './pinterestOperations.js';
+import { pinterestResponse } from './pinterestResponse.js';
 
 /*** Creates a Pinterest API v5 adapter without implementing OAuth, durable storage, or media upload. */
 export const createPinterestProvider = (options: PinterestProviderOptions): PinterestProvider => ({
@@ -90,26 +92,13 @@ const discoverDestinationsAsync = async (
   return [...boardDestinations, ...sectionDestinations.flat()];
 };
 
-/*** Reconciles only a provider-visible operation key; unknown writes remain explicitly ambiguous. */
+/*** Reconciles only durable exact operation state; Pinterest Pins never prove receipt ownership. */
 const reconcileAsync = async (
   command: SocialActionCommand,
   authorizationRef: string,
   options: PinterestProviderOptions,
-): Promise<SocialReconciliationDecision> => {
-  const response = await options.transport.requestAsync({
-    method: 'GET',
-    path: '/v5/pins',
-    authorizationRef,
-    query: { board_id: getBoardId(command.target), 'metadata.operation_key': command.operationKey },
-  });
-  if (response.status === 429) return { state: 'ambiguous', diagnostic: rateLimit(response) };
-  if (!isSuccess(response))
-    return { state: 'ambiguous', diagnostic: { code: 'pinterest-reconciliation-unavailable' } };
-  const [pin] = getData(response.body);
-  return pin === undefined
-    ? { state: 'absent' }
-    : { state: 'found', receipt: receipt(command, authorizationRef, pin, options.accessTier) };
-};
+): Promise<SocialReconciliationDecision> =>
+  pinterestOperations.reconcileAsync(options.operations, command, authorizationRef);
 
 /*** Creates a new Pin or saves an existing Pin after validating exact Board and Section visibility. */
 const executeAsync = async (
@@ -118,32 +107,101 @@ const executeAsync = async (
   options: PinterestProviderOptions,
 ): Promise<SocialProviderExecutionDecision> => {
   if (!isPinterestTarget(command.target)) return unsupported('pinterest-target-invalid');
-  const board = await options.transport.requestAsync({
-    method: 'GET',
-    path: `/v5/boards/${getBoardId(command.target)}`,
-    authorizationRef,
-  });
-  if (!isSuccess(board) || !isPublicBoard(board.body) || options.accessTier !== 'standard')
+  if (options.accessTier !== 'standard')
     return unsupported(
       options.accessTier === 'trial'
         ? 'pinterest-trial-private-publication'
         : 'pinterest-board-ineligible',
     );
+  const eligibleDestination = await isEligiblePinterestDestinationAsync(
+    command.target,
+    authorizationRef,
+    options,
+  );
+  if (!eligibleDestination) return unsupported('pinterest-board-ineligible');
   const request = await createRequestAsync(command, authorizationRef, options);
   if ('decision' in request && request.decision !== undefined) return request.decision;
-  const response = await options.transport.requestAsync(request.request);
-  return response.status === 429
-    ? { state: 'rate-limited', diagnostic: rateLimit(response) }
-    : response.status === 401
-      ? { state: 'expired', diagnostic: { code: 'pinterest-authorization-expired' } }
-      : response.status >= 500
-        ? { state: 'ambiguous', diagnostic: { code: 'pinterest-write-ambiguous' } }
-        : isSuccess(response)
-          ? {
-              state: 'completed',
-              receipt: receipt(command, authorizationRef, response.body, options.accessTier),
-            }
-          : { state: 'provider-failed', diagnostic: { code: 'pinterest-write-rejected' } };
+  return executeWithOperationAsync(command, authorizationRef, request.request, options);
+};
+
+/*** Claims a durable operation atomically before the one Pinterest mutation it can authorize. */
+const executeWithOperationAsync = async (
+  command: SocialActionCommand,
+  authorizationRef: string,
+  request: {
+    readonly method: 'POST';
+    readonly path: string;
+    readonly authorizationRef: string;
+    readonly body: unknown;
+  },
+  options: PinterestProviderOptions,
+): Promise<SocialProviderExecutionDecision> => {
+  const claim = await options.operations
+    .claimAsync({ state: 'started', command, authorizationRef })
+    .catch(() => null);
+  if (claim === null)
+    return {
+      state: 'ambiguous',
+      diagnostic: { code: 'pinterest-operation-start-persistence-failed' },
+    };
+  if (claim.state === 'existing') {
+    const reconciliation = await reconcileAsync(command, authorizationRef, options);
+    return reconciliation.state === 'found'
+      ? { state: 'completed', receipt: reconciliation.receipt }
+      : {
+          state: 'ambiguous',
+          ...(reconciliation.state === 'ambiguous' && reconciliation.diagnostic !== undefined
+            ? { diagnostic: reconciliation.diagnostic }
+            : {}),
+        };
+  }
+  return executeStartedOperationAsync(command, authorizationRef, request, options);
+};
+
+/*** Performs a claimed mutation and persists its authoritative receipt before reporting completion. */
+const executeStartedOperationAsync = async (
+  command: SocialActionCommand,
+  authorizationRef: string,
+  request: {
+    readonly method: 'POST';
+    readonly path: string;
+    readonly authorizationRef: string;
+    readonly body: unknown;
+  },
+  options: PinterestProviderOptions,
+): Promise<SocialProviderExecutionDecision> => {
+  const response = await options.transport.requestAsync(request).catch(() => null);
+  if (response === null)
+    return { state: 'ambiguous', diagnostic: { code: 'pinterest-request-outcome-unknown' } };
+  if (!isSuccess(response)) {
+    return pinterestOperations.saveRejectedAsync(
+      options.operations,
+      command,
+      authorizationRef,
+      response.status,
+      pinterestResponse.failure(response),
+    );
+  }
+  const resourceId = text(record(response.body).id);
+  if (resourceId.length === 0)
+    return { state: 'ambiguous', diagnostic: { code: 'pinterest-response-resource-id-missing' } };
+  const completed = pinterestResponse.createReceipt(
+    command,
+    authorizationRef,
+    response.body,
+    options.accessTier,
+  );
+  try {
+    await options.operations.saveAsync({
+      state: 'completed',
+      command,
+      authorizationRef,
+      receipt: completed,
+    });
+    return { state: 'completed', receipt: completed };
+  } catch {
+    return { state: 'ambiguous', diagnostic: { code: 'pinterest-receipt-persistence-failed' } };
+  }
 };
 
 /*** Maps opaque preflighted media into the exact Pinterest v5 create-Pin payload. */
@@ -175,7 +233,6 @@ const createRequestAsync = async (
       authorizationRef,
       body: {
         ...destinationBody(command.target),
-        title: command.action.title,
         description: command.action.text,
         link: command.action.link,
         media_source:
@@ -186,7 +243,6 @@ const createRequestAsync = async (
                 media_id: media.mediaId,
                 cover_image_url: media.coverImageUrl,
               },
-        metadata: { operation_key: command.operationKey },
       },
     },
   };
@@ -235,36 +291,12 @@ const toSectionDestination = (
     destinationType: 'board-section',
   },
 });
-const receipt = (
-  command: SocialActionCommand,
-  authorizationRef: string,
-  pin: unknown,
-  accessTier: PinterestProviderOptions['accessTier'],
-): SocialReceipt => ({
-  receiptId: text(record(pin).id),
-  operationKey: command.operationKey,
-  tenantId: command.tenantId,
-  actorId: command.actorId,
-  authorizationRef,
-  target: command.target,
-  resourceId: text(record(pin).id),
-  ...(accessTier === 'standard' && text(record(pin).link).length > 0
-    ? { resourceUrl: text(record(pin).link) }
-    : {}),
-});
 const unsupported = (code: string): SocialProviderExecutionDecision => ({
   state: 'unsupported',
   diagnostic: { code },
 });
-const rateLimit = (response: PinterestTransportResponse) => ({
-  code: 'pinterest-rate-limited',
-  ...(response.retryAfterSeconds === undefined
-    ? {}
-    : { retryAfterSeconds: response.retryAfterSeconds }),
-});
 const isSuccess = (response: PinterestTransportResponse): boolean =>
   response.status >= 200 && response.status < 300;
-const isPublicBoard = (body: unknown): boolean => visibility(record(body).privacy) === 'public';
 const visibility = (value: unknown): PinterestDestination['visibility'] =>
   value === 'public' || value === 'protected' || value === 'secret' ? value : 'unknown';
 const getData = (body: unknown): readonly Record<string, unknown>[] => {

@@ -145,14 +145,10 @@ const isValidSocialAction = (action: SocialAction): boolean => {
 const isValidPublishAction = (
   action: Extract<SocialAction, { readonly kind: 'publish' }>,
 ): boolean =>
-  (action.title === undefined || hasText(action.title)) &&
   (action.text === undefined || hasText(action.text)) &&
   (action.link === undefined || isHttpsUrl(action.link)) &&
   (action.media?.every(isValidMediaRef) ?? true) &&
-  (action.title !== undefined ||
-    action.text !== undefined ||
-    action.link !== undefined ||
-    (action.media?.length ?? 0) > 0);
+  (action.text !== undefined || action.link !== undefined || (action.media?.length ?? 0) > 0);
 
 /*** Reject malformed media metadata before the outer media boundary resolves its opaque ID. */
 const isValidMediaRef = (media: SocialMediaRef): boolean =>
@@ -235,7 +231,7 @@ const getContentTypes = (action: SocialAction): readonly SocialContentType[] => 
 /*** Obtain the text subject to a provider character limit. */
 const getText = (action: SocialAction): string =>
   action.kind === 'publish'
-    ? `${action.title ?? ''}${action.text ?? ''}`
+    ? (action.text ?? '')
     : action.kind === 'repost'
       ? (action.text ?? '')
       : action.kind === 'react'
