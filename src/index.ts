@@ -18,19 +18,6 @@ export type {
   FacebookPagesTransport,
 } from './types/facebookPages.js';
 export type {
-  PinterestAccessTier,
-  PinterestDestination,
-  PinterestMediaResolverPort,
-  PinterestOperation,
-  PinterestOperationClaim,
-  PinterestOperationStore,
-  PinterestProvider,
-  PinterestProviderOptions,
-  PinterestTransport,
-  PinterestTransportRequest,
-  PinterestTransportResponse,
-} from './types/pinterest.js';
-export type {
   InstagramProfessionalAccount,
   InstagramProfessionalAccountPort,
   InstagramProfessionalAuthorizationMode,
@@ -57,6 +44,19 @@ export type {
   LinkedinTransportRequest,
   LinkedinTransportResponse,
 } from './types/linkedin.js';
+export type {
+  PinterestAccessTier,
+  PinterestDestination,
+  PinterestMediaResolverPort,
+  PinterestOperation,
+  PinterestOperationClaim,
+  PinterestOperationStore,
+  PinterestProvider,
+  PinterestProviderOptions,
+  PinterestTransport,
+  PinterestTransportRequest,
+  PinterestTransportResponse,
+} from './types/pinterest.js';
 export type {
   SocialAction,
   SocialActionCapability,
