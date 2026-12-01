@@ -15,6 +15,18 @@ export type {
   FacebookPagesProvider,
   FacebookPagesTransport,
 } from './types/facebookPages.js';
+export { createLinkedinProviderAdapter } from './features/linkedin/adapters/createLinkedinProviderAdapter.js';
+export type {
+  LinkedinAccess,
+  LinkedinAuthenticatedTransport,
+  LinkedinIdentity,
+  LinkedinMediaSource,
+  LinkedinProviderAdapter,
+  LinkedinProviderAdapterOptions,
+  LinkedinReceiptStore,
+  LinkedinTransportRequest,
+  LinkedinTransportResponse,
+} from './types/linkedin.js';
 export type {
   InstagramProfessionalAccount,
   InstagramProfessionalAccountPort,
