@@ -1,5 +1,15 @@
 # @ankhorage/social
 
+## 0.6.0
+
+### Minor Changes
+
+- eb03e4a: Add the LinkedIn Posts provider adapter with versioned transport, organization role checks, media upload handling, bound receipts, and explicit access restrictions.
+
+### Patch Changes
+
+- 6f48cc6: Synchronize the release toolchain with the corrected published dependencies.
+
 ## 0.5.0
 
 ### Minor Changes

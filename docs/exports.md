@@ -43,6 +43,20 @@ Create an Instagram Professional adapter using only trusted host-owned authoriza
   - options: `InstagramProfessionalProviderOptions`
   - returns: `InstagramProfessionalProvider`
 
+## createLinkedinProviderAdapter
+
+Kind: `value`
+Module: `src/features/linkedin/adapters/createLinkedinProviderAdapter.ts`
+Source: `src/features/linkedin/adapters/createLinkedinProviderAdapter.ts:17:14`
+
+Creates a versioned LinkedIn adapter with host-owned authentication and durable operations.
+
+### Signatures
+
+- `(options: LinkedinProviderAdapterOptions) => LinkedinProviderAdapter`
+  - options: `LinkedinProviderAdapterOptions`
+  - returns: `LinkedinProviderAdapter`
+
 ## executeSocialActionAsync
 
 Kind: `value`
@@ -400,6 +414,142 @@ An injected authenticated transport; it owns credentials, base hosts, and networ
 | Name         | Kind     | Type                                                                                | Required | Description |
 | ------------ | -------- | ----------------------------------------------------------------------------------- | -------- | ----------- |
 | requestAsync | property | `(request: InstagramProfessionalRequest) => Promise<InstagramProfessionalResponse>` | yes      |             |
+
+## LinkedinAccess
+
+Kind: `type`
+Module: `src/types/linkedin.ts`
+Source: `src/types/linkedin.ts:62:1`
+
+Approved LinkedIn product access known by the host at execution time.
+
+### Members
+
+| Name                 | Kind     | Type                           | Required | Description |
+| -------------------- | -------- | ------------------------------ | -------- | ----------- |
+| analytics            | property | `boolean`                      | yes      |             |
+| commentsAndReactions | property | `boolean`                      | yes      |             |
+| communityManagement  | property | `"confirmed" \| "unconfirmed"` | yes      |             |
+
+## LinkedinAuthenticatedTransport
+
+Kind: `type`
+Module: `src/types/linkedin.ts`
+Source: `src/types/linkedin.ts:5:1`
+
+A transport authenticated by the host; it never accepts or exposes OAuth tokens.
+
+### Members
+
+| Name         | Kind     | Type                                                                        | Required | Description |
+| ------------ | -------- | --------------------------------------------------------------------------- | -------- | ----------- |
+| requestAsync | property | `(request: LinkedinTransportRequest) => Promise<LinkedinTransportResponse>` | yes      |             |
+
+## LinkedinIdentity
+
+Kind: `unknown`
+Module: `src/types/linkedin.ts`
+Source: `src/types/linkedin.ts:69:1`
+
+A LinkedIn account identity whose authenticated authorization is injected by the host transport.
+
+## LinkedinMediaSource
+
+Kind: `type`
+Module: `src/types/linkedin.ts`
+Source: `src/types/linkedin.ts:25:1`
+
+The media boundary supplies bytes only after it has validated the opaque Social media reference.
+
+### Members
+
+| Name      | Kind     | Type                                                                                    | Required | Description |
+| --------- | -------- | --------------------------------------------------------------------------------------- | -------- | ----------- |
+| loadAsync | property | `(mediaId: string) => Promise<{ readonly owner: string; readonly bytes: Uint8Array; }>` | yes      |             |
+
+## LinkedinOperation
+
+Kind: `unknown`
+Module: `src/types/linkedin.ts`
+Source: `src/types/linkedin.ts:32:1`
+
+A durable LinkedIn operation whose exact trusted binding prevents duplicate provider effects.
+
+## LinkedinOperationStore
+
+Kind: `type`
+Module: `src/types/linkedin.ts`
+Source: `src/types/linkedin.ts:51:1`
+
+Atomically claims and persists exact LinkedIn operation state before any external effect.
+
+### Members
+
+| Name       | Kind     | Type                                                                                                                                                                                  | Required | Description |
+| ---------- | -------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------- | ----------- |
+| claimAsync | property | `(operation: Extract<LinkedinOperation, { readonly state: "started"; }>) => Promise<{ readonly state: "claimed"; } \| { readonly state: "existing"; operation: LinkedinOperation; }>` | yes      |             |
+| getAsync   | property | `(command: SocialActionCommand) => Promise<LinkedinOperation \| null>`                                                                                                                | yes      |             |
+| saveAsync  | property | `(operation: LinkedinOperation) => Promise<void>`                                                                                                                                     | yes      |             |
+
+## LinkedinProviderAdapter
+
+Kind: `unknown`
+Module: `src/types/linkedin.ts`
+Source: `src/types/linkedin.ts:88:1`
+
+A provider adapter that also exposes explicit unavailable outcomes for LinkedIn analytics reads.
+
+## LinkedinProviderAdapterOptions
+
+Kind: `type`
+Module: `src/types/linkedin.ts`
+Source: `src/types/linkedin.ts:78:1`
+
+Construction input for the LinkedIn Posts, media, engagement, and restricted-read adapter.
+
+### Members
+
+| Name        | Kind     | Type                             | Required | Description |
+| ----------- | -------- | -------------------------------- | -------- | ----------- |
+| access      | property | `LinkedinAccess`                 | yes      |             |
+| apiVersion  | property | `string`                         | yes      |             |
+| identity    | property | `LinkedinIdentity`               | yes      |             |
+| mediaSource | property | `LinkedinMediaSource`            | yes      |             |
+| operations  | property | `LinkedinOperationStore`         | yes      |             |
+| transport   | property | `LinkedinAuthenticatedTransport` | yes      |             |
+
+## LinkedinTransportRequest
+
+Kind: `type`
+Module: `src/types/linkedin.ts`
+Source: `src/types/linkedin.ts:10:1`
+
+One versioned REST or upload request issued through the authenticated host transport.
+
+### Members
+
+| Name    | Kind     | Type                               | Required | Description |
+| ------- | -------- | ---------------------------------- | -------- | ----------- |
+| body    | property | `unknown`                          | no       |             |
+| headers | property | `Readonly<Record<string, string>>` | yes      |             |
+| method  | property | `"GET" \| "POST" \| "PUT"`         | yes      |             |
+| url     | property | `string`                           | yes      |             |
+
+## LinkedinTransportResponse
+
+Kind: `type`
+Module: `src/types/linkedin.ts`
+Source: `src/types/linkedin.ts:18:1`
+
+The redacted portion of a LinkedIn REST response needed by this adapter.
+
+### Members
+
+| Name    | Kind     | Type                                            | Required | Description |
+| ------- | -------- | ----------------------------------------------- | -------- | ----------- |
+| body    | property | `unknown`                                       | no       |             |
+| headers | property | `Readonly<Record<string, string \| undefined>>` | yes      |             |
+| status  | property | `number`                                        | yes      |             |
 
 ## retrieveSocialAnalyticsAsync
 

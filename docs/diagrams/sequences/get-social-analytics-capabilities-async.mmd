@@ -13,6 +13,8 @@ sequenceDiagram
   participant_analyticsTarget-->>participant_getCapabilitiesAsync: return
   participant_getCapabilitiesAsync->>participant_getAccountAsync: options.account.getAccountAsync()
   participant_getAccountAsync-->>participant_getCapabilitiesAsync: return
+  participant_getCapabilitiesAsync->>participant_getCapabilitiesAsync: linkedinAnalytics.getCapabilitiesAsync()
+  participant_getCapabilitiesAsync-->>participant_getCapabilitiesAsync: return
   participant_getCapabilitiesAsync-->>participant_getCapabilitiesAsync: return
   participant_getCapabilitiesAsync-->>participant_getSocialAnalyticsCapabilitiesAsync: return
   participant_getSocialAnalyticsCapabilitiesAsync->>participant_assertEveryRequestedMetricHasCapability: assertEveryRequestedMetricHasCapability()

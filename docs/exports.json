@@ -112,6 +112,40 @@
     "structuredRows": []
   },
   {
+    "name": "createLinkedinProviderAdapter",
+    "title": null,
+    "description": "Creates a versioned LinkedIn adapter with host-owned authentication and durable operations.",
+    "isReadme": false,
+    "see": [],
+    "security": [],
+    "kind": "value",
+    "modulePath": "src/features/linkedin/adapters/createLinkedinProviderAdapter.ts",
+    "sourceLocation": {
+      "filePath": "src/features/linkedin/adapters/createLinkedinProviderAdapter.ts",
+      "line": 17,
+      "column": 14
+    },
+    "exportPaths": ["src/index.ts"],
+    "relatedSymbols": ["LinkedinProviderAdapter", "LinkedinProviderAdapterOptions"],
+    "signatures": [
+      {
+        "label": "(options: LinkedinProviderAdapterOptions) => LinkedinProviderAdapter",
+        "parameters": [
+          {
+            "name": "options",
+            "type": "LinkedinProviderAdapterOptions",
+            "required": true,
+            "description": null
+          }
+        ],
+        "returnType": "LinkedinProviderAdapter",
+        "returnDescription": null
+      }
+    ],
+    "members": [],
+    "structuredRows": []
+  },
+  {
     "name": "executeSocialActionAsync",
     "title": null,
     "description": "Preflight, authorize, reconcile, and execute one provider-neutral social effect.",
@@ -1140,6 +1174,366 @@
         "name": "requestAsync",
         "kind": "property",
         "type": "(request: InstagramProfessionalRequest) => Promise<InstagramProfessionalResponse>",
+        "required": true,
+        "description": null
+      }
+    ],
+    "structuredRows": []
+  },
+  {
+    "name": "LinkedinAccess",
+    "title": null,
+    "description": "Approved LinkedIn product access known by the host at execution time.",
+    "isReadme": false,
+    "see": [],
+    "security": [],
+    "kind": "type",
+    "modulePath": "src/types/linkedin.ts",
+    "sourceLocation": {
+      "filePath": "src/types/linkedin.ts",
+      "line": 62,
+      "column": 1
+    },
+    "exportPaths": ["src/index.ts"],
+    "relatedSymbols": [],
+    "signatures": [],
+    "members": [
+      {
+        "name": "analytics",
+        "kind": "property",
+        "type": "boolean",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "commentsAndReactions",
+        "kind": "property",
+        "type": "boolean",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "communityManagement",
+        "kind": "property",
+        "type": "\"confirmed\" | \"unconfirmed\"",
+        "required": true,
+        "description": null
+      }
+    ],
+    "structuredRows": []
+  },
+  {
+    "name": "LinkedinAuthenticatedTransport",
+    "title": null,
+    "description": "A transport authenticated by the host; it never accepts or exposes OAuth tokens.",
+    "isReadme": false,
+    "see": [],
+    "security": [],
+    "kind": "type",
+    "modulePath": "src/types/linkedin.ts",
+    "sourceLocation": {
+      "filePath": "src/types/linkedin.ts",
+      "line": 5,
+      "column": 1
+    },
+    "exportPaths": ["src/index.ts"],
+    "relatedSymbols": ["LinkedinTransportRequest", "LinkedinTransportResponse"],
+    "signatures": [],
+    "members": [
+      {
+        "name": "requestAsync",
+        "kind": "property",
+        "type": "(request: LinkedinTransportRequest) => Promise<LinkedinTransportResponse>",
+        "required": true,
+        "description": null
+      }
+    ],
+    "structuredRows": []
+  },
+  {
+    "name": "LinkedinIdentity",
+    "title": null,
+    "description": "A LinkedIn account identity whose authenticated authorization is injected by the host transport.",
+    "isReadme": false,
+    "see": [],
+    "security": [],
+    "kind": "unknown",
+    "modulePath": "src/types/linkedin.ts",
+    "sourceLocation": {
+      "filePath": "src/types/linkedin.ts",
+      "line": 69,
+      "column": 1
+    },
+    "exportPaths": ["src/index.ts"],
+    "relatedSymbols": [],
+    "signatures": [],
+    "members": [],
+    "structuredRows": []
+  },
+  {
+    "name": "LinkedinMediaSource",
+    "title": null,
+    "description": "The media boundary supplies bytes only after it has validated the opaque Social media reference.",
+    "isReadme": false,
+    "see": [],
+    "security": [],
+    "kind": "type",
+    "modulePath": "src/types/linkedin.ts",
+    "sourceLocation": {
+      "filePath": "src/types/linkedin.ts",
+      "line": 25,
+      "column": 1
+    },
+    "exportPaths": ["src/index.ts"],
+    "relatedSymbols": [],
+    "signatures": [],
+    "members": [
+      {
+        "name": "loadAsync",
+        "kind": "property",
+        "type": "(mediaId: string) => Promise<{ readonly owner: string; readonly bytes: Uint8Array; }>",
+        "required": true,
+        "description": null
+      }
+    ],
+    "structuredRows": []
+  },
+  {
+    "name": "LinkedinOperation",
+    "title": null,
+    "description": "A durable LinkedIn operation whose exact trusted binding prevents duplicate provider effects.",
+    "isReadme": false,
+    "see": [],
+    "security": [],
+    "kind": "unknown",
+    "modulePath": "src/types/linkedin.ts",
+    "sourceLocation": {
+      "filePath": "src/types/linkedin.ts",
+      "line": 32,
+      "column": 1
+    },
+    "exportPaths": ["src/index.ts"],
+    "relatedSymbols": [],
+    "signatures": [],
+    "members": [],
+    "structuredRows": []
+  },
+  {
+    "name": "LinkedinOperationStore",
+    "title": null,
+    "description": "Atomically claims and persists exact LinkedIn operation state before any external effect.",
+    "isReadme": false,
+    "see": [],
+    "security": [],
+    "kind": "type",
+    "modulePath": "src/types/linkedin.ts",
+    "sourceLocation": {
+      "filePath": "src/types/linkedin.ts",
+      "line": 51,
+      "column": 1
+    },
+    "exportPaths": ["src/index.ts"],
+    "relatedSymbols": ["LinkedinOperation", "SocialActionCommand"],
+    "signatures": [],
+    "members": [
+      {
+        "name": "claimAsync",
+        "kind": "property",
+        "type": "(operation: Extract<LinkedinOperation, { readonly state: \"started\"; }>) => Promise<{ readonly state: \"claimed\"; } | { readonly state: \"existing\"; operation: LinkedinOperation; }>",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "getAsync",
+        "kind": "property",
+        "type": "(command: SocialActionCommand) => Promise<LinkedinOperation | null>",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "saveAsync",
+        "kind": "property",
+        "type": "(operation: LinkedinOperation) => Promise<void>",
+        "required": true,
+        "description": null
+      }
+    ],
+    "structuredRows": []
+  },
+  {
+    "name": "LinkedinProviderAdapter",
+    "title": null,
+    "description": "A provider adapter that also exposes explicit unavailable outcomes for LinkedIn analytics reads.",
+    "isReadme": false,
+    "see": [],
+    "security": [],
+    "kind": "unknown",
+    "modulePath": "src/types/linkedin.ts",
+    "sourceLocation": {
+      "filePath": "src/types/linkedin.ts",
+      "line": 88,
+      "column": 1
+    },
+    "exportPaths": ["src/index.ts"],
+    "relatedSymbols": [],
+    "signatures": [],
+    "members": [],
+    "structuredRows": []
+  },
+  {
+    "name": "LinkedinProviderAdapterOptions",
+    "title": null,
+    "description": "Construction input for the LinkedIn Posts, media, engagement, and restricted-read adapter.",
+    "isReadme": false,
+    "see": [],
+    "security": [],
+    "kind": "type",
+    "modulePath": "src/types/linkedin.ts",
+    "sourceLocation": {
+      "filePath": "src/types/linkedin.ts",
+      "line": 78,
+      "column": 1
+    },
+    "exportPaths": ["src/index.ts"],
+    "relatedSymbols": [
+      "LinkedinAccess",
+      "LinkedinAuthenticatedTransport",
+      "LinkedinIdentity",
+      "LinkedinMediaSource",
+      "LinkedinOperationStore"
+    ],
+    "signatures": [],
+    "members": [
+      {
+        "name": "access",
+        "kind": "property",
+        "type": "LinkedinAccess",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "apiVersion",
+        "kind": "property",
+        "type": "string",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "identity",
+        "kind": "property",
+        "type": "LinkedinIdentity",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "mediaSource",
+        "kind": "property",
+        "type": "LinkedinMediaSource",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "operations",
+        "kind": "property",
+        "type": "LinkedinOperationStore",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "transport",
+        "kind": "property",
+        "type": "LinkedinAuthenticatedTransport",
+        "required": true,
+        "description": null
+      }
+    ],
+    "structuredRows": []
+  },
+  {
+    "name": "LinkedinTransportRequest",
+    "title": null,
+    "description": "One versioned REST or upload request issued through the authenticated host transport.",
+    "isReadme": false,
+    "see": [],
+    "security": [],
+    "kind": "type",
+    "modulePath": "src/types/linkedin.ts",
+    "sourceLocation": {
+      "filePath": "src/types/linkedin.ts",
+      "line": 10,
+      "column": 1
+    },
+    "exportPaths": ["src/index.ts"],
+    "relatedSymbols": [],
+    "signatures": [],
+    "members": [
+      {
+        "name": "body",
+        "kind": "property",
+        "type": "unknown",
+        "required": false,
+        "description": null
+      },
+      {
+        "name": "headers",
+        "kind": "property",
+        "type": "Readonly<Record<string, string>>",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "method",
+        "kind": "property",
+        "type": "\"GET\" | \"POST\" | \"PUT\"",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "url",
+        "kind": "property",
+        "type": "string",
+        "required": true,
+        "description": null
+      }
+    ],
+    "structuredRows": []
+  },
+  {
+    "name": "LinkedinTransportResponse",
+    "title": null,
+    "description": "The redacted portion of a LinkedIn REST response needed by this adapter.",
+    "isReadme": false,
+    "see": [],
+    "security": [],
+    "kind": "type",
+    "modulePath": "src/types/linkedin.ts",
+    "sourceLocation": {
+      "filePath": "src/types/linkedin.ts",
+      "line": 18,
+      "column": 1
+    },
+    "exportPaths": ["src/index.ts"],
+    "relatedSymbols": [],
+    "signatures": [],
+    "members": [
+      {
+        "name": "body",
+        "kind": "property",
+        "type": "unknown",
+        "required": false,
+        "description": null
+      },
+      {
+        "name": "headers",
+        "kind": "property",
+        "type": "Readonly<Record<string, string | undefined>>",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "status",
+        "kind": "property",
+        "type": "number",
         "required": true,
         "description": null
       }

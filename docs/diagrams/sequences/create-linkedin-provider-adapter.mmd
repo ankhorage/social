@@ -1,0 +1,5 @@
+sequenceDiagram
+  participant participant_assertApiVersion as assertApiVersion
+  participant participant_createLinkedinProviderAdapter as createLinkedinProviderAdapter
+  participant_createLinkedinProviderAdapter->>participant_assertApiVersion: assertApiVersion()
+  participant_assertApiVersion-->>participant_createLinkedinProviderAdapter: return

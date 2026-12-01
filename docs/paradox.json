@@ -18,7 +18,7 @@
     {
       "id": "npm",
       "label": "npm",
-      "value": "v0.5.0",
+      "value": "v0.6.0",
       "color": "cb3837"
     },
     {
@@ -231,6 +231,59 @@
       "exports": ["instagramProfessionalResponse"]
     },
     {
+      "path": "src/features/linkedin/adapters/createLinkedinProviderAdapter.test.ts",
+      "isEntrypoint": false,
+      "dependencies": ["src/index.ts"],
+      "exports": []
+    },
+    {
+      "path": "src/features/linkedin/adapters/createLinkedinProviderAdapter.ts",
+      "isEntrypoint": false,
+      "dependencies": [
+        "src/features/linkedin/adapters/linkedinActions.ts",
+        "src/features/linkedin/adapters/linkedinAnalytics.ts",
+        "src/features/linkedin/adapters/linkedinCapabilities.ts",
+        "src/features/linkedin/adapters/linkedinOperations.ts",
+        "src/types/linkedin.ts",
+        "src/types/social.ts"
+      ],
+      "exports": ["createLinkedinProviderAdapter"]
+    },
+    {
+      "path": "src/features/linkedin/adapters/linkedinActions.ts",
+      "isEntrypoint": false,
+      "dependencies": [
+        "src/features/linkedin/adapters/linkedinResponse.ts",
+        "src/types/linkedin.ts",
+        "src/types/social.ts"
+      ],
+      "exports": ["linkedinActions"]
+    },
+    {
+      "path": "src/features/linkedin/adapters/linkedinAnalytics.ts",
+      "isEntrypoint": false,
+      "dependencies": ["src/types/linkedin.ts", "src/types/socialAnalytics.ts"],
+      "exports": ["linkedinAnalytics"]
+    },
+    {
+      "path": "src/features/linkedin/adapters/linkedinCapabilities.ts",
+      "isEntrypoint": false,
+      "dependencies": ["src/types/linkedin.ts", "src/types/social.ts"],
+      "exports": ["linkedinCapabilities"]
+    },
+    {
+      "path": "src/features/linkedin/adapters/linkedinOperations.ts",
+      "isEntrypoint": false,
+      "dependencies": ["src/types/linkedin.ts", "src/types/social.ts"],
+      "exports": ["linkedinOperations"]
+    },
+    {
+      "path": "src/features/linkedin/adapters/linkedinResponse.ts",
+      "isEntrypoint": false,
+      "dependencies": ["src/types/linkedin.ts", "src/types/social.ts"],
+      "exports": ["linkedinResponse"]
+    },
+    {
       "path": "src/index.ts",
       "isEntrypoint": true,
       "dependencies": [],
@@ -238,6 +291,7 @@
         "areSocialAnalyticsObservationsComparable",
         "createFacebookPagesProvider",
         "createInstagramProfessionalProvider",
+        "createLinkedinProviderAdapter",
         "executeSocialActionAsync",
         "FacebookGraphRequest",
         "FacebookGraphResponse",
@@ -261,6 +315,16 @@
         "InstagramProfessionalRequest",
         "InstagramProfessionalResponse",
         "InstagramProfessionalTransport",
+        "LinkedinAccess",
+        "LinkedinAuthenticatedTransport",
+        "LinkedinIdentity",
+        "LinkedinMediaSource",
+        "LinkedinOperation",
+        "LinkedinOperationStore",
+        "LinkedinProviderAdapter",
+        "LinkedinProviderAdapterOptions",
+        "LinkedinTransportRequest",
+        "LinkedinTransportResponse",
         "retrieveSocialAnalyticsAsync",
         "SocialAction",
         "SocialActionCapability",
@@ -327,6 +391,23 @@
         "InstagramProfessionalRequest",
         "InstagramProfessionalResponse",
         "InstagramProfessionalTransport"
+      ]
+    },
+    {
+      "path": "src/types/linkedin.ts",
+      "isEntrypoint": false,
+      "dependencies": ["src/types/social.ts", "src/types/socialAnalytics.ts"],
+      "exports": [
+        "LinkedinAccess",
+        "LinkedinAuthenticatedTransport",
+        "LinkedinIdentity",
+        "LinkedinMediaSource",
+        "LinkedinOperation",
+        "LinkedinOperationStore",
+        "LinkedinProviderAdapter",
+        "LinkedinProviderAdapterOptions",
+        "LinkedinTransportRequest",
+        "LinkedinTransportResponse"
       ]
     },
     {
@@ -481,6 +562,40 @@
             }
           ],
           "returnType": "InstagramProfessionalProvider",
+          "returnDescription": null
+        }
+      ],
+      "members": [],
+      "structuredRows": []
+    },
+    {
+      "name": "createLinkedinProviderAdapter",
+      "title": null,
+      "description": "Creates a versioned LinkedIn adapter with host-owned authentication and durable operations.",
+      "isReadme": false,
+      "see": [],
+      "security": [],
+      "kind": "value",
+      "modulePath": "src/features/linkedin/adapters/createLinkedinProviderAdapter.ts",
+      "sourceLocation": {
+        "filePath": "src/features/linkedin/adapters/createLinkedinProviderAdapter.ts",
+        "line": 17,
+        "column": 14
+      },
+      "exportPaths": ["src/index.ts"],
+      "relatedSymbols": ["LinkedinProviderAdapter", "LinkedinProviderAdapterOptions"],
+      "signatures": [
+        {
+          "label": "(options: LinkedinProviderAdapterOptions) => LinkedinProviderAdapter",
+          "parameters": [
+            {
+              "name": "options",
+              "type": "LinkedinProviderAdapterOptions",
+              "required": true,
+              "description": null
+            }
+          ],
+          "returnType": "LinkedinProviderAdapter",
           "returnDescription": null
         }
       ],
@@ -1524,6 +1639,366 @@
           "name": "requestAsync",
           "kind": "property",
           "type": "(request: InstagramProfessionalRequest) => Promise<InstagramProfessionalResponse>",
+          "required": true,
+          "description": null
+        }
+      ],
+      "structuredRows": []
+    },
+    {
+      "name": "LinkedinAccess",
+      "title": null,
+      "description": "Approved LinkedIn product access known by the host at execution time.",
+      "isReadme": false,
+      "see": [],
+      "security": [],
+      "kind": "type",
+      "modulePath": "src/types/linkedin.ts",
+      "sourceLocation": {
+        "filePath": "src/types/linkedin.ts",
+        "line": 62,
+        "column": 1
+      },
+      "exportPaths": ["src/index.ts"],
+      "relatedSymbols": [],
+      "signatures": [],
+      "members": [
+        {
+          "name": "analytics",
+          "kind": "property",
+          "type": "boolean",
+          "required": true,
+          "description": null
+        },
+        {
+          "name": "commentsAndReactions",
+          "kind": "property",
+          "type": "boolean",
+          "required": true,
+          "description": null
+        },
+        {
+          "name": "communityManagement",
+          "kind": "property",
+          "type": "\"confirmed\" | \"unconfirmed\"",
+          "required": true,
+          "description": null
+        }
+      ],
+      "structuredRows": []
+    },
+    {
+      "name": "LinkedinAuthenticatedTransport",
+      "title": null,
+      "description": "A transport authenticated by the host; it never accepts or exposes OAuth tokens.",
+      "isReadme": false,
+      "see": [],
+      "security": [],
+      "kind": "type",
+      "modulePath": "src/types/linkedin.ts",
+      "sourceLocation": {
+        "filePath": "src/types/linkedin.ts",
+        "line": 5,
+        "column": 1
+      },
+      "exportPaths": ["src/index.ts"],
+      "relatedSymbols": ["LinkedinTransportRequest", "LinkedinTransportResponse"],
+      "signatures": [],
+      "members": [
+        {
+          "name": "requestAsync",
+          "kind": "property",
+          "type": "(request: LinkedinTransportRequest) => Promise<LinkedinTransportResponse>",
+          "required": true,
+          "description": null
+        }
+      ],
+      "structuredRows": []
+    },
+    {
+      "name": "LinkedinIdentity",
+      "title": null,
+      "description": "A LinkedIn account identity whose authenticated authorization is injected by the host transport.",
+      "isReadme": false,
+      "see": [],
+      "security": [],
+      "kind": "unknown",
+      "modulePath": "src/types/linkedin.ts",
+      "sourceLocation": {
+        "filePath": "src/types/linkedin.ts",
+        "line": 69,
+        "column": 1
+      },
+      "exportPaths": ["src/index.ts"],
+      "relatedSymbols": [],
+      "signatures": [],
+      "members": [],
+      "structuredRows": []
+    },
+    {
+      "name": "LinkedinMediaSource",
+      "title": null,
+      "description": "The media boundary supplies bytes only after it has validated the opaque Social media reference.",
+      "isReadme": false,
+      "see": [],
+      "security": [],
+      "kind": "type",
+      "modulePath": "src/types/linkedin.ts",
+      "sourceLocation": {
+        "filePath": "src/types/linkedin.ts",
+        "line": 25,
+        "column": 1
+      },
+      "exportPaths": ["src/index.ts"],
+      "relatedSymbols": [],
+      "signatures": [],
+      "members": [
+        {
+          "name": "loadAsync",
+          "kind": "property",
+          "type": "(mediaId: string) => Promise<{ readonly owner: string; readonly bytes: Uint8Array; }>",
+          "required": true,
+          "description": null
+        }
+      ],
+      "structuredRows": []
+    },
+    {
+      "name": "LinkedinOperation",
+      "title": null,
+      "description": "A durable LinkedIn operation whose exact trusted binding prevents duplicate provider effects.",
+      "isReadme": false,
+      "see": [],
+      "security": [],
+      "kind": "unknown",
+      "modulePath": "src/types/linkedin.ts",
+      "sourceLocation": {
+        "filePath": "src/types/linkedin.ts",
+        "line": 32,
+        "column": 1
+      },
+      "exportPaths": ["src/index.ts"],
+      "relatedSymbols": [],
+      "signatures": [],
+      "members": [],
+      "structuredRows": []
+    },
+    {
+      "name": "LinkedinOperationStore",
+      "title": null,
+      "description": "Atomically claims and persists exact LinkedIn operation state before any external effect.",
+      "isReadme": false,
+      "see": [],
+      "security": [],
+      "kind": "type",
+      "modulePath": "src/types/linkedin.ts",
+      "sourceLocation": {
+        "filePath": "src/types/linkedin.ts",
+        "line": 51,
+        "column": 1
+      },
+      "exportPaths": ["src/index.ts"],
+      "relatedSymbols": ["LinkedinOperation", "SocialActionCommand"],
+      "signatures": [],
+      "members": [
+        {
+          "name": "claimAsync",
+          "kind": "property",
+          "type": "(operation: Extract<LinkedinOperation, { readonly state: \"started\"; }>) => Promise<{ readonly state: \"claimed\"; } | { readonly state: \"existing\"; operation: LinkedinOperation; }>",
+          "required": true,
+          "description": null
+        },
+        {
+          "name": "getAsync",
+          "kind": "property",
+          "type": "(command: SocialActionCommand) => Promise<LinkedinOperation | null>",
+          "required": true,
+          "description": null
+        },
+        {
+          "name": "saveAsync",
+          "kind": "property",
+          "type": "(operation: LinkedinOperation) => Promise<void>",
+          "required": true,
+          "description": null
+        }
+      ],
+      "structuredRows": []
+    },
+    {
+      "name": "LinkedinProviderAdapter",
+      "title": null,
+      "description": "A provider adapter that also exposes explicit unavailable outcomes for LinkedIn analytics reads.",
+      "isReadme": false,
+      "see": [],
+      "security": [],
+      "kind": "unknown",
+      "modulePath": "src/types/linkedin.ts",
+      "sourceLocation": {
+        "filePath": "src/types/linkedin.ts",
+        "line": 88,
+        "column": 1
+      },
+      "exportPaths": ["src/index.ts"],
+      "relatedSymbols": [],
+      "signatures": [],
+      "members": [],
+      "structuredRows": []
+    },
+    {
+      "name": "LinkedinProviderAdapterOptions",
+      "title": null,
+      "description": "Construction input for the LinkedIn Posts, media, engagement, and restricted-read adapter.",
+      "isReadme": false,
+      "see": [],
+      "security": [],
+      "kind": "type",
+      "modulePath": "src/types/linkedin.ts",
+      "sourceLocation": {
+        "filePath": "src/types/linkedin.ts",
+        "line": 78,
+        "column": 1
+      },
+      "exportPaths": ["src/index.ts"],
+      "relatedSymbols": [
+        "LinkedinAccess",
+        "LinkedinAuthenticatedTransport",
+        "LinkedinIdentity",
+        "LinkedinMediaSource",
+        "LinkedinOperationStore"
+      ],
+      "signatures": [],
+      "members": [
+        {
+          "name": "access",
+          "kind": "property",
+          "type": "LinkedinAccess",
+          "required": true,
+          "description": null
+        },
+        {
+          "name": "apiVersion",
+          "kind": "property",
+          "type": "string",
+          "required": true,
+          "description": null
+        },
+        {
+          "name": "identity",
+          "kind": "property",
+          "type": "LinkedinIdentity",
+          "required": true,
+          "description": null
+        },
+        {
+          "name": "mediaSource",
+          "kind": "property",
+          "type": "LinkedinMediaSource",
+          "required": true,
+          "description": null
+        },
+        {
+          "name": "operations",
+          "kind": "property",
+          "type": "LinkedinOperationStore",
+          "required": true,
+          "description": null
+        },
+        {
+          "name": "transport",
+          "kind": "property",
+          "type": "LinkedinAuthenticatedTransport",
+          "required": true,
+          "description": null
+        }
+      ],
+      "structuredRows": []
+    },
+    {
+      "name": "LinkedinTransportRequest",
+      "title": null,
+      "description": "One versioned REST or upload request issued through the authenticated host transport.",
+      "isReadme": false,
+      "see": [],
+      "security": [],
+      "kind": "type",
+      "modulePath": "src/types/linkedin.ts",
+      "sourceLocation": {
+        "filePath": "src/types/linkedin.ts",
+        "line": 10,
+        "column": 1
+      },
+      "exportPaths": ["src/index.ts"],
+      "relatedSymbols": [],
+      "signatures": [],
+      "members": [
+        {
+          "name": "body",
+          "kind": "property",
+          "type": "unknown",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "headers",
+          "kind": "property",
+          "type": "Readonly<Record<string, string>>",
+          "required": true,
+          "description": null
+        },
+        {
+          "name": "method",
+          "kind": "property",
+          "type": "\"GET\" | \"POST\" | \"PUT\"",
+          "required": true,
+          "description": null
+        },
+        {
+          "name": "url",
+          "kind": "property",
+          "type": "string",
+          "required": true,
+          "description": null
+        }
+      ],
+      "structuredRows": []
+    },
+    {
+      "name": "LinkedinTransportResponse",
+      "title": null,
+      "description": "The redacted portion of a LinkedIn REST response needed by this adapter.",
+      "isReadme": false,
+      "see": [],
+      "security": [],
+      "kind": "type",
+      "modulePath": "src/types/linkedin.ts",
+      "sourceLocation": {
+        "filePath": "src/types/linkedin.ts",
+        "line": 18,
+        "column": 1
+      },
+      "exportPaths": ["src/index.ts"],
+      "relatedSymbols": [],
+      "signatures": [],
+      "members": [
+        {
+          "name": "body",
+          "kind": "property",
+          "type": "unknown",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "headers",
+          "kind": "property",
+          "type": "Readonly<Record<string, string | undefined>>",
+          "required": true,
+          "description": null
+        },
+        {
+          "name": "status",
+          "kind": "property",
+          "type": "number",
           "required": true,
           "description": null
         }
@@ -3797,6 +4272,325 @@
         "line": 101,
         "column": 7
       }
+    },
+    {
+      "name": "expectRateLimitedOutcomeAsync",
+      "description": null,
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/linkedin/adapters/createLinkedinProviderAdapter.test.ts",
+        "line": 175,
+        "column": 7
+      }
+    },
+    {
+      "name": "expectMediaOwnerOutcomeAsync",
+      "description": null,
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/linkedin/adapters/createLinkedinProviderAdapter.test.ts",
+        "line": 187,
+        "column": 7
+      }
+    },
+    {
+      "name": "expectDuplicateOperationOutcomeAsync",
+      "description": null,
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/linkedin/adapters/createLinkedinProviderAdapter.test.ts",
+        "line": 200,
+        "column": 7
+      }
+    },
+    {
+      "name": "createDuplicateReceipt",
+      "description": null,
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/linkedin/adapters/createLinkedinProviderAdapter.test.ts",
+        "line": 231,
+        "column": 7
+      }
+    },
+    {
+      "name": "createOptions",
+      "description": "Create deterministic host-bound adapter inputs without OAuth credentials or network access.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/linkedin/adapters/createLinkedinProviderAdapter.test.ts",
+        "line": 252,
+        "column": 1
+      }
+    },
+    {
+      "name": "response",
+      "description": "Create a minimal redacted transport response for deterministic provider-unit assertions.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/linkedin/adapters/createLinkedinProviderAdapter.test.ts",
+        "line": 288,
+        "column": 1
+      }
+    },
+    {
+      "name": "createLinkedinProviderAdapter",
+      "description": "Creates a versioned LinkedIn adapter with host-owned authentication and durable operations.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/linkedin/adapters/createLinkedinProviderAdapter.ts",
+        "line": 17,
+        "column": 14
+      }
+    },
+    {
+      "name": "assertApiVersion",
+      "description": "Rejects malformed LinkedIn API versions before a provider request can be assembled.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/linkedin/adapters/createLinkedinProviderAdapter.ts",
+        "line": 33,
+        "column": 7
+      }
+    },
+    {
+      "name": "executeAsync",
+      "description": "Checks the current capability before atomically claiming an eligible LinkedIn provider effect.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/linkedin/adapters/createLinkedinProviderAdapter.ts",
+        "line": 40,
+        "column": 7
+      }
+    },
+    {
+      "name": "publishAsync",
+      "description": "Registers host-owned media when needed, then publishes one supported text, link, image, or video post.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/linkedin/adapters/linkedinActions.ts",
+        "line": 41,
+        "column": 7
+      }
+    },
+    {
+      "name": "engagementAsync",
+      "description": "Enforces Community Management access before engagement writes.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/linkedin/adapters/linkedinActions.ts",
+        "line": 74,
+        "column": 7
+      }
+    },
+    {
+      "name": "uploadMediaAsync",
+      "description": "Initializes and uploads one provider-owned image or video through the injected authenticated transport.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/linkedin/adapters/linkedinActions.ts",
+        "line": 92,
+        "column": 7
+      }
+    },
+    {
+      "name": "getMediaInitialization",
+      "description": "Narrows a provider media initialization response to the exact selected media kind.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/linkedin/adapters/linkedinActions.ts",
+        "line": 125,
+        "column": 7
+      }
+    },
+    {
+      "name": "resource",
+      "description": "Converts a successful response into a stable provider resource identifier.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/linkedin/adapters/linkedinActions.ts",
+        "line": 150,
+        "column": 7
+      }
+    },
+    {
+      "name": "jsonHeaders",
+      "description": "Builds required non-secret version and protocol headers.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/linkedin/adapters/linkedinActions.ts",
+        "line": 164,
+        "column": 7
+      }
+    },
+    {
+      "name": "unavailable",
+      "description": "Keeps reader access unavailable unless its separately approved scope is known to the host.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/linkedin/adapters/linkedinAnalytics.ts",
+        "line": 37,
+        "column": 7
+      }
+    },
+    {
+      "name": "hasRoleAsync",
+      "description": "Verifies an approved Organization Access Control role for the host-provided identity.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/linkedin/adapters/linkedinCapabilities.ts",
+        "line": 50,
+        "column": 7
+      }
+    },
+    {
+      "name": "isEligibleRole",
+      "description": "Validates one untrusted ACL record before comparing it with the authenticated organization identity.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/linkedin/adapters/linkedinCapabilities.ts",
+        "line": 76,
+        "column": 7
+      }
+    },
+    {
+      "name": "isMatchingTarget",
+      "description": "Matches the exact host-authenticated account and destination before any LinkedIn request.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/linkedin/adapters/linkedinCapabilities.ts",
+        "line": 101,
+        "column": 7
+      }
+    },
+    {
+      "name": "claimAsync",
+      "description": "Atomically stores the exact operation before a LinkedIn mutation is eligible to run.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/linkedin/adapters/linkedinOperations.ts",
+        "line": 38,
+        "column": 7
+      }
+    },
+    {
+      "name": "existingOperationDecision",
+      "description": "Blocks reuse of an existing operation unless its authoritative receipt proves the same request.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/linkedin/adapters/linkedinOperations.ts",
+        "line": 55,
+        "column": 7
+      }
+    },
+    {
+      "name": "executeClaimedOperationAsync",
+      "description": "Runs one claimed provider action and leaves every uncertain outcome blocked by its started record.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/linkedin/adapters/linkedinOperations.ts",
+        "line": 67,
+        "column": 7
+      }
+    },
+    {
+      "name": "saveRejectedAsync",
+      "description": "Persists known non-effect outcomes so a retry may be safely reclaimed by the operation store.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/linkedin/adapters/linkedinOperations.ts",
+        "line": 92,
+        "column": 7
+      }
+    },
+    {
+      "name": "reconcileOperation",
+      "description": "Reconciles an authoritative stored operation only when every trust binding matches.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/linkedin/adapters/linkedinOperations.ts",
+        "line": 107,
+        "column": 7
+      }
+    },
+    {
+      "name": "isMatchingOperation",
+      "description": "Validates the durable operation identity against the current tenant, actor, authorization, and target.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/linkedin/adapters/linkedinOperations.ts",
+        "line": 122,
+        "column": 7
+      }
+    },
+    {
+      "name": "isSameTarget",
+      "description": "Compares every provider, account, and destination component before trusting a stored operation.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/linkedin/adapters/linkedinOperations.ts",
+        "line": 136,
+        "column": 7
+      }
+    },
+    {
+      "name": "createReceipt",
+      "description": "Creates an authoritative receipt with the exact operation and authorization bindings.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/linkedin/adapters/linkedinOperations.ts",
+        "line": 144,
+        "column": 7
+      }
+    },
+    {
+      "name": "isMatchingReceipt",
+      "description": "Confirms that a completed receipt independently proves the same trusted operation identity.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/linkedin/adapters/linkedinOperations.ts",
+        "line": 159,
+        "column": 7
+      }
+    },
+    {
+      "name": "getRetryAfter",
+      "description": "Parses the standard Retry-After seconds form into the public diagnostic when valid.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/linkedin/adapters/linkedinResponse.ts",
+        "line": 34,
+        "column": 7
+      }
     }
   ],
   "sequenceScenarios": [
@@ -3822,6 +4616,14 @@
       "sourcePath": "src/features/instagram/adapters/createInstagramProfessionalProvider.ts",
       "symbolName": "createInstagramProfessionalProvider",
       "description": "Create an Instagram Professional adapter using only trusted host-owned authorization and transport ports.",
+      "isReadme": false
+    },
+    {
+      "kind": "export",
+      "name": "createLinkedinProviderAdapter",
+      "sourcePath": "src/features/linkedin/adapters/createLinkedinProviderAdapter.ts",
+      "symbolName": "createLinkedinProviderAdapter",
+      "description": "Creates a versioned LinkedIn adapter with host-owned authentication and durable operations.",
       "isReadme": false
     },
     {
@@ -3883,6 +4685,11 @@
       },
       {
         "fromPath": "src/index.ts",
+        "toPath": "src/features/linkedin/adapters/createLinkedinProviderAdapter.ts",
+        "sourcePath": "src/index.ts"
+      },
+      {
+        "fromPath": "src/index.ts",
         "toPath": "src/types/facebookPages.ts",
         "sourcePath": "src/index.ts"
       },
@@ -3893,6 +4700,11 @@
       },
       {
         "fromPath": "src/index.ts",
+        "toPath": "src/types/linkedin.ts",
+        "sourcePath": "src/index.ts"
+      },
+      {
+        "fromPath": "src/index.ts",
         "toPath": "src/types/social.ts",
         "sourcePath": "src/index.ts"
       },
@@ -3920,6 +4732,16 @@
         "fromPath": "src/types/instagramProfessional.ts",
         "toPath": "src/types/socialAnalytics.ts",
         "sourcePath": "src/types/instagramProfessional.ts"
+      },
+      {
+        "fromPath": "src/types/linkedin.ts",
+        "toPath": "src/types/social.ts",
+        "sourcePath": "src/types/linkedin.ts"
+      },
+      {
+        "fromPath": "src/types/linkedin.ts",
+        "toPath": "src/types/socialAnalytics.ts",
+        "sourcePath": "src/types/linkedin.ts"
       },
       {
         "fromPath": "src/features/actions/application/executeSocialActionAsync.test.ts",
@@ -4145,6 +4967,96 @@
         "fromPath": "src/features/instagram/adapters/instagramProfessionalResponse.ts",
         "toPath": "src/types/social.ts",
         "sourcePath": "src/features/instagram/adapters/instagramProfessionalResponse.ts"
+      },
+      {
+        "fromPath": "src/features/linkedin/adapters/createLinkedinProviderAdapter.test.ts",
+        "toPath": "src/index.ts",
+        "sourcePath": "src/features/linkedin/adapters/createLinkedinProviderAdapter.test.ts"
+      },
+      {
+        "fromPath": "src/features/linkedin/adapters/createLinkedinProviderAdapter.ts",
+        "toPath": "src/types/linkedin.ts",
+        "sourcePath": "src/features/linkedin/adapters/createLinkedinProviderAdapter.ts"
+      },
+      {
+        "fromPath": "src/features/linkedin/adapters/createLinkedinProviderAdapter.ts",
+        "toPath": "src/types/social.ts",
+        "sourcePath": "src/features/linkedin/adapters/createLinkedinProviderAdapter.ts"
+      },
+      {
+        "fromPath": "src/features/linkedin/adapters/createLinkedinProviderAdapter.ts",
+        "toPath": "src/features/linkedin/adapters/linkedinActions.ts",
+        "sourcePath": "src/features/linkedin/adapters/createLinkedinProviderAdapter.ts"
+      },
+      {
+        "fromPath": "src/features/linkedin/adapters/createLinkedinProviderAdapter.ts",
+        "toPath": "src/features/linkedin/adapters/linkedinAnalytics.ts",
+        "sourcePath": "src/features/linkedin/adapters/createLinkedinProviderAdapter.ts"
+      },
+      {
+        "fromPath": "src/features/linkedin/adapters/createLinkedinProviderAdapter.ts",
+        "toPath": "src/features/linkedin/adapters/linkedinCapabilities.ts",
+        "sourcePath": "src/features/linkedin/adapters/createLinkedinProviderAdapter.ts"
+      },
+      {
+        "fromPath": "src/features/linkedin/adapters/createLinkedinProviderAdapter.ts",
+        "toPath": "src/features/linkedin/adapters/linkedinOperations.ts",
+        "sourcePath": "src/features/linkedin/adapters/createLinkedinProviderAdapter.ts"
+      },
+      {
+        "fromPath": "src/features/linkedin/adapters/linkedinActions.ts",
+        "toPath": "src/types/linkedin.ts",
+        "sourcePath": "src/features/linkedin/adapters/linkedinActions.ts"
+      },
+      {
+        "fromPath": "src/features/linkedin/adapters/linkedinActions.ts",
+        "toPath": "src/types/social.ts",
+        "sourcePath": "src/features/linkedin/adapters/linkedinActions.ts"
+      },
+      {
+        "fromPath": "src/features/linkedin/adapters/linkedinActions.ts",
+        "toPath": "src/features/linkedin/adapters/linkedinResponse.ts",
+        "sourcePath": "src/features/linkedin/adapters/linkedinActions.ts"
+      },
+      {
+        "fromPath": "src/features/linkedin/adapters/linkedinAnalytics.ts",
+        "toPath": "src/types/linkedin.ts",
+        "sourcePath": "src/features/linkedin/adapters/linkedinAnalytics.ts"
+      },
+      {
+        "fromPath": "src/features/linkedin/adapters/linkedinAnalytics.ts",
+        "toPath": "src/types/socialAnalytics.ts",
+        "sourcePath": "src/features/linkedin/adapters/linkedinAnalytics.ts"
+      },
+      {
+        "fromPath": "src/features/linkedin/adapters/linkedinCapabilities.ts",
+        "toPath": "src/types/linkedin.ts",
+        "sourcePath": "src/features/linkedin/adapters/linkedinCapabilities.ts"
+      },
+      {
+        "fromPath": "src/features/linkedin/adapters/linkedinCapabilities.ts",
+        "toPath": "src/types/social.ts",
+        "sourcePath": "src/features/linkedin/adapters/linkedinCapabilities.ts"
+      },
+      {
+        "fromPath": "src/features/linkedin/adapters/linkedinOperations.ts",
+        "toPath": "src/types/linkedin.ts",
+        "sourcePath": "src/features/linkedin/adapters/linkedinOperations.ts"
+      },
+      {
+        "fromPath": "src/features/linkedin/adapters/linkedinOperations.ts",
+        "toPath": "src/types/social.ts",
+        "sourcePath": "src/features/linkedin/adapters/linkedinOperations.ts"
+      },
+      {
+        "fromPath": "src/features/linkedin/adapters/linkedinResponse.ts",
+        "toPath": "src/types/linkedin.ts",
+        "sourcePath": "src/features/linkedin/adapters/linkedinResponse.ts"
+      },
+      {
+        "fromPath": "src/features/linkedin/adapters/linkedinResponse.ts",
+        "toPath": "src/types/social.ts",
+        "sourcePath": "src/features/linkedin/adapters/linkedinResponse.ts"
       }
     ],
     "calls": [
@@ -5575,6 +6487,438 @@
         "toSymbol": "failed",
         "callExpression": "failed",
         "sourcePath": "src/features/instagram/adapters/instagramProfessionalResponse.ts"
+      },
+      {
+        "fromSymbol": "src/features/linkedin/adapters/createLinkedinProviderAdapter.test.ts",
+        "toSymbol": "it",
+        "callExpression": "it",
+        "sourcePath": "src/features/linkedin/adapters/createLinkedinProviderAdapter.test.ts"
+      },
+      {
+        "fromSymbol": "src/features/linkedin/adapters/createLinkedinProviderAdapter.test.ts",
+        "toSymbol": "createLinkedinProviderAdapter",
+        "callExpression": "createLinkedinProviderAdapter",
+        "sourcePath": "src/features/linkedin/adapters/createLinkedinProviderAdapter.test.ts"
+      },
+      {
+        "fromSymbol": "src/features/linkedin/adapters/createLinkedinProviderAdapter.test.ts",
+        "toSymbol": "createOptions",
+        "callExpression": "createOptions",
+        "sourcePath": "src/features/linkedin/adapters/createLinkedinProviderAdapter.test.ts"
+      },
+      {
+        "fromSymbol": "requestAsync",
+        "toSymbol": "response",
+        "callExpression": "response",
+        "sourcePath": "src/features/linkedin/adapters/createLinkedinProviderAdapter.test.ts"
+      },
+      {
+        "fromSymbol": "src/features/linkedin/adapters/createLinkedinProviderAdapter.test.ts",
+        "toSymbol": "expect",
+        "callExpression": "expect",
+        "sourcePath": "src/features/linkedin/adapters/createLinkedinProviderAdapter.test.ts"
+      },
+      {
+        "fromSymbol": "src/features/linkedin/adapters/createLinkedinProviderAdapter.test.ts",
+        "toSymbol": "getCapabilityAsync",
+        "callExpression": "adapter.getCapabilityAsync",
+        "sourcePath": "src/features/linkedin/adapters/createLinkedinProviderAdapter.test.ts"
+      },
+      {
+        "fromSymbol": "src/features/linkedin/adapters/createLinkedinProviderAdapter.test.ts",
+        "toSymbol": "executeAsync",
+        "callExpression": "adapter.executeAsync",
+        "sourcePath": "src/features/linkedin/adapters/createLinkedinProviderAdapter.test.ts"
+      },
+      {
+        "fromSymbol": "src/features/linkedin/adapters/createLinkedinProviderAdapter.test.ts",
+        "toSymbol": "expectRateLimitedOutcomeAsync",
+        "callExpression": "expectRateLimitedOutcomeAsync",
+        "sourcePath": "src/features/linkedin/adapters/createLinkedinProviderAdapter.test.ts"
+      },
+      {
+        "fromSymbol": "src/features/linkedin/adapters/createLinkedinProviderAdapter.test.ts",
+        "toSymbol": "expectMediaOwnerOutcomeAsync",
+        "callExpression": "expectMediaOwnerOutcomeAsync",
+        "sourcePath": "src/features/linkedin/adapters/createLinkedinProviderAdapter.test.ts"
+      },
+      {
+        "fromSymbol": "src/features/linkedin/adapters/createLinkedinProviderAdapter.test.ts",
+        "toSymbol": "expectDuplicateOperationOutcomeAsync",
+        "callExpression": "expectDuplicateOperationOutcomeAsync",
+        "sourcePath": "src/features/linkedin/adapters/createLinkedinProviderAdapter.test.ts"
+      },
+      {
+        "fromSymbol": "expectRateLimitedOutcomeAsync",
+        "toSymbol": "createLinkedinProviderAdapter",
+        "callExpression": "createLinkedinProviderAdapter",
+        "sourcePath": "src/features/linkedin/adapters/createLinkedinProviderAdapter.test.ts"
+      },
+      {
+        "fromSymbol": "expectRateLimitedOutcomeAsync",
+        "toSymbol": "createOptions",
+        "callExpression": "createOptions",
+        "sourcePath": "src/features/linkedin/adapters/createLinkedinProviderAdapter.test.ts"
+      },
+      {
+        "fromSymbol": "expectRateLimitedOutcomeAsync",
+        "toSymbol": "expect",
+        "callExpression": "expect",
+        "sourcePath": "src/features/linkedin/adapters/createLinkedinProviderAdapter.test.ts"
+      },
+      {
+        "fromSymbol": "expectRateLimitedOutcomeAsync",
+        "toSymbol": "executeAsync",
+        "callExpression": "adapter.executeAsync",
+        "sourcePath": "src/features/linkedin/adapters/createLinkedinProviderAdapter.test.ts"
+      },
+      {
+        "fromSymbol": "expectMediaOwnerOutcomeAsync",
+        "toSymbol": "createLinkedinProviderAdapter",
+        "callExpression": "createLinkedinProviderAdapter",
+        "sourcePath": "src/features/linkedin/adapters/createLinkedinProviderAdapter.test.ts"
+      },
+      {
+        "fromSymbol": "expectMediaOwnerOutcomeAsync",
+        "toSymbol": "createOptions",
+        "callExpression": "createOptions",
+        "sourcePath": "src/features/linkedin/adapters/createLinkedinProviderAdapter.test.ts"
+      },
+      {
+        "fromSymbol": "expectMediaOwnerOutcomeAsync",
+        "toSymbol": "expect",
+        "callExpression": "expect",
+        "sourcePath": "src/features/linkedin/adapters/createLinkedinProviderAdapter.test.ts"
+      },
+      {
+        "fromSymbol": "expectMediaOwnerOutcomeAsync",
+        "toSymbol": "executeAsync",
+        "callExpression": "adapter.executeAsync",
+        "sourcePath": "src/features/linkedin/adapters/createLinkedinProviderAdapter.test.ts"
+      },
+      {
+        "fromSymbol": "expectDuplicateOperationOutcomeAsync",
+        "toSymbol": "createDuplicateReceipt",
+        "callExpression": "createDuplicateReceipt",
+        "sourcePath": "src/features/linkedin/adapters/createLinkedinProviderAdapter.test.ts"
+      },
+      {
+        "fromSymbol": "expectDuplicateOperationOutcomeAsync",
+        "toSymbol": "createLinkedinProviderAdapter",
+        "callExpression": "createLinkedinProviderAdapter",
+        "sourcePath": "src/features/linkedin/adapters/createLinkedinProviderAdapter.test.ts"
+      },
+      {
+        "fromSymbol": "expectDuplicateOperationOutcomeAsync",
+        "toSymbol": "createOptions",
+        "callExpression": "createOptions",
+        "sourcePath": "src/features/linkedin/adapters/createLinkedinProviderAdapter.test.ts"
+      },
+      {
+        "fromSymbol": "expectDuplicateOperationOutcomeAsync",
+        "toSymbol": "expect",
+        "callExpression": "expect",
+        "sourcePath": "src/features/linkedin/adapters/createLinkedinProviderAdapter.test.ts"
+      },
+      {
+        "fromSymbol": "expectDuplicateOperationOutcomeAsync",
+        "toSymbol": "reconcileAsync",
+        "callExpression": "adapter.reconcileAsync",
+        "sourcePath": "src/features/linkedin/adapters/createLinkedinProviderAdapter.test.ts"
+      },
+      {
+        "fromSymbol": "expectDuplicateOperationOutcomeAsync",
+        "toSymbol": "getCapabilitiesAsync",
+        "callExpression": "adapter.getCapabilitiesAsync",
+        "sourcePath": "src/features/linkedin/adapters/createLinkedinProviderAdapter.test.ts"
+      },
+      {
+        "fromSymbol": "createLinkedinProviderAdapter",
+        "toSymbol": "assertApiVersion",
+        "callExpression": "assertApiVersion",
+        "sourcePath": "src/features/linkedin/adapters/createLinkedinProviderAdapter.ts"
+      },
+      {
+        "fromSymbol": "getCapabilityAsync",
+        "toSymbol": "getAsync",
+        "callExpression": "linkedinCapabilities.getAsync",
+        "sourcePath": "src/features/linkedin/adapters/createLinkedinProviderAdapter.ts"
+      },
+      {
+        "fromSymbol": "reconcileAsync",
+        "toSymbol": "reconcileAsync",
+        "callExpression": "linkedinOperations.reconcileAsync",
+        "sourcePath": "src/features/linkedin/adapters/createLinkedinProviderAdapter.ts"
+      },
+      {
+        "fromSymbol": "executeAsync",
+        "toSymbol": "executeAsync",
+        "callExpression": "executeAsync",
+        "sourcePath": "src/features/linkedin/adapters/createLinkedinProviderAdapter.ts"
+      },
+      {
+        "fromSymbol": "getCapabilitiesAsync",
+        "toSymbol": "getCapabilitiesAsync",
+        "callExpression": "linkedinAnalytics.getCapabilitiesAsync",
+        "sourcePath": "src/features/linkedin/adapters/createLinkedinProviderAdapter.ts"
+      },
+      {
+        "fromSymbol": "retrieveAsync",
+        "toSymbol": "retrieveAsync",
+        "callExpression": "linkedinAnalytics.retrieveAsync",
+        "sourcePath": "src/features/linkedin/adapters/createLinkedinProviderAdapter.ts"
+      },
+      {
+        "fromSymbol": "executeAsync",
+        "toSymbol": "getAsync",
+        "callExpression": "linkedinCapabilities.getAsync",
+        "sourcePath": "src/features/linkedin/adapters/createLinkedinProviderAdapter.ts"
+      },
+      {
+        "fromSymbol": "executeAsync",
+        "toSymbol": "claimAndExecuteAsync",
+        "callExpression": "linkedinOperations.claimAndExecuteAsync",
+        "sourcePath": "src/features/linkedin/adapters/createLinkedinProviderAdapter.ts"
+      },
+      {
+        "fromSymbol": "src/features/linkedin/adapters/createLinkedinProviderAdapter.ts",
+        "toSymbol": "executeAsync",
+        "callExpression": "linkedinActions.executeAsync",
+        "sourcePath": "src/features/linkedin/adapters/createLinkedinProviderAdapter.ts"
+      },
+      {
+        "fromSymbol": "executeAsync",
+        "toSymbol": "publishAsync",
+        "callExpression": "publishAsync",
+        "sourcePath": "src/features/linkedin/adapters/linkedinActions.ts"
+      },
+      {
+        "fromSymbol": "executeAsync",
+        "toSymbol": "engagementAsync",
+        "callExpression": "engagementAsync",
+        "sourcePath": "src/features/linkedin/adapters/linkedinActions.ts"
+      },
+      {
+        "fromSymbol": "publishAsync",
+        "toSymbol": "uploadMediaAsync",
+        "callExpression": "uploadMediaAsync",
+        "sourcePath": "src/features/linkedin/adapters/linkedinActions.ts"
+      },
+      {
+        "fromSymbol": "publishAsync",
+        "toSymbol": "requestAsync",
+        "callExpression": "options.transport.requestAsync",
+        "sourcePath": "src/features/linkedin/adapters/linkedinActions.ts"
+      },
+      {
+        "fromSymbol": "publishAsync",
+        "toSymbol": "jsonHeaders",
+        "callExpression": "jsonHeaders",
+        "sourcePath": "src/features/linkedin/adapters/linkedinActions.ts"
+      },
+      {
+        "fromSymbol": "publishAsync",
+        "toSymbol": "resource",
+        "callExpression": "resource",
+        "sourcePath": "src/features/linkedin/adapters/linkedinActions.ts"
+      },
+      {
+        "fromSymbol": "engagementAsync",
+        "toSymbol": "resource",
+        "callExpression": "resource",
+        "sourcePath": "src/features/linkedin/adapters/linkedinActions.ts"
+      },
+      {
+        "fromSymbol": "engagementAsync",
+        "toSymbol": "requestAsync",
+        "callExpression": "options.transport.requestAsync",
+        "sourcePath": "src/features/linkedin/adapters/linkedinActions.ts"
+      },
+      {
+        "fromSymbol": "engagementAsync",
+        "toSymbol": "jsonHeaders",
+        "callExpression": "jsonHeaders",
+        "sourcePath": "src/features/linkedin/adapters/linkedinActions.ts"
+      },
+      {
+        "fromSymbol": "uploadMediaAsync",
+        "toSymbol": "loadAsync",
+        "callExpression": "options.mediaSource.loadAsync",
+        "sourcePath": "src/features/linkedin/adapters/linkedinActions.ts"
+      },
+      {
+        "fromSymbol": "uploadMediaAsync",
+        "toSymbol": "requestAsync",
+        "callExpression": "options.transport.requestAsync",
+        "sourcePath": "src/features/linkedin/adapters/linkedinActions.ts"
+      },
+      {
+        "fromSymbol": "uploadMediaAsync",
+        "toSymbol": "jsonHeaders",
+        "callExpression": "jsonHeaders",
+        "sourcePath": "src/features/linkedin/adapters/linkedinActions.ts"
+      },
+      {
+        "fromSymbol": "uploadMediaAsync",
+        "toSymbol": "toFailure",
+        "callExpression": "linkedinResponse.toFailure",
+        "sourcePath": "src/features/linkedin/adapters/linkedinActions.ts"
+      },
+      {
+        "fromSymbol": "uploadMediaAsync",
+        "toSymbol": "getMediaInitialization",
+        "callExpression": "getMediaInitialization",
+        "sourcePath": "src/features/linkedin/adapters/linkedinActions.ts"
+      },
+      {
+        "fromSymbol": "resource",
+        "toSymbol": "toFailure",
+        "callExpression": "linkedinResponse.toFailure",
+        "sourcePath": "src/features/linkedin/adapters/linkedinActions.ts"
+      },
+      {
+        "fromSymbol": "resource",
+        "toSymbol": "getHeader",
+        "callExpression": "linkedinResponse.getHeader",
+        "sourcePath": "src/features/linkedin/adapters/linkedinActions.ts"
+      },
+      {
+        "fromSymbol": "src/features/linkedin/adapters/linkedinAnalytics.ts",
+        "toSymbol": "unavailable",
+        "callExpression": "unavailable",
+        "sourcePath": "src/features/linkedin/adapters/linkedinAnalytics.ts"
+      },
+      {
+        "fromSymbol": "getAsync",
+        "toSymbol": "isMatchingTarget",
+        "callExpression": "isMatchingTarget",
+        "sourcePath": "src/features/linkedin/adapters/linkedinCapabilities.ts"
+      },
+      {
+        "fromSymbol": "getAsync",
+        "toSymbol": "hasRoleAsync",
+        "callExpression": "hasRoleAsync",
+        "sourcePath": "src/features/linkedin/adapters/linkedinCapabilities.ts"
+      },
+      {
+        "fromSymbol": "hasRoleAsync",
+        "toSymbol": "requestAsync",
+        "callExpression": "options.transport.requestAsync",
+        "sourcePath": "src/features/linkedin/adapters/linkedinCapabilities.ts"
+      },
+      {
+        "fromSymbol": "src/features/linkedin/adapters/linkedinCapabilities.ts",
+        "toSymbol": "isEligibleRole",
+        "callExpression": "isEligibleRole",
+        "sourcePath": "src/features/linkedin/adapters/linkedinCapabilities.ts"
+      },
+      {
+        "fromSymbol": "reconcileAsync",
+        "toSymbol": "reconcileOperation",
+        "callExpression": "reconcileOperation",
+        "sourcePath": "src/features/linkedin/adapters/linkedinOperations.ts"
+      },
+      {
+        "fromSymbol": "reconcileAsync",
+        "toSymbol": "getAsync",
+        "callExpression": "operations.getAsync",
+        "sourcePath": "src/features/linkedin/adapters/linkedinOperations.ts"
+      },
+      {
+        "fromSymbol": "claimAndExecuteAsync",
+        "toSymbol": "claimAsync",
+        "callExpression": "claimAsync",
+        "sourcePath": "src/features/linkedin/adapters/linkedinOperations.ts"
+      },
+      {
+        "fromSymbol": "claimAndExecuteAsync",
+        "toSymbol": "existingOperationDecision",
+        "callExpression": "existingOperationDecision",
+        "sourcePath": "src/features/linkedin/adapters/linkedinOperations.ts"
+      },
+      {
+        "fromSymbol": "claimAndExecuteAsync",
+        "toSymbol": "executeClaimedOperationAsync",
+        "callExpression": "executeClaimedOperationAsync",
+        "sourcePath": "src/features/linkedin/adapters/linkedinOperations.ts"
+      },
+      {
+        "fromSymbol": "claimAsync",
+        "toSymbol": "claimAsync",
+        "callExpression": "operations.claimAsync",
+        "sourcePath": "src/features/linkedin/adapters/linkedinOperations.ts"
+      },
+      {
+        "fromSymbol": "existingOperationDecision",
+        "toSymbol": "reconcileOperation",
+        "callExpression": "reconcileOperation",
+        "sourcePath": "src/features/linkedin/adapters/linkedinOperations.ts"
+      },
+      {
+        "fromSymbol": "executeClaimedOperationAsync",
+        "toSymbol": "performAsync",
+        "callExpression": "performAsync",
+        "sourcePath": "src/features/linkedin/adapters/linkedinOperations.ts"
+      },
+      {
+        "fromSymbol": "executeClaimedOperationAsync",
+        "toSymbol": "saveRejectedAsync",
+        "callExpression": "saveRejectedAsync",
+        "sourcePath": "src/features/linkedin/adapters/linkedinOperations.ts"
+      },
+      {
+        "fromSymbol": "executeClaimedOperationAsync",
+        "toSymbol": "createReceipt",
+        "callExpression": "createReceipt",
+        "sourcePath": "src/features/linkedin/adapters/linkedinOperations.ts"
+      },
+      {
+        "fromSymbol": "executeClaimedOperationAsync",
+        "toSymbol": "saveAsync",
+        "callExpression": "operations.saveAsync",
+        "sourcePath": "src/features/linkedin/adapters/linkedinOperations.ts"
+      },
+      {
+        "fromSymbol": "saveRejectedAsync",
+        "toSymbol": "saveAsync",
+        "callExpression": "operations.saveAsync",
+        "sourcePath": "src/features/linkedin/adapters/linkedinOperations.ts"
+      },
+      {
+        "fromSymbol": "reconcileOperation",
+        "toSymbol": "isMatchingOperation",
+        "callExpression": "isMatchingOperation",
+        "sourcePath": "src/features/linkedin/adapters/linkedinOperations.ts"
+      },
+      {
+        "fromSymbol": "isMatchingOperation",
+        "toSymbol": "isSameTarget",
+        "callExpression": "isSameTarget",
+        "sourcePath": "src/features/linkedin/adapters/linkedinOperations.ts"
+      },
+      {
+        "fromSymbol": "isMatchingOperation",
+        "toSymbol": "isMatchingReceipt",
+        "callExpression": "isMatchingReceipt",
+        "sourcePath": "src/features/linkedin/adapters/linkedinOperations.ts"
+      },
+      {
+        "fromSymbol": "isMatchingReceipt",
+        "toSymbol": "isSameTarget",
+        "callExpression": "isSameTarget",
+        "sourcePath": "src/features/linkedin/adapters/linkedinOperations.ts"
+      },
+      {
+        "fromSymbol": "toFailure",
+        "toSymbol": "getRetryAfter",
+        "callExpression": "getRetryAfter",
+        "sourcePath": "src/features/linkedin/adapters/linkedinResponse.ts"
+      },
+      {
+        "fromSymbol": "getRetryAfter",
+        "toSymbol": "getHeader",
+        "callExpression": "linkedinResponse.getHeader",
+        "sourcePath": "src/features/linkedin/adapters/linkedinResponse.ts"
       }
     ],
     "typeReferences": [
@@ -5652,6 +6996,16 @@
         "fromSymbol": "createInstagramProfessionalProvider",
         "toType": "InstagramProfessionalProviderOptions",
         "sourcePath": "src/features/instagram/adapters/createInstagramProfessionalProvider.ts"
+      },
+      {
+        "fromSymbol": "createLinkedinProviderAdapter",
+        "toType": "LinkedinProviderAdapter",
+        "sourcePath": "src/features/linkedin/adapters/createLinkedinProviderAdapter.ts"
+      },
+      {
+        "fromSymbol": "createLinkedinProviderAdapter",
+        "toType": "LinkedinProviderAdapterOptions",
+        "sourcePath": "src/features/linkedin/adapters/createLinkedinProviderAdapter.ts"
       },
       {
         "fromSymbol": "FacebookGraphRequest",
@@ -5892,6 +7246,86 @@
         "fromSymbol": "InstagramProfessionalTransport",
         "toType": "InstagramProfessionalResponse",
         "sourcePath": "src/types/instagramProfessional.ts"
+      },
+      {
+        "fromSymbol": "LinkedinAuthenticatedTransport",
+        "toType": "LinkedinTransportRequest",
+        "sourcePath": "src/types/linkedin.ts"
+      },
+      {
+        "fromSymbol": "LinkedinAuthenticatedTransport",
+        "toType": "LinkedinTransportResponse",
+        "sourcePath": "src/types/linkedin.ts"
+      },
+      {
+        "fromSymbol": "LinkedinMediaSource",
+        "toType": "Uint8Array",
+        "sourcePath": "src/types/linkedin.ts"
+      },
+      {
+        "fromSymbol": "LinkedinOperationStore",
+        "toType": "Extract",
+        "sourcePath": "src/types/linkedin.ts"
+      },
+      {
+        "fromSymbol": "LinkedinOperationStore",
+        "toType": "LinkedinOperation",
+        "sourcePath": "src/types/linkedin.ts"
+      },
+      {
+        "fromSymbol": "LinkedinOperationStore",
+        "toType": "SocialActionCommand",
+        "sourcePath": "src/types/linkedin.ts"
+      },
+      {
+        "fromSymbol": "LinkedinProviderAdapterOptions",
+        "toType": "LinkedinAccess",
+        "sourcePath": "src/types/linkedin.ts"
+      },
+      {
+        "fromSymbol": "LinkedinProviderAdapterOptions",
+        "toType": "LinkedinAuthenticatedTransport",
+        "sourcePath": "src/types/linkedin.ts"
+      },
+      {
+        "fromSymbol": "LinkedinProviderAdapterOptions",
+        "toType": "LinkedinIdentity",
+        "sourcePath": "src/types/linkedin.ts"
+      },
+      {
+        "fromSymbol": "LinkedinProviderAdapterOptions",
+        "toType": "LinkedinMediaSource",
+        "sourcePath": "src/types/linkedin.ts"
+      },
+      {
+        "fromSymbol": "LinkedinProviderAdapterOptions",
+        "toType": "LinkedinOperationStore",
+        "sourcePath": "src/types/linkedin.ts"
+      },
+      {
+        "fromSymbol": "LinkedinTransportRequest",
+        "toType": "GET",
+        "sourcePath": "src/types/linkedin.ts"
+      },
+      {
+        "fromSymbol": "LinkedinTransportRequest",
+        "toType": "POST",
+        "sourcePath": "src/types/linkedin.ts"
+      },
+      {
+        "fromSymbol": "LinkedinTransportRequest",
+        "toType": "PUT",
+        "sourcePath": "src/types/linkedin.ts"
+      },
+      {
+        "fromSymbol": "LinkedinTransportRequest",
+        "toType": "Readonly",
+        "sourcePath": "src/types/linkedin.ts"
+      },
+      {
+        "fromSymbol": "LinkedinTransportResponse",
+        "toType": "Readonly",
+        "sourcePath": "src/types/linkedin.ts"
       },
       {
         "fromSymbol": "SocialActionCommand",

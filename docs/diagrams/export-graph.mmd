@@ -19,9 +19,17 @@ graph LR
   module_src_features_instagram_adapters_instagramProfessionalOperations_ts["src/features/instagram/adapters/instagramProfessionalOperations.ts"]
   module_src_features_instagram_adapters_instagramProfessionalPublishing_ts["src/features/instagram/adapters/instagramProfessionalPublishing.ts"]
   module_src_features_instagram_adapters_instagramProfessionalResponse_ts["src/features/instagram/adapters/instagramProfessionalResponse.ts"]
+  module_src_features_linkedin_adapters_createLinkedinProviderAdapter_test_ts["src/features/linkedin/adapters/createLinkedinProviderAdapter.test.ts"]
+  module_src_features_linkedin_adapters_createLinkedinProviderAdapter_ts["src/features/linkedin/adapters/createLinkedinProviderAdapter.ts"]
+  module_src_features_linkedin_adapters_linkedinActions_ts["src/features/linkedin/adapters/linkedinActions.ts"]
+  module_src_features_linkedin_adapters_linkedinAnalytics_ts["src/features/linkedin/adapters/linkedinAnalytics.ts"]
+  module_src_features_linkedin_adapters_linkedinCapabilities_ts["src/features/linkedin/adapters/linkedinCapabilities.ts"]
+  module_src_features_linkedin_adapters_linkedinOperations_ts["src/features/linkedin/adapters/linkedinOperations.ts"]
+  module_src_features_linkedin_adapters_linkedinResponse_ts["src/features/linkedin/adapters/linkedinResponse.ts"]
   module_src_index_ts["src/index.ts"]
   module_src_types_facebookPages_ts["src/types/facebookPages.ts"]
   module_src_types_instagramProfessional_ts["src/types/instagramProfessional.ts"]
+  module_src_types_linkedin_ts["src/types/linkedin.ts"]
   module_src_types_social_ts["src/types/social.ts"]
   module_src_types_socialAnalytics_ts["src/types/socialAnalytics.ts"]
   export_areSocialAnalyticsObservationsComparable["areSocialAnalyticsObservationsComparable"]
@@ -36,6 +44,10 @@ graph LR
   module_src_features_instagram_adapters_createInstagramProfessionalProvider_ts --> export_createInstagramProfessionalProvider
   export_createInstagramProfessionalProvider -.-> export_InstagramProfessionalProvider
   export_createInstagramProfessionalProvider -.-> export_InstagramProfessionalProviderOptions
+  export_createLinkedinProviderAdapter["createLinkedinProviderAdapter"]
+  module_src_features_linkedin_adapters_createLinkedinProviderAdapter_ts --> export_createLinkedinProviderAdapter
+  export_createLinkedinProviderAdapter -.-> export_LinkedinProviderAdapter
+  export_createLinkedinProviderAdapter -.-> export_LinkedinProviderAdapterOptions
   export_executeSocialActionAsync["executeSocialActionAsync"]
   module_src_features_actions_application_executeSocialActionAsync_ts --> export_executeSocialActionAsync
   export_executeSocialActionAsync -.-> export_SocialActionCommand
@@ -128,6 +140,35 @@ graph LR
   module_src_types_instagramProfessional_ts --> export_InstagramProfessionalTransport
   export_InstagramProfessionalTransport -.-> export_InstagramProfessionalRequest
   export_InstagramProfessionalTransport -.-> export_InstagramProfessionalResponse
+  export_LinkedinAccess["LinkedinAccess"]
+  module_src_types_linkedin_ts --> export_LinkedinAccess
+  export_LinkedinAuthenticatedTransport["LinkedinAuthenticatedTransport"]
+  module_src_types_linkedin_ts --> export_LinkedinAuthenticatedTransport
+  export_LinkedinAuthenticatedTransport -.-> export_LinkedinTransportRequest
+  export_LinkedinAuthenticatedTransport -.-> export_LinkedinTransportResponse
+  export_LinkedinIdentity["LinkedinIdentity"]
+  module_src_types_linkedin_ts --> export_LinkedinIdentity
+  export_LinkedinMediaSource["LinkedinMediaSource"]
+  module_src_types_linkedin_ts --> export_LinkedinMediaSource
+  export_LinkedinOperation["LinkedinOperation"]
+  module_src_types_linkedin_ts --> export_LinkedinOperation
+  export_LinkedinOperationStore["LinkedinOperationStore"]
+  module_src_types_linkedin_ts --> export_LinkedinOperationStore
+  export_LinkedinOperationStore -.-> export_LinkedinOperation
+  export_LinkedinOperationStore -.-> export_SocialActionCommand
+  export_LinkedinProviderAdapter["LinkedinProviderAdapter"]
+  module_src_types_linkedin_ts --> export_LinkedinProviderAdapter
+  export_LinkedinProviderAdapterOptions["LinkedinProviderAdapterOptions"]
+  module_src_types_linkedin_ts --> export_LinkedinProviderAdapterOptions
+  export_LinkedinProviderAdapterOptions -.-> export_LinkedinAccess
+  export_LinkedinProviderAdapterOptions -.-> export_LinkedinAuthenticatedTransport
+  export_LinkedinProviderAdapterOptions -.-> export_LinkedinIdentity
+  export_LinkedinProviderAdapterOptions -.-> export_LinkedinMediaSource
+  export_LinkedinProviderAdapterOptions -.-> export_LinkedinOperationStore
+  export_LinkedinTransportRequest["LinkedinTransportRequest"]
+  module_src_types_linkedin_ts --> export_LinkedinTransportRequest
+  export_LinkedinTransportResponse["LinkedinTransportResponse"]
+  module_src_types_linkedin_ts --> export_LinkedinTransportResponse
   export_retrieveSocialAnalyticsAsync["retrieveSocialAnalyticsAsync"]
   module_src_features_analytics_domain_retrieveSocialAnalyticsAsync_ts --> export_retrieveSocialAnalyticsAsync
   export_retrieveSocialAnalyticsAsync -.-> export_SocialAnalyticsObservation
