@@ -3,6 +3,16 @@ export { executeSocialActionAsync } from './features/actions/application/execute
 export { areSocialAnalyticsObservationsComparable } from './features/analytics/domain/areSocialAnalyticsObservationsComparable.js';
 export { getSocialAnalyticsCapabilitiesAsync } from './features/analytics/domain/getSocialAnalyticsCapabilitiesAsync.js';
 export { retrieveSocialAnalyticsAsync } from './features/analytics/domain/retrieveSocialAnalyticsAsync.js';
+export { createFacebookPagesProvider } from './features/facebookPages/adapters/createFacebookPagesProvider.js';
+export type {
+  FacebookGraphRequest,
+  FacebookGraphResponse,
+  FacebookPageDiscovery,
+  FacebookPagesMediaUpload,
+  FacebookPagesProvider,
+  FacebookPagesReceiptPort,
+  FacebookPagesTransport,
+} from './types/facebookPages.js';
 export type {
   SocialAction,
   SocialActionCapability,
