@@ -4,6 +4,7 @@ export { areSocialAnalyticsObservationsComparable } from './features/analytics/d
 export { getSocialAnalyticsCapabilitiesAsync } from './features/analytics/domain/getSocialAnalyticsCapabilitiesAsync.js';
 export { retrieveSocialAnalyticsAsync } from './features/analytics/domain/retrieveSocialAnalyticsAsync.js';
 export { createFacebookPagesProvider } from './features/facebookPages/adapters/createFacebookPagesProvider.js';
+export { createInstagramProfessionalProvider } from './features/instagram/adapters/createInstagramProfessionalProvider.js';
 export type {
   FacebookGraphRequest,
   FacebookGraphResponse,
@@ -14,7 +15,6 @@ export type {
   FacebookPagesProvider,
   FacebookPagesTransport,
 } from './types/facebookPages.js';
-export { createInstagramProfessionalProvider } from './features/instagram/adapters/createInstagramProfessionalProvider.js';
 export type {
   InstagramProfessionalAccount,
   InstagramProfessionalAccountPort,
