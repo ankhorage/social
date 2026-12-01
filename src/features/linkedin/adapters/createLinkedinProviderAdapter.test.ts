@@ -167,69 +167,49 @@ it('registers, uploads, and publishes owned image media with exact operation rec
 });
 
 it('maps Retry-After, media-owner, restricted-reader, and duplicate-operation outcomes without secret diagnostics', async () => {
-  const rateLimited = createLinkedinProviderAdapter(
+  await expectRateLimitedOutcomeAsync();
+  await expectMediaOwnerOutcomeAsync();
+  await expectDuplicateOperationOutcomeAsync();
+});
+
+const expectRateLimitedOutcomeAsync = async (): Promise<void> => {
+  const adapter = createLinkedinProviderAdapter(
     createOptions({
       requestAsync: () => Promise.resolve(response(429, undefined, { 'retry-after': '12' })),
     }),
   );
-  const ownerMismatch = createLinkedinProviderAdapter(
+  expect(await adapter.executeAsync(command, 'authorization-1')).toEqual({
+    state: 'rate-limited',
+    diagnostic: { code: 'linkedin-rate-limited', retryAfterSeconds: 12 },
+  });
+};
+
+const expectMediaOwnerOutcomeAsync = async (): Promise<void> => {
+  const adapter = createLinkedinProviderAdapter(
     createOptions({
       mediaOwner: 'urn:li:person:other',
       requestAsync: () => Promise.resolve(response(201)),
     }),
   );
-  const duplicateReceipt = {
-    receiptId: 'linkedin:post-1',
-    operationKey: command.operationKey,
-    tenantId: command.tenantId,
-    actorId: command.actorId,
-    authorizationRef: 'authorization-1',
-    target: memberTarget,
-    resourceId: 'urn:li:share:post-1',
-  };
-  const duplicate = createLinkedinProviderAdapter(
+  expect(await adapter.executeAsync(mediaCommand, 'authorization-1')).toEqual({
+    state: 'denied',
+    diagnostic: { code: 'linkedin-media-owner-mismatch' },
+  });
+};
+
+const expectDuplicateOperationOutcomeAsync = async (): Promise<void> => {
+  const receipt = createDuplicateReceipt();
+  const adapter = createLinkedinProviderAdapter(
     createOptions({
-      operation: {
-        state: 'completed',
-        command,
-        authorizationRef: 'authorization-1',
-        receipt: duplicateReceipt,
-      },
+      operation: { state: 'completed', command, authorizationRef: 'authorization-1', receipt },
       requestAsync: () => Promise.resolve(response(201)),
     }),
   );
-
-  expect(await rateLimited.executeAsync(command, 'authorization-1')).toEqual({
-    state: 'rate-limited',
-    diagnostic: { code: 'linkedin-rate-limited', retryAfterSeconds: 12 },
-  });
-  expect(
-    await ownerMismatch.executeAsync(
-      {
-        ...command,
-        action: {
-          kind: 'publish',
-          media: [{ mediaId: 'media-1', kind: 'image', contentType: 'image/png', byteLength: 3 }],
-        },
-      },
-      'authorization-1',
-    ),
-  ).toEqual({ state: 'denied', diagnostic: { code: 'linkedin-media-owner-mismatch' } });
-  expect(await duplicate.reconcileAsync(command, 'authorization-1')).toEqual({
+  expect(await adapter.reconcileAsync(command, 'authorization-1')).toEqual({
     state: 'found',
-    receipt: duplicateReceipt,
+    receipt,
   });
-  expect(
-    await duplicate.getCapabilitiesAsync({
-      provenance: {
-        tenantId: 'tenant-1',
-        provider: 'linkedin',
-        accountId: 'account-1',
-        targetId: 'post-1',
-      },
-      providerMetricIds: ['impressions'],
-    }),
-  ).toEqual([
+  expect(await adapter.getCapabilitiesAsync(analyticsQuery)).toEqual([
     expect.objectContaining({
       availability: {
         kind: 'unavailable',
@@ -238,7 +218,35 @@ it('maps Retry-After, media-owner, restricted-reader, and duplicate-operation ou
       },
     }),
   ]);
+};
+
+const mediaCommand: SocialActionCommand = {
+  ...command,
+  action: {
+    kind: 'publish',
+    media: [{ mediaId: 'media-1', kind: 'image', contentType: 'image/png', byteLength: 3 }],
+  },
+};
+
+const createDuplicateReceipt = () => ({
+  receiptId: 'linkedin:post-1',
+  operationKey: command.operationKey,
+  tenantId: command.tenantId,
+  actorId: command.actorId,
+  authorizationRef: 'authorization-1',
+  target: memberTarget,
+  resourceId: 'urn:li:share:post-1',
 });
+
+const analyticsQuery = {
+  provenance: {
+    tenantId: 'tenant-1',
+    provider: 'linkedin',
+    accountId: 'account-1',
+    targetId: 'post-1',
+  },
+  providerMetricIds: ['impressions'],
+} as const;
 
 /*** Create deterministic host-bound adapter inputs without OAuth credentials or network access. */
 function createOptions(input: {

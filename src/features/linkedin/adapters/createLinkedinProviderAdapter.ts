@@ -43,7 +43,7 @@ const executeAsync = async (
   options: LinkedinProviderAdapterOptions,
 ): Promise<SocialProviderExecutionDecision> => {
   const capability = await linkedinCapabilities.getAsync(command.target, options);
-  if (capability === null || !capability.enabled) {
+  if (!capability?.enabled) {
     return { state: 'denied', diagnostic: { code: 'linkedin-access-unavailable' } };
   }
   if (!capability.actions.some(({ kind }) => kind === command.action.kind)) {

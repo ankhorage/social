@@ -106,37 +106,44 @@ const uploadMediaAsync = async (
   });
   const failure = linkedinResponse.toFailure(response);
   if (failure !== null) return failure;
-  const value = response.body;
-  if (
-    typeof value !== 'object' ||
-    value === null ||
-    !('value' in value) ||
-    typeof value.value !== 'object' ||
-    value.value === null ||
-    !('uploadUrl' in value.value)
-  )
-    return {
-      state: 'provider-failed',
-      diagnostic: { code: 'linkedin-media-initialization-invalid' },
-    };
-  const mediaUrn =
-    media.kind === 'image' && 'image' in value.value
-      ? value.value.image
-      : media.kind === 'video' && 'video' in value.value
-        ? value.value.video
-        : undefined;
-  if (typeof mediaUrn !== 'string' || typeof value.value.uploadUrl !== 'string')
+  const initialization = getMediaInitialization(response.body, media.kind);
+  if (initialization === null)
     return {
       state: 'provider-failed',
       diagnostic: { code: 'linkedin-media-initialization-invalid' },
     };
   const upload = await options.transport.requestAsync({
     method: 'PUT',
-    url: value.value.uploadUrl,
+    url: initialization.uploadUrl,
     headers: { 'Content-Type': media.contentType },
     body: source.bytes,
   });
-  return linkedinResponse.toFailure(upload) ?? mediaUrn;
+  return linkedinResponse.toFailure(upload) ?? initialization.mediaUrn;
+};
+
+/*** Narrows a provider media initialization response to the exact selected media kind. */
+const getMediaInitialization = (
+  body: unknown,
+  kind: 'image' | 'video',
+): { readonly mediaUrn: string; readonly uploadUrl: string } | null => {
+  if (
+    typeof body !== 'object' ||
+    body === null ||
+    !('value' in body) ||
+    typeof body.value !== 'object' ||
+    body.value === null ||
+    !('uploadUrl' in body.value)
+  )
+    return null;
+  const mediaUrn =
+    kind === 'image' && 'image' in body.value
+      ? body.value.image
+      : kind === 'video' && 'video' in body.value
+        ? body.value.video
+        : undefined;
+  return typeof mediaUrn === 'string' && typeof body.value.uploadUrl === 'string'
+    ? { mediaUrn, uploadUrl: body.value.uploadUrl }
+    : null;
 };
 
 /*** Converts a successful response into a stable provider resource identifier. */

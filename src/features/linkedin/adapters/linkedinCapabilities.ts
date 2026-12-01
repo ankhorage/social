@@ -56,7 +56,7 @@ const hasRoleAsync = async (options: LinkedinProviderAdapterOptions): Promise<bo
       url: '/rest/organizationAcls?q=roleAssignee&state=APPROVED&count=100',
       headers: { 'Linkedin-Version': options.apiVersion, 'X-Restli-Protocol-Version': '2.0.0' },
     });
-    const body = response.body;
+    const { body } = response;
     if (
       response.status < 200 ||
       response.status >= 300 ||
@@ -66,23 +66,35 @@ const hasRoleAsync = async (options: LinkedinProviderAdapterOptions): Promise<bo
       !Array.isArray(body.elements)
     )
       return false;
-    return body.elements.some(
-      (value) =>
-        typeof value === 'object' &&
-        value !== null &&
-        'organization' in value &&
-        'roleAssignee' in value &&
-        'state' in value &&
-        'role' in value &&
-        value.organization === identity.author &&
-        value.roleAssignee === identity.member &&
-        value.state === 'APPROVED' &&
-        typeof value.role === 'string' &&
-        roles.includes(value.role as (typeof roles)[number]),
-    );
+    return body.elements.some((value) => isEligibleRole(value, identity));
   } catch {
     return false;
   }
+};
+
+/*** Validates one untrusted ACL record before comparing it with the authenticated organization identity. */
+const isEligibleRole = (
+  value: unknown,
+  identity: Extract<LinkedinProviderAdapterOptions['identity'], { readonly kind: 'organization' }>,
+): boolean => {
+  if (
+    typeof value !== 'object' ||
+    value === null ||
+    Array.isArray(value) ||
+    !('organization' in value) ||
+    !('roleAssignee' in value) ||
+    !('state' in value) ||
+    !('role' in value)
+  )
+    return false;
+  const { organization, roleAssignee, state, role } = value;
+  return (
+    organization === identity.author &&
+    roleAssignee === identity.member &&
+    state === 'APPROVED' &&
+    typeof role === 'string' &&
+    roles.some((allowedRole) => allowedRole === role)
+  );
 };
 
 /*** Matches the exact host-authenticated account and destination before any LinkedIn request. */

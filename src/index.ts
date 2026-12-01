@@ -5,6 +5,7 @@ export { getSocialAnalyticsCapabilitiesAsync } from './features/analytics/domain
 export { retrieveSocialAnalyticsAsync } from './features/analytics/domain/retrieveSocialAnalyticsAsync.js';
 export { createFacebookPagesProvider } from './features/facebookPages/adapters/createFacebookPagesProvider.js';
 export { createInstagramProfessionalProvider } from './features/instagram/adapters/createInstagramProfessionalProvider.js';
+export { createLinkedinProviderAdapter } from './features/linkedin/adapters/createLinkedinProviderAdapter.js';
 export type {
   FacebookGraphRequest,
   FacebookGraphResponse,
@@ -15,19 +16,6 @@ export type {
   FacebookPagesProvider,
   FacebookPagesTransport,
 } from './types/facebookPages.js';
-export { createLinkedinProviderAdapter } from './features/linkedin/adapters/createLinkedinProviderAdapter.js';
-export type {
-  LinkedinAccess,
-  LinkedinAuthenticatedTransport,
-  LinkedinIdentity,
-  LinkedinMediaSource,
-  LinkedinProviderAdapter,
-  LinkedinProviderAdapterOptions,
-  LinkedinOperation,
-  LinkedinOperationStore,
-  LinkedinTransportRequest,
-  LinkedinTransportResponse,
-} from './types/linkedin.js';
 export type {
   InstagramProfessionalAccount,
   InstagramProfessionalAccountPort,
@@ -43,6 +31,18 @@ export type {
   InstagramProfessionalResponse,
   InstagramProfessionalTransport,
 } from './types/instagramProfessional.js';
+export type {
+  LinkedinAccess,
+  LinkedinAuthenticatedTransport,
+  LinkedinIdentity,
+  LinkedinMediaSource,
+  LinkedinOperation,
+  LinkedinOperationStore,
+  LinkedinProviderAdapter,
+  LinkedinProviderAdapterOptions,
+  LinkedinTransportRequest,
+  LinkedinTransportResponse,
+} from './types/linkedin.js';
 export type {
   SocialAction,
   SocialActionCapability,
