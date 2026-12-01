@@ -1,0 +1,5 @@
+sequenceDiagram
+  participant participant_createFacebookPagesAnalyticsAdapter as createFacebookPagesAnalyticsAdapter
+  participant participant_createFacebookPagesProvider as createFacebookPagesProvider
+  participant_createFacebookPagesProvider->>participant_createFacebookPagesAnalyticsAdapter: createFacebookPagesAnalyticsAdapter()
+  participant_createFacebookPagesAnalyticsAdapter-->>participant_createFacebookPagesProvider: return

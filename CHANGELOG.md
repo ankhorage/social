@@ -1,5 +1,15 @@
 # @ankhorage/social
 
+## 0.4.0
+
+### Minor Changes
+
+- 0790b4b: Add a host-authenticated Facebook Pages provider for Page discovery, publishing, interactions, reconciliation, and eligible organic insights.
+
+### Patch Changes
+
+- 10967b7: Prevent Facebook Pages retries from duplicating provider effects after receipt persistence is uncertain.
+
 ## 0.3.0
 
 ### Minor Changes

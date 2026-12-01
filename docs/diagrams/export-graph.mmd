@@ -5,12 +5,25 @@ graph LR
   module_src_features_analytics_domain_getSocialAnalyticsCapabilitiesAsync_ts["src/features/analytics/domain/getSocialAnalyticsCapabilitiesAsync.ts"]
   module_src_features_analytics_domain_retrieveSocialAnalyticsAsync_ts["src/features/analytics/domain/retrieveSocialAnalyticsAsync.ts"]
   module_src_features_analytics_domain_socialAnalytics_test_ts["src/features/analytics/domain/socialAnalytics.test.ts"]
+  module_src_features_facebookPages_adapters_asFacebookRecord_ts["src/features/facebookPages/adapters/asFacebookRecord.ts"]
+  module_src_features_facebookPages_adapters_createFacebookPagesAnalyticsAdapter_ts["src/features/facebookPages/adapters/createFacebookPagesAnalyticsAdapter.ts"]
+  module_src_features_facebookPages_adapters_createFacebookPagesProvider_test_ts["src/features/facebookPages/adapters/createFacebookPagesProvider.test.ts"]
+  module_src_features_facebookPages_adapters_createFacebookPagesProvider_ts["src/features/facebookPages/adapters/createFacebookPagesProvider.ts"]
+  module_src_features_facebookPages_adapters_facebookPagesOperations_ts["src/features/facebookPages/adapters/facebookPagesOperations.ts"]
+  module_src_features_facebookPages_adapters_facebookPagesResponse_ts["src/features/facebookPages/adapters/facebookPagesResponse.ts"]
+  module_src_features_facebookPages_adapters_isFacebookPageTarget_ts["src/features/facebookPages/adapters/isFacebookPageTarget.ts"]
   module_src_index_ts["src/index.ts"]
+  module_src_types_facebookPages_ts["src/types/facebookPages.ts"]
   module_src_types_social_ts["src/types/social.ts"]
   module_src_types_socialAnalytics_ts["src/types/socialAnalytics.ts"]
   export_areSocialAnalyticsObservationsComparable["areSocialAnalyticsObservationsComparable"]
   module_src_features_analytics_domain_areSocialAnalyticsObservationsComparable_ts --> export_areSocialAnalyticsObservationsComparable
   export_areSocialAnalyticsObservationsComparable -.-> export_SocialAnalyticsObservation
+  export_createFacebookPagesProvider["createFacebookPagesProvider"]
+  module_src_features_facebookPages_adapters_createFacebookPagesProvider_ts --> export_createFacebookPagesProvider
+  export_createFacebookPagesProvider -.-> export_FacebookPagesOperationStore
+  export_createFacebookPagesProvider -.-> export_FacebookPagesProvider
+  export_createFacebookPagesProvider -.-> export_FacebookPagesTransport
   export_executeSocialActionAsync["executeSocialActionAsync"]
   module_src_features_actions_application_executeSocialActionAsync_ts --> export_executeSocialActionAsync
   export_executeSocialActionAsync -.-> export_SocialActionCommand
@@ -18,6 +31,34 @@ graph LR
   export_executeSocialActionAsync -.-> export_SocialExecutionDecision
   export_executeSocialActionAsync -.-> export_SocialMediaPreflightPort
   export_executeSocialActionAsync -.-> export_SocialProviderPort
+  export_FacebookGraphRequest["FacebookGraphRequest"]
+  module_src_types_facebookPages_ts --> export_FacebookGraphRequest
+  export_FacebookGraphRequest -.-> export_SocialTargetRef
+  export_FacebookGraphResponse["FacebookGraphResponse"]
+  module_src_types_facebookPages_ts --> export_FacebookGraphResponse
+  export_FacebookPageDiscovery["FacebookPageDiscovery"]
+  module_src_types_facebookPages_ts --> export_FacebookPageDiscovery
+  export_FacebookPageDiscovery -.-> export_SocialTargetRef
+  export_FacebookPagesMediaUpload["FacebookPagesMediaUpload"]
+  module_src_types_facebookPages_ts --> export_FacebookPagesMediaUpload
+  export_FacebookPagesMediaUpload -.-> export_SocialTargetRef
+  export_FacebookPagesOperation["FacebookPagesOperation"]
+  module_src_types_facebookPages_ts --> export_FacebookPagesOperation
+  export_FacebookPagesOperationStore["FacebookPagesOperationStore"]
+  module_src_types_facebookPages_ts --> export_FacebookPagesOperationStore
+  export_FacebookPagesOperationStore -.-> export_FacebookPagesOperation
+  export_FacebookPagesOperationStore -.-> export_SocialActionCommand
+  export_FacebookPagesProvider["FacebookPagesProvider"]
+  module_src_types_facebookPages_ts --> export_FacebookPagesProvider
+  export_FacebookPagesProvider -.-> export_FacebookPageDiscovery
+  export_FacebookPagesProvider -.-> export_SocialAnalyticsAdapter
+  export_FacebookPagesProvider -.-> export_SocialProviderPort
+  export_FacebookPagesProvider -.-> export_SocialTargetRef
+  export_FacebookPagesTransport["FacebookPagesTransport"]
+  module_src_types_facebookPages_ts --> export_FacebookPagesTransport
+  export_FacebookPagesTransport -.-> export_FacebookGraphRequest
+  export_FacebookPagesTransport -.-> export_FacebookGraphResponse
+  export_FacebookPagesTransport -.-> export_FacebookPagesMediaUpload
   export_getSocialAnalyticsCapabilitiesAsync["getSocialAnalyticsCapabilitiesAsync"]
   module_src_features_analytics_domain_getSocialAnalyticsCapabilitiesAsync_ts --> export_getSocialAnalyticsCapabilitiesAsync
   export_getSocialAnalyticsCapabilitiesAsync -.-> export_SocialAnalyticsCapability

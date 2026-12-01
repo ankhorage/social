@@ -1,8 +1,11 @@
 sequenceDiagram
   participant participant_assertEveryRequestedMetricHasCapability as assertEveryRequestedMetricHasCapability
+  participant participant_getCapabilities as getCapabilities
   participant participant_getCapabilitiesAsync as getCapabilitiesAsync
   participant participant_getSocialAnalyticsCapabilitiesAsync as getSocialAnalyticsCapabilitiesAsync
   participant_getSocialAnalyticsCapabilitiesAsync->>participant_getCapabilitiesAsync: input.adapter.getCapabilitiesAsync()
+  participant_getCapabilitiesAsync->>participant_getCapabilities: getCapabilities()
+  participant_getCapabilities-->>participant_getCapabilitiesAsync: return
   participant_getCapabilitiesAsync-->>participant_getSocialAnalyticsCapabilitiesAsync: return
   participant_getSocialAnalyticsCapabilitiesAsync->>participant_assertEveryRequestedMetricHasCapability: assertEveryRequestedMetricHasCapability()
   participant_assertEveryRequestedMetricHasCapability-->>participant_getSocialAnalyticsCapabilitiesAsync: return

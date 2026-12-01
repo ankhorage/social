@@ -40,6 +40,44 @@
     "structuredRows": []
   },
   {
+    "name": "createFacebookPagesProvider",
+    "title": null,
+    "description": "Creates a Facebook Pages-only Graph adapter with host-owned authentication and durable receipts.",
+    "isReadme": false,
+    "see": [],
+    "security": [],
+    "kind": "value",
+    "modulePath": "src/features/facebookPages/adapters/createFacebookPagesProvider.ts",
+    "sourceLocation": {
+      "filePath": "src/features/facebookPages/adapters/createFacebookPagesProvider.ts",
+      "line": 26,
+      "column": 14
+    },
+    "exportPaths": ["src/index.ts"],
+    "relatedSymbols": [
+      "FacebookPagesOperationStore",
+      "FacebookPagesProvider",
+      "FacebookPagesTransport"
+    ],
+    "signatures": [
+      {
+        "label": "(input: { readonly transport: FacebookPagesTransport; readonly operations: FacebookPagesOperationStore; }) => FacebookPagesProvider",
+        "parameters": [
+          {
+            "name": "input",
+            "type": "{ readonly transport: FacebookPagesTransport; readonly operations: FacebookPagesOperationStore; }",
+            "required": true,
+            "description": null
+          }
+        ],
+        "returnType": "FacebookPagesProvider",
+        "returnDescription": null
+      }
+    ],
+    "members": [],
+    "structuredRows": []
+  },
+  {
     "name": "executeSocialActionAsync",
     "title": null,
     "description": "Preflight, authorize, reconcile, and execute one provider-neutral social effect.",
@@ -95,6 +133,367 @@
       }
     ],
     "members": [],
+    "structuredRows": []
+  },
+  {
+    "name": "FacebookGraphRequest",
+    "title": null,
+    "description": "A Graph request whose account binding is resolved only by the trusted host transport.",
+    "isReadme": false,
+    "see": [],
+    "security": [],
+    "kind": "type",
+    "modulePath": "src/types/facebookPages.ts",
+    "sourceLocation": {
+      "filePath": "src/types/facebookPages.ts",
+      "line": 16,
+      "column": 1
+    },
+    "exportPaths": ["src/index.ts"],
+    "relatedSymbols": ["SocialTargetRef"],
+    "signatures": [],
+    "members": [
+      {
+        "name": "accountId",
+        "kind": "property",
+        "type": "string",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "authorizationRef",
+        "kind": "property",
+        "type": "string | undefined",
+        "required": false,
+        "description": null
+      },
+      {
+        "name": "form",
+        "kind": "property",
+        "type": "Readonly<Record<string, string>> | undefined",
+        "required": false,
+        "description": null
+      },
+      {
+        "name": "method",
+        "kind": "property",
+        "type": "\"GET\" | \"POST\"",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "path",
+        "kind": "property",
+        "type": "string",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "query",
+        "kind": "property",
+        "type": "Readonly<Record<string, string>> | undefined",
+        "required": false,
+        "description": null
+      },
+      {
+        "name": "target",
+        "kind": "property",
+        "type": "SocialTargetRef | undefined",
+        "required": false,
+        "description": null
+      }
+    ],
+    "structuredRows": []
+  },
+  {
+    "name": "FacebookGraphResponse",
+    "title": null,
+    "description": "A redacted Graph response available to a provider adapter.",
+    "isReadme": false,
+    "see": [],
+    "security": [],
+    "kind": "type",
+    "modulePath": "src/types/facebookPages.ts",
+    "sourceLocation": {
+      "filePath": "src/types/facebookPages.ts",
+      "line": 27,
+      "column": 1
+    },
+    "exportPaths": ["src/index.ts"],
+    "relatedSymbols": [],
+    "signatures": [],
+    "members": [
+      {
+        "name": "body",
+        "kind": "property",
+        "type": "unknown",
+        "required": false,
+        "description": null
+      },
+      {
+        "name": "headers",
+        "kind": "property",
+        "type": "Readonly<Record<string, string>> | undefined",
+        "required": false,
+        "description": null
+      },
+      {
+        "name": "status",
+        "kind": "property",
+        "type": "number",
+        "required": true,
+        "description": null
+      }
+    ],
+    "structuredRows": []
+  },
+  {
+    "name": "FacebookPageDiscovery",
+    "title": null,
+    "description": "One discovered Facebook Page and its current task eligibility.",
+    "isReadme": false,
+    "see": [],
+    "security": [],
+    "kind": "type",
+    "modulePath": "src/types/facebookPages.ts",
+    "sourceLocation": {
+      "filePath": "src/types/facebookPages.ts",
+      "line": 68,
+      "column": 1
+    },
+    "exportPaths": ["src/index.ts"],
+    "relatedSymbols": ["SocialTargetRef"],
+    "signatures": [],
+    "members": [
+      {
+        "name": "eligible",
+        "kind": "property",
+        "type": "boolean",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "name",
+        "kind": "property",
+        "type": "string",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "target",
+        "kind": "property",
+        "type": "SocialTargetRef",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "tasks",
+        "kind": "property",
+        "type": "readonly string[]",
+        "required": true,
+        "description": null
+      }
+    ],
+    "structuredRows": []
+  },
+  {
+    "name": "FacebookPagesMediaUpload",
+    "title": null,
+    "description": "An opaque media handoff performed by the host's authenticated media transport.",
+    "isReadme": false,
+    "see": [],
+    "security": [],
+    "kind": "type",
+    "modulePath": "src/types/facebookPages.ts",
+    "sourceLocation": {
+      "filePath": "src/types/facebookPages.ts",
+      "line": 34,
+      "column": 1
+    },
+    "exportPaths": ["src/index.ts"],
+    "relatedSymbols": ["SocialTargetRef"],
+    "signatures": [],
+    "members": [
+      {
+        "name": "authorizationRef",
+        "kind": "property",
+        "type": "string",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "contentType",
+        "kind": "property",
+        "type": "string",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "kind",
+        "kind": "property",
+        "type": "\"image\" | \"video\"",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "mediaId",
+        "kind": "property",
+        "type": "string",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "target",
+        "kind": "property",
+        "type": "SocialTargetRef",
+        "required": true,
+        "description": null
+      }
+    ],
+    "structuredRows": []
+  },
+  {
+    "name": "FacebookPagesOperation",
+    "title": null,
+    "description": "A durable Facebook operation record that prevents a missing receipt from authorizing another effect.",
+    "isReadme": false,
+    "see": [],
+    "security": [],
+    "kind": "unknown",
+    "modulePath": "src/types/facebookPages.ts",
+    "sourceLocation": {
+      "filePath": "src/types/facebookPages.ts",
+      "line": 43,
+      "column": 1
+    },
+    "exportPaths": ["src/index.ts"],
+    "relatedSymbols": [],
+    "signatures": [],
+    "members": [],
+    "structuredRows": []
+  },
+  {
+    "name": "FacebookPagesOperationStore",
+    "title": null,
+    "description": "Stores exact Facebook operation state at the provider boundary before an external effect begins.",
+    "isReadme": false,
+    "see": [],
+    "security": [],
+    "kind": "type",
+    "modulePath": "src/types/facebookPages.ts",
+    "sourceLocation": {
+      "filePath": "src/types/facebookPages.ts",
+      "line": 62,
+      "column": 1
+    },
+    "exportPaths": ["src/index.ts"],
+    "relatedSymbols": ["FacebookPagesOperation", "SocialActionCommand"],
+    "signatures": [],
+    "members": [
+      {
+        "name": "getAsync",
+        "kind": "property",
+        "type": "(command: SocialActionCommand) => Promise<FacebookPagesOperation | null>",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "saveAsync",
+        "kind": "property",
+        "type": "(operation: FacebookPagesOperation) => Promise<void>",
+        "required": true,
+        "description": null
+      }
+    ],
+    "structuredRows": []
+  },
+  {
+    "name": "FacebookPagesProvider",
+    "title": null,
+    "description": "The public Facebook Pages provider bundle.",
+    "isReadme": false,
+    "see": [],
+    "security": [],
+    "kind": "type",
+    "modulePath": "src/types/facebookPages.ts",
+    "sourceLocation": {
+      "filePath": "src/types/facebookPages.ts",
+      "line": 76,
+      "column": 1
+    },
+    "exportPaths": ["src/index.ts"],
+    "relatedSymbols": [
+      "FacebookPageDiscovery",
+      "SocialAnalyticsAdapter",
+      "SocialProviderPort",
+      "SocialTargetRef"
+    ],
+    "signatures": [],
+    "members": [
+      {
+        "name": "analytics",
+        "kind": "property",
+        "type": "SocialAnalyticsAdapter",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "discoverPagesAsync",
+        "kind": "property",
+        "type": "(accountId: string) => Promise<readonly FacebookPageDiscovery[]>",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "lookupPostAsync",
+        "kind": "property",
+        "type": "(input: { readonly target: SocialTargetRef; readonly authorizationRef: string; readonly postId: string; }) => Promise<{ readonly id: string; readonly url?: string; } | null>",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "provider",
+        "kind": "property",
+        "type": "SocialProviderPort",
+        "required": true,
+        "description": null
+      }
+    ],
+    "structuredRows": []
+  },
+  {
+    "name": "FacebookPagesTransport",
+    "title": null,
+    "description": "A host-owned authenticated Graph API boundary. It never exposes a token to Social.",
+    "isReadme": false,
+    "see": [],
+    "security": [],
+    "kind": "type",
+    "modulePath": "src/types/facebookPages.ts",
+    "sourceLocation": {
+      "filePath": "src/types/facebookPages.ts",
+      "line": 10,
+      "column": 1
+    },
+    "exportPaths": ["src/index.ts"],
+    "relatedSymbols": ["FacebookGraphRequest", "FacebookGraphResponse", "FacebookPagesMediaUpload"],
+    "signatures": [],
+    "members": [
+      {
+        "name": "requestAsync",
+        "kind": "property",
+        "type": "(request: FacebookGraphRequest) => Promise<FacebookGraphResponse>",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "uploadMediaAsync",
+        "kind": "property",
+        "type": "(input: FacebookPagesMediaUpload) => Promise<FacebookGraphResponse>",
+        "required": true,
+        "description": null
+      }
+    ],
     "structuredRows": []
   },
   {

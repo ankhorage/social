@@ -18,7 +18,7 @@
     {
       "id": "npm",
       "label": "npm",
-      "value": "v0.3.0",
+      "value": "v0.4.0",
       "color": "cb3837"
     },
     {
@@ -114,12 +114,75 @@
       "exports": []
     },
     {
+      "path": "src/features/facebookPages/adapters/asFacebookRecord.ts",
+      "isEntrypoint": false,
+      "dependencies": [],
+      "exports": ["asFacebookRecord"]
+    },
+    {
+      "path": "src/features/facebookPages/adapters/createFacebookPagesAnalyticsAdapter.ts",
+      "isEntrypoint": false,
+      "dependencies": [
+        "src/features/facebookPages/adapters/asFacebookRecord.ts",
+        "src/types/facebookPages.ts",
+        "src/types/socialAnalytics.ts"
+      ],
+      "exports": ["createFacebookPagesAnalyticsAdapter"]
+    },
+    {
+      "path": "src/features/facebookPages/adapters/createFacebookPagesProvider.test.ts",
+      "isEntrypoint": false,
+      "dependencies": ["src/index.ts"],
+      "exports": []
+    },
+    {
+      "path": "src/features/facebookPages/adapters/createFacebookPagesProvider.ts",
+      "isEntrypoint": false,
+      "dependencies": [
+        "src/features/facebookPages/adapters/asFacebookRecord.ts",
+        "src/features/facebookPages/adapters/createFacebookPagesAnalyticsAdapter.ts",
+        "src/features/facebookPages/adapters/facebookPagesOperations.ts",
+        "src/features/facebookPages/adapters/facebookPagesResponse.ts",
+        "src/features/facebookPages/adapters/isFacebookPageTarget.ts",
+        "src/types/facebookPages.ts",
+        "src/types/social.ts"
+      ],
+      "exports": ["createFacebookPagesProvider"]
+    },
+    {
+      "path": "src/features/facebookPages/adapters/facebookPagesOperations.ts",
+      "isEntrypoint": false,
+      "dependencies": ["src/types/facebookPages.ts", "src/types/social.ts"],
+      "exports": ["facebookPagesOperations"]
+    },
+    {
+      "path": "src/features/facebookPages/adapters/facebookPagesResponse.ts",
+      "isEntrypoint": false,
+      "dependencies": ["src/types/facebookPages.ts", "src/types/social.ts"],
+      "exports": ["facebookPagesResponse"]
+    },
+    {
+      "path": "src/features/facebookPages/adapters/isFacebookPageTarget.ts",
+      "isEntrypoint": false,
+      "dependencies": ["src/types/social.ts"],
+      "exports": ["isFacebookPageTarget"]
+    },
+    {
       "path": "src/index.ts",
       "isEntrypoint": true,
       "dependencies": [],
       "exports": [
         "areSocialAnalyticsObservationsComparable",
+        "createFacebookPagesProvider",
         "executeSocialActionAsync",
+        "FacebookGraphRequest",
+        "FacebookGraphResponse",
+        "FacebookPageDiscovery",
+        "FacebookPagesMediaUpload",
+        "FacebookPagesOperation",
+        "FacebookPagesOperationStore",
+        "FacebookPagesProvider",
+        "FacebookPagesTransport",
         "getSocialAnalyticsCapabilitiesAsync",
         "retrieveSocialAnalyticsAsync",
         "SocialAction",
@@ -152,6 +215,21 @@
         "SocialReceipt",
         "SocialReconciliationDecision",
         "SocialTargetRef"
+      ]
+    },
+    {
+      "path": "src/types/facebookPages.ts",
+      "isEntrypoint": false,
+      "dependencies": ["src/types/social.ts", "src/types/socialAnalytics.ts"],
+      "exports": [
+        "FacebookGraphRequest",
+        "FacebookGraphResponse",
+        "FacebookPageDiscovery",
+        "FacebookPagesMediaUpload",
+        "FacebookPagesOperation",
+        "FacebookPagesOperationStore",
+        "FacebookPagesProvider",
+        "FacebookPagesTransport"
       ]
     },
     {
@@ -241,6 +319,44 @@
       "structuredRows": []
     },
     {
+      "name": "createFacebookPagesProvider",
+      "title": null,
+      "description": "Creates a Facebook Pages-only Graph adapter with host-owned authentication and durable receipts.",
+      "isReadme": false,
+      "see": [],
+      "security": [],
+      "kind": "value",
+      "modulePath": "src/features/facebookPages/adapters/createFacebookPagesProvider.ts",
+      "sourceLocation": {
+        "filePath": "src/features/facebookPages/adapters/createFacebookPagesProvider.ts",
+        "line": 26,
+        "column": 14
+      },
+      "exportPaths": ["src/index.ts"],
+      "relatedSymbols": [
+        "FacebookPagesOperationStore",
+        "FacebookPagesProvider",
+        "FacebookPagesTransport"
+      ],
+      "signatures": [
+        {
+          "label": "(input: { readonly transport: FacebookPagesTransport; readonly operations: FacebookPagesOperationStore; }) => FacebookPagesProvider",
+          "parameters": [
+            {
+              "name": "input",
+              "type": "{ readonly transport: FacebookPagesTransport; readonly operations: FacebookPagesOperationStore; }",
+              "required": true,
+              "description": null
+            }
+          ],
+          "returnType": "FacebookPagesProvider",
+          "returnDescription": null
+        }
+      ],
+      "members": [],
+      "structuredRows": []
+    },
+    {
       "name": "executeSocialActionAsync",
       "title": null,
       "description": "Preflight, authorize, reconcile, and execute one provider-neutral social effect.",
@@ -296,6 +412,371 @@
         }
       ],
       "members": [],
+      "structuredRows": []
+    },
+    {
+      "name": "FacebookGraphRequest",
+      "title": null,
+      "description": "A Graph request whose account binding is resolved only by the trusted host transport.",
+      "isReadme": false,
+      "see": [],
+      "security": [],
+      "kind": "type",
+      "modulePath": "src/types/facebookPages.ts",
+      "sourceLocation": {
+        "filePath": "src/types/facebookPages.ts",
+        "line": 16,
+        "column": 1
+      },
+      "exportPaths": ["src/index.ts"],
+      "relatedSymbols": ["SocialTargetRef"],
+      "signatures": [],
+      "members": [
+        {
+          "name": "accountId",
+          "kind": "property",
+          "type": "string",
+          "required": true,
+          "description": null
+        },
+        {
+          "name": "authorizationRef",
+          "kind": "property",
+          "type": "string | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "form",
+          "kind": "property",
+          "type": "Readonly<Record<string, string>> | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "method",
+          "kind": "property",
+          "type": "\"GET\" | \"POST\"",
+          "required": true,
+          "description": null
+        },
+        {
+          "name": "path",
+          "kind": "property",
+          "type": "string",
+          "required": true,
+          "description": null
+        },
+        {
+          "name": "query",
+          "kind": "property",
+          "type": "Readonly<Record<string, string>> | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "target",
+          "kind": "property",
+          "type": "SocialTargetRef | undefined",
+          "required": false,
+          "description": null
+        }
+      ],
+      "structuredRows": []
+    },
+    {
+      "name": "FacebookGraphResponse",
+      "title": null,
+      "description": "A redacted Graph response available to a provider adapter.",
+      "isReadme": false,
+      "see": [],
+      "security": [],
+      "kind": "type",
+      "modulePath": "src/types/facebookPages.ts",
+      "sourceLocation": {
+        "filePath": "src/types/facebookPages.ts",
+        "line": 27,
+        "column": 1
+      },
+      "exportPaths": ["src/index.ts"],
+      "relatedSymbols": [],
+      "signatures": [],
+      "members": [
+        {
+          "name": "body",
+          "kind": "property",
+          "type": "unknown",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "headers",
+          "kind": "property",
+          "type": "Readonly<Record<string, string>> | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "status",
+          "kind": "property",
+          "type": "number",
+          "required": true,
+          "description": null
+        }
+      ],
+      "structuredRows": []
+    },
+    {
+      "name": "FacebookPageDiscovery",
+      "title": null,
+      "description": "One discovered Facebook Page and its current task eligibility.",
+      "isReadme": false,
+      "see": [],
+      "security": [],
+      "kind": "type",
+      "modulePath": "src/types/facebookPages.ts",
+      "sourceLocation": {
+        "filePath": "src/types/facebookPages.ts",
+        "line": 68,
+        "column": 1
+      },
+      "exportPaths": ["src/index.ts"],
+      "relatedSymbols": ["SocialTargetRef"],
+      "signatures": [],
+      "members": [
+        {
+          "name": "eligible",
+          "kind": "property",
+          "type": "boolean",
+          "required": true,
+          "description": null
+        },
+        {
+          "name": "name",
+          "kind": "property",
+          "type": "string",
+          "required": true,
+          "description": null
+        },
+        {
+          "name": "target",
+          "kind": "property",
+          "type": "SocialTargetRef",
+          "required": true,
+          "description": null
+        },
+        {
+          "name": "tasks",
+          "kind": "property",
+          "type": "readonly string[]",
+          "required": true,
+          "description": null
+        }
+      ],
+      "structuredRows": []
+    },
+    {
+      "name": "FacebookPagesMediaUpload",
+      "title": null,
+      "description": "An opaque media handoff performed by the host's authenticated media transport.",
+      "isReadme": false,
+      "see": [],
+      "security": [],
+      "kind": "type",
+      "modulePath": "src/types/facebookPages.ts",
+      "sourceLocation": {
+        "filePath": "src/types/facebookPages.ts",
+        "line": 34,
+        "column": 1
+      },
+      "exportPaths": ["src/index.ts"],
+      "relatedSymbols": ["SocialTargetRef"],
+      "signatures": [],
+      "members": [
+        {
+          "name": "authorizationRef",
+          "kind": "property",
+          "type": "string",
+          "required": true,
+          "description": null
+        },
+        {
+          "name": "contentType",
+          "kind": "property",
+          "type": "string",
+          "required": true,
+          "description": null
+        },
+        {
+          "name": "kind",
+          "kind": "property",
+          "type": "\"image\" | \"video\"",
+          "required": true,
+          "description": null
+        },
+        {
+          "name": "mediaId",
+          "kind": "property",
+          "type": "string",
+          "required": true,
+          "description": null
+        },
+        {
+          "name": "target",
+          "kind": "property",
+          "type": "SocialTargetRef",
+          "required": true,
+          "description": null
+        }
+      ],
+      "structuredRows": []
+    },
+    {
+      "name": "FacebookPagesOperation",
+      "title": null,
+      "description": "A durable Facebook operation record that prevents a missing receipt from authorizing another effect.",
+      "isReadme": false,
+      "see": [],
+      "security": [],
+      "kind": "unknown",
+      "modulePath": "src/types/facebookPages.ts",
+      "sourceLocation": {
+        "filePath": "src/types/facebookPages.ts",
+        "line": 43,
+        "column": 1
+      },
+      "exportPaths": ["src/index.ts"],
+      "relatedSymbols": [],
+      "signatures": [],
+      "members": [],
+      "structuredRows": []
+    },
+    {
+      "name": "FacebookPagesOperationStore",
+      "title": null,
+      "description": "Stores exact Facebook operation state at the provider boundary before an external effect begins.",
+      "isReadme": false,
+      "see": [],
+      "security": [],
+      "kind": "type",
+      "modulePath": "src/types/facebookPages.ts",
+      "sourceLocation": {
+        "filePath": "src/types/facebookPages.ts",
+        "line": 62,
+        "column": 1
+      },
+      "exportPaths": ["src/index.ts"],
+      "relatedSymbols": ["FacebookPagesOperation", "SocialActionCommand"],
+      "signatures": [],
+      "members": [
+        {
+          "name": "getAsync",
+          "kind": "property",
+          "type": "(command: SocialActionCommand) => Promise<FacebookPagesOperation | null>",
+          "required": true,
+          "description": null
+        },
+        {
+          "name": "saveAsync",
+          "kind": "property",
+          "type": "(operation: FacebookPagesOperation) => Promise<void>",
+          "required": true,
+          "description": null
+        }
+      ],
+      "structuredRows": []
+    },
+    {
+      "name": "FacebookPagesProvider",
+      "title": null,
+      "description": "The public Facebook Pages provider bundle.",
+      "isReadme": false,
+      "see": [],
+      "security": [],
+      "kind": "type",
+      "modulePath": "src/types/facebookPages.ts",
+      "sourceLocation": {
+        "filePath": "src/types/facebookPages.ts",
+        "line": 76,
+        "column": 1
+      },
+      "exportPaths": ["src/index.ts"],
+      "relatedSymbols": [
+        "FacebookPageDiscovery",
+        "SocialAnalyticsAdapter",
+        "SocialProviderPort",
+        "SocialTargetRef"
+      ],
+      "signatures": [],
+      "members": [
+        {
+          "name": "analytics",
+          "kind": "property",
+          "type": "SocialAnalyticsAdapter",
+          "required": true,
+          "description": null
+        },
+        {
+          "name": "discoverPagesAsync",
+          "kind": "property",
+          "type": "(accountId: string) => Promise<readonly FacebookPageDiscovery[]>",
+          "required": true,
+          "description": null
+        },
+        {
+          "name": "lookupPostAsync",
+          "kind": "property",
+          "type": "(input: { readonly target: SocialTargetRef; readonly authorizationRef: string; readonly postId: string; }) => Promise<{ readonly id: string; readonly url?: string; } | null>",
+          "required": true,
+          "description": null
+        },
+        {
+          "name": "provider",
+          "kind": "property",
+          "type": "SocialProviderPort",
+          "required": true,
+          "description": null
+        }
+      ],
+      "structuredRows": []
+    },
+    {
+      "name": "FacebookPagesTransport",
+      "title": null,
+      "description": "A host-owned authenticated Graph API boundary. It never exposes a token to Social.",
+      "isReadme": false,
+      "see": [],
+      "security": [],
+      "kind": "type",
+      "modulePath": "src/types/facebookPages.ts",
+      "sourceLocation": {
+        "filePath": "src/types/facebookPages.ts",
+        "line": 10,
+        "column": 1
+      },
+      "exportPaths": ["src/index.ts"],
+      "relatedSymbols": [
+        "FacebookGraphRequest",
+        "FacebookGraphResponse",
+        "FacebookPagesMediaUpload"
+      ],
+      "signatures": [],
+      "members": [
+        {
+          "name": "requestAsync",
+          "kind": "property",
+          "type": "(request: FacebookGraphRequest) => Promise<FacebookGraphResponse>",
+          "required": true,
+          "description": null
+        },
+        {
+          "name": "uploadMediaAsync",
+          "kind": "property",
+          "type": "(input: FacebookPagesMediaUpload) => Promise<FacebookGraphResponse>",
+          "required": true,
+          "description": null
+        }
+      ],
       "structuredRows": []
     },
     {
@@ -1906,6 +2387,259 @@
         "line": 212,
         "column": 7
       }
+    },
+    {
+      "name": "asFacebookRecord",
+      "description": "Narrows Graph JSON response fragments to object records.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/facebookPages/adapters/asFacebookRecord.ts",
+        "line": 2,
+        "column": 14
+      }
+    },
+    {
+      "name": "createFacebookPagesAnalyticsAdapter",
+      "description": "Creates the Facebook-native adapter for eligible organic Page and post insights.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/facebookPages/adapters/createFacebookPagesAnalyticsAdapter.ts",
+        "line": 18,
+        "column": 14
+      }
+    },
+    {
+      "name": "getCapabilities",
+      "description": "Declares native organic metrics and marks every other provider metric unsupported.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/facebookPages/adapters/createFacebookPagesAnalyticsAdapter.ts",
+        "line": 26,
+        "column": 7
+      }
+    },
+    {
+      "name": "retrieveAsync",
+      "description": "Retrieves Page or post organic insight values while preserving native metric names.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/facebookPages/adapters/createFacebookPagesAnalyticsAdapter.ts",
+        "line": 36,
+        "column": 7
+      }
+    },
+    {
+      "name": "getMetric",
+      "description": "Supplies native metric meaning only for the explicitly supported organic Graph metrics.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/facebookPages/adapters/createFacebookPagesAnalyticsAdapter.ts",
+        "line": 66,
+        "column": 7
+      }
+    },
+    {
+      "name": "getInsightValues",
+      "description": "Extracts latest finite native metric values from a Graph insights response.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/facebookPages/adapters/createFacebookPagesAnalyticsAdapter.ts",
+        "line": 73,
+        "column": 7
+      }
+    },
+    {
+      "name": "execute",
+      "description": "Dispatches an authorized Page publish without leaking host credential material into the test.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/facebookPages/adapters/createFacebookPagesProvider.test.ts",
+        "line": 145,
+        "column": 7
+      }
+    },
+    {
+      "name": "createFacebookPagesProvider",
+      "description": "Creates a Facebook Pages-only Graph adapter with host-owned authentication and durable receipts.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/facebookPages/adapters/createFacebookPagesProvider.ts",
+        "line": 26,
+        "column": 14
+      }
+    },
+    {
+      "name": "discoverPagesAsync",
+      "description": "Discovers Pages available through one opaque authorized account without exposing credentials.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/facebookPages/adapters/createFacebookPagesProvider.ts",
+        "line": 43,
+        "column": 7
+      }
+    },
+    {
+      "name": "getCapabilityAsync",
+      "description": "Resolves a page-bound capability matrix and rejects personal Timeline targets by construction.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/facebookPages/adapters/createFacebookPagesProvider.ts",
+        "line": 57,
+        "column": 7
+      }
+    },
+    {
+      "name": "executeAsync",
+      "description": "Executes one currently supported Page operation and persists its exact operation receipt.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/facebookPages/adapters/createFacebookPagesProvider.ts",
+        "line": 99,
+        "column": 7
+      }
+    },
+    {
+      "name": "executeWithOperationAsync",
+      "description": "Starts a durable operation before a Page mutation and blocks an already recorded operation.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/facebookPages/adapters/createFacebookPagesProvider.ts",
+        "line": 115,
+        "column": 7
+      }
+    },
+    {
+      "name": "executeStartedOperationAsync",
+      "description": "Executes an operation that has a durable started record and completes it only after receipt persistence.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/facebookPages/adapters/createFacebookPagesProvider.ts",
+        "line": 151,
+        "column": 7
+      }
+    },
+    {
+      "name": "performActionAsync",
+      "description": "Sends Graph requests for only the Page operations represented by the neutral Social action union.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/facebookPages/adapters/createFacebookPagesProvider.ts",
+        "line": 187,
+        "column": 7
+      }
+    },
+    {
+      "name": "publishAsync",
+      "description": "Publishes Page feed, photo, or video content through documented Graph API resources.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/facebookPages/adapters/createFacebookPagesProvider.ts",
+        "line": 217,
+        "column": 7
+      }
+    },
+    {
+      "name": "lookupPostAsync",
+      "description": "Looks up Page-owned post metadata and refuses IDs not owned by the explicitly selected Page.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/facebookPages/adapters/createFacebookPagesProvider.ts",
+        "line": 265,
+        "column": 7
+      }
+    },
+    {
+      "name": "getPages",
+      "description": "Parses the limited Page array shape returned by the documented `/me/accounts` endpoint.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/facebookPages/adapters/createFacebookPagesProvider.ts",
+        "line": 295,
+        "column": 7
+      }
+    },
+    {
+      "name": "isMatchingOperation",
+      "description": "Verifies that a durable operation retains the exact authorization and Social command identity.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/facebookPages/adapters/facebookPagesOperations.ts",
+        "line": 53,
+        "column": 7
+      }
+    },
+    {
+      "name": "isSameTarget",
+      "description": "Compares every Page target component before considering a durable operation authoritative.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/facebookPages/adapters/facebookPagesOperations.ts",
+        "line": 65,
+        "column": 7
+      }
+    },
+    {
+      "name": "getGraphErrorCode",
+      "description": "Reads Graph's OAuth error code without exposing its message, trace, or token details.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/facebookPages/adapters/facebookPagesResponse.ts",
+        "line": 60,
+        "column": 7
+      }
+    },
+    {
+      "name": "getRetryAfterSeconds",
+      "description": "Converts a Retry-After response header into a bounded integer delay.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/facebookPages/adapters/facebookPagesResponse.ts",
+        "line": 67,
+        "column": 7
+      }
+    },
+    {
+      "name": "asRecord",
+      "description": "Narrows Graph JSON fragments to ordinary records without retaining provider payloads.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/facebookPages/adapters/facebookPagesResponse.ts",
+        "line": 76,
+        "column": 7
+      }
+    },
+    {
+      "name": "isFacebookPageTarget",
+      "description": "Identifies the only Facebook target shape this adapter may operate on.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/facebookPages/adapters/isFacebookPageTarget.ts",
+        "line": 4,
+        "column": 14
+      }
     }
   ],
   "sequenceScenarios": [
@@ -1915,6 +2649,14 @@
       "sourcePath": "src/features/analytics/domain/areSocialAnalyticsObservationsComparable.ts",
       "symbolName": "areSocialAnalyticsObservationsComparable",
       "description": "Determines whether two observations have the same tenant-scoped source, provider-native metric definition, and measurement window.",
+      "isReadme": false
+    },
+    {
+      "kind": "export",
+      "name": "createFacebookPagesProvider",
+      "sourcePath": "src/features/facebookPages/adapters/createFacebookPagesProvider.ts",
+      "symbolName": "createFacebookPagesProvider",
+      "description": "Creates a Facebook Pages-only Graph adapter with host-owned authentication and durable receipts.",
       "isReadme": false
     },
     {
@@ -1966,6 +2708,16 @@
       },
       {
         "fromPath": "src/index.ts",
+        "toPath": "src/features/facebookPages/adapters/createFacebookPagesProvider.ts",
+        "sourcePath": "src/index.ts"
+      },
+      {
+        "fromPath": "src/index.ts",
+        "toPath": "src/types/facebookPages.ts",
+        "sourcePath": "src/index.ts"
+      },
+      {
+        "fromPath": "src/index.ts",
         "toPath": "src/types/social.ts",
         "sourcePath": "src/index.ts"
       },
@@ -1973,6 +2725,16 @@
         "fromPath": "src/index.ts",
         "toPath": "src/types/socialAnalytics.ts",
         "sourcePath": "src/index.ts"
+      },
+      {
+        "fromPath": "src/types/facebookPages.ts",
+        "toPath": "src/types/social.ts",
+        "sourcePath": "src/types/facebookPages.ts"
+      },
+      {
+        "fromPath": "src/types/facebookPages.ts",
+        "toPath": "src/types/socialAnalytics.ts",
+        "sourcePath": "src/types/facebookPages.ts"
       },
       {
         "fromPath": "src/features/actions/application/executeSocialActionAsync.test.ts",
@@ -2008,6 +2770,86 @@
         "fromPath": "src/features/analytics/domain/socialAnalytics.test.ts",
         "toPath": "src/index.ts",
         "sourcePath": "src/features/analytics/domain/socialAnalytics.test.ts"
+      },
+      {
+        "fromPath": "src/features/facebookPages/adapters/createFacebookPagesAnalyticsAdapter.ts",
+        "toPath": "src/types/facebookPages.ts",
+        "sourcePath": "src/features/facebookPages/adapters/createFacebookPagesAnalyticsAdapter.ts"
+      },
+      {
+        "fromPath": "src/features/facebookPages/adapters/createFacebookPagesAnalyticsAdapter.ts",
+        "toPath": "src/types/socialAnalytics.ts",
+        "sourcePath": "src/features/facebookPages/adapters/createFacebookPagesAnalyticsAdapter.ts"
+      },
+      {
+        "fromPath": "src/features/facebookPages/adapters/createFacebookPagesAnalyticsAdapter.ts",
+        "toPath": "src/features/facebookPages/adapters/asFacebookRecord.ts",
+        "sourcePath": "src/features/facebookPages/adapters/createFacebookPagesAnalyticsAdapter.ts"
+      },
+      {
+        "fromPath": "src/features/facebookPages/adapters/createFacebookPagesProvider.test.ts",
+        "toPath": "src/index.ts",
+        "sourcePath": "src/features/facebookPages/adapters/createFacebookPagesProvider.test.ts"
+      },
+      {
+        "fromPath": "src/features/facebookPages/adapters/createFacebookPagesProvider.ts",
+        "toPath": "src/types/facebookPages.ts",
+        "sourcePath": "src/features/facebookPages/adapters/createFacebookPagesProvider.ts"
+      },
+      {
+        "fromPath": "src/features/facebookPages/adapters/createFacebookPagesProvider.ts",
+        "toPath": "src/types/social.ts",
+        "sourcePath": "src/features/facebookPages/adapters/createFacebookPagesProvider.ts"
+      },
+      {
+        "fromPath": "src/features/facebookPages/adapters/createFacebookPagesProvider.ts",
+        "toPath": "src/features/facebookPages/adapters/asFacebookRecord.ts",
+        "sourcePath": "src/features/facebookPages/adapters/createFacebookPagesProvider.ts"
+      },
+      {
+        "fromPath": "src/features/facebookPages/adapters/createFacebookPagesProvider.ts",
+        "toPath": "src/features/facebookPages/adapters/createFacebookPagesAnalyticsAdapter.ts",
+        "sourcePath": "src/features/facebookPages/adapters/createFacebookPagesProvider.ts"
+      },
+      {
+        "fromPath": "src/features/facebookPages/adapters/createFacebookPagesProvider.ts",
+        "toPath": "src/features/facebookPages/adapters/facebookPagesOperations.ts",
+        "sourcePath": "src/features/facebookPages/adapters/createFacebookPagesProvider.ts"
+      },
+      {
+        "fromPath": "src/features/facebookPages/adapters/createFacebookPagesProvider.ts",
+        "toPath": "src/features/facebookPages/adapters/facebookPagesResponse.ts",
+        "sourcePath": "src/features/facebookPages/adapters/createFacebookPagesProvider.ts"
+      },
+      {
+        "fromPath": "src/features/facebookPages/adapters/createFacebookPagesProvider.ts",
+        "toPath": "src/features/facebookPages/adapters/isFacebookPageTarget.ts",
+        "sourcePath": "src/features/facebookPages/adapters/createFacebookPagesProvider.ts"
+      },
+      {
+        "fromPath": "src/features/facebookPages/adapters/facebookPagesOperations.ts",
+        "toPath": "src/types/facebookPages.ts",
+        "sourcePath": "src/features/facebookPages/adapters/facebookPagesOperations.ts"
+      },
+      {
+        "fromPath": "src/features/facebookPages/adapters/facebookPagesOperations.ts",
+        "toPath": "src/types/social.ts",
+        "sourcePath": "src/features/facebookPages/adapters/facebookPagesOperations.ts"
+      },
+      {
+        "fromPath": "src/features/facebookPages/adapters/facebookPagesResponse.ts",
+        "toPath": "src/types/facebookPages.ts",
+        "sourcePath": "src/features/facebookPages/adapters/facebookPagesResponse.ts"
+      },
+      {
+        "fromPath": "src/features/facebookPages/adapters/facebookPagesResponse.ts",
+        "toPath": "src/types/social.ts",
+        "sourcePath": "src/features/facebookPages/adapters/facebookPagesResponse.ts"
+      },
+      {
+        "fromPath": "src/features/facebookPages/adapters/isFacebookPageTarget.ts",
+        "toPath": "src/types/social.ts",
+        "sourcePath": "src/features/facebookPages/adapters/isFacebookPageTarget.ts"
       }
     ],
     "calls": [
@@ -2376,6 +3218,372 @@
         "toSymbol": "expect",
         "callExpression": "expect",
         "sourcePath": "src/features/analytics/domain/socialAnalytics.test.ts"
+      },
+      {
+        "fromSymbol": "getCapabilitiesAsync",
+        "toSymbol": "getCapabilities",
+        "callExpression": "getCapabilities",
+        "sourcePath": "src/features/facebookPages/adapters/createFacebookPagesAnalyticsAdapter.ts"
+      },
+      {
+        "fromSymbol": "retrieveAsync",
+        "toSymbol": "retrieveAsync",
+        "callExpression": "retrieveAsync",
+        "sourcePath": "src/features/facebookPages/adapters/createFacebookPagesAnalyticsAdapter.ts"
+      },
+      {
+        "fromSymbol": "src/features/facebookPages/adapters/createFacebookPagesAnalyticsAdapter.ts",
+        "toSymbol": "getMetric",
+        "callExpression": "getMetric",
+        "sourcePath": "src/features/facebookPages/adapters/createFacebookPagesAnalyticsAdapter.ts"
+      },
+      {
+        "fromSymbol": "retrieveAsync",
+        "toSymbol": "requestAsync",
+        "callExpression": "transport.requestAsync",
+        "sourcePath": "src/features/facebookPages/adapters/createFacebookPagesAnalyticsAdapter.ts"
+      },
+      {
+        "fromSymbol": "retrieveAsync",
+        "toSymbol": "getInsightValues",
+        "callExpression": "getInsightValues",
+        "sourcePath": "src/features/facebookPages/adapters/createFacebookPagesAnalyticsAdapter.ts"
+      },
+      {
+        "fromSymbol": "getInsightValues",
+        "toSymbol": "asFacebookRecord",
+        "callExpression": "asFacebookRecord",
+        "sourcePath": "src/features/facebookPages/adapters/createFacebookPagesAnalyticsAdapter.ts"
+      },
+      {
+        "fromSymbol": "src/features/facebookPages/adapters/createFacebookPagesAnalyticsAdapter.ts",
+        "toSymbol": "asFacebookRecord",
+        "callExpression": "asFacebookRecord",
+        "sourcePath": "src/features/facebookPages/adapters/createFacebookPagesAnalyticsAdapter.ts"
+      },
+      {
+        "fromSymbol": "src/features/facebookPages/adapters/createFacebookPagesProvider.test.ts",
+        "toSymbol": "it",
+        "callExpression": "it",
+        "sourcePath": "src/features/facebookPages/adapters/createFacebookPagesProvider.test.ts"
+      },
+      {
+        "fromSymbol": "src/features/facebookPages/adapters/createFacebookPagesProvider.test.ts",
+        "toSymbol": "mock",
+        "callExpression": "mock",
+        "sourcePath": "src/features/facebookPages/adapters/createFacebookPagesProvider.test.ts"
+      },
+      {
+        "fromSymbol": "src/features/facebookPages/adapters/createFacebookPagesProvider.test.ts",
+        "toSymbol": "createFacebookPagesProvider",
+        "callExpression": "createFacebookPagesProvider",
+        "sourcePath": "src/features/facebookPages/adapters/createFacebookPagesProvider.test.ts"
+      },
+      {
+        "fromSymbol": "src/features/facebookPages/adapters/createFacebookPagesProvider.test.ts",
+        "toSymbol": "discoverPagesAsync",
+        "callExpression": "adapter.discoverPagesAsync",
+        "sourcePath": "src/features/facebookPages/adapters/createFacebookPagesProvider.test.ts"
+      },
+      {
+        "fromSymbol": "src/features/facebookPages/adapters/createFacebookPagesProvider.test.ts",
+        "toSymbol": "expect",
+        "callExpression": "expect",
+        "sourcePath": "src/features/facebookPages/adapters/createFacebookPagesProvider.test.ts"
+      },
+      {
+        "fromSymbol": "src/features/facebookPages/adapters/createFacebookPagesProvider.test.ts",
+        "toSymbol": "execute",
+        "callExpression": "execute",
+        "sourcePath": "src/features/facebookPages/adapters/createFacebookPagesProvider.test.ts"
+      },
+      {
+        "fromSymbol": "src/features/facebookPages/adapters/createFacebookPagesProvider.test.ts",
+        "toSymbol": "getCapabilityAsync",
+        "callExpression": "adapter.provider.getCapabilityAsync",
+        "sourcePath": "src/features/facebookPages/adapters/createFacebookPagesProvider.test.ts"
+      },
+      {
+        "fromSymbol": "src/features/facebookPages/adapters/createFacebookPagesProvider.test.ts",
+        "toSymbol": "executeAsync",
+        "callExpression": "adapter.provider.executeAsync",
+        "sourcePath": "src/features/facebookPages/adapters/createFacebookPagesProvider.test.ts"
+      },
+      {
+        "fromSymbol": "execute",
+        "toSymbol": "executeSocialActionAsync",
+        "callExpression": "executeSocialActionAsync",
+        "sourcePath": "src/features/facebookPages/adapters/createFacebookPagesProvider.test.ts"
+      },
+      {
+        "fromSymbol": "getCapabilityAsync",
+        "toSymbol": "getCapabilityAsync",
+        "callExpression": "getCapabilityAsync",
+        "sourcePath": "src/features/facebookPages/adapters/createFacebookPagesProvider.ts"
+      },
+      {
+        "fromSymbol": "reconcileAsync",
+        "toSymbol": "reconcileAsync",
+        "callExpression": "facebookPagesOperations.reconcileAsync",
+        "sourcePath": "src/features/facebookPages/adapters/createFacebookPagesProvider.ts"
+      },
+      {
+        "fromSymbol": "executeAsync",
+        "toSymbol": "executeAsync",
+        "callExpression": "executeAsync",
+        "sourcePath": "src/features/facebookPages/adapters/createFacebookPagesProvider.ts"
+      },
+      {
+        "fromSymbol": "createFacebookPagesProvider",
+        "toSymbol": "createFacebookPagesAnalyticsAdapter",
+        "callExpression": "createFacebookPagesAnalyticsAdapter",
+        "sourcePath": "src/features/facebookPages/adapters/createFacebookPagesProvider.ts"
+      },
+      {
+        "fromSymbol": "discoverPagesAsync",
+        "toSymbol": "discoverPagesAsync",
+        "callExpression": "discoverPagesAsync",
+        "sourcePath": "src/features/facebookPages/adapters/createFacebookPagesProvider.ts"
+      },
+      {
+        "fromSymbol": "lookupPostAsync",
+        "toSymbol": "lookupPostAsync",
+        "callExpression": "lookupPostAsync",
+        "sourcePath": "src/features/facebookPages/adapters/createFacebookPagesProvider.ts"
+      },
+      {
+        "fromSymbol": "discoverPagesAsync",
+        "toSymbol": "requestAsync",
+        "callExpression": "transport.requestAsync",
+        "sourcePath": "src/features/facebookPages/adapters/createFacebookPagesProvider.ts"
+      },
+      {
+        "fromSymbol": "discoverPagesAsync",
+        "toSymbol": "isSuccessful",
+        "callExpression": "facebookPagesResponse.isSuccessful",
+        "sourcePath": "src/features/facebookPages/adapters/createFacebookPagesProvider.ts"
+      },
+      {
+        "fromSymbol": "discoverPagesAsync",
+        "toSymbol": "getPages",
+        "callExpression": "getPages",
+        "sourcePath": "src/features/facebookPages/adapters/createFacebookPagesProvider.ts"
+      },
+      {
+        "fromSymbol": "getCapabilityAsync",
+        "toSymbol": "isFacebookPageTarget",
+        "callExpression": "isFacebookPageTarget",
+        "sourcePath": "src/features/facebookPages/adapters/createFacebookPagesProvider.ts"
+      },
+      {
+        "fromSymbol": "getCapabilityAsync",
+        "toSymbol": "discoverPagesAsync",
+        "callExpression": "discoverPagesAsync",
+        "sourcePath": "src/features/facebookPages/adapters/createFacebookPagesProvider.ts"
+      },
+      {
+        "fromSymbol": "executeAsync",
+        "toSymbol": "getCapabilityAsync",
+        "callExpression": "getCapabilityAsync",
+        "sourcePath": "src/features/facebookPages/adapters/createFacebookPagesProvider.ts"
+      },
+      {
+        "fromSymbol": "executeAsync",
+        "toSymbol": "executeWithOperationAsync",
+        "callExpression": "executeWithOperationAsync",
+        "sourcePath": "src/features/facebookPages/adapters/createFacebookPagesProvider.ts"
+      },
+      {
+        "fromSymbol": "executeWithOperationAsync",
+        "toSymbol": "getAsync",
+        "callExpression": "input.operations.getAsync",
+        "sourcePath": "src/features/facebookPages/adapters/createFacebookPagesProvider.ts"
+      },
+      {
+        "fromSymbol": "executeWithOperationAsync",
+        "toSymbol": "reconcileAsync",
+        "callExpression": "facebookPagesOperations.reconcileAsync",
+        "sourcePath": "src/features/facebookPages/adapters/createFacebookPagesProvider.ts"
+      },
+      {
+        "fromSymbol": "executeWithOperationAsync",
+        "toSymbol": "saveAsync",
+        "callExpression": "input.operations.saveAsync",
+        "sourcePath": "src/features/facebookPages/adapters/createFacebookPagesProvider.ts"
+      },
+      {
+        "fromSymbol": "executeWithOperationAsync",
+        "toSymbol": "executeStartedOperationAsync",
+        "callExpression": "executeStartedOperationAsync",
+        "sourcePath": "src/features/facebookPages/adapters/createFacebookPagesProvider.ts"
+      },
+      {
+        "fromSymbol": "executeStartedOperationAsync",
+        "toSymbol": "performActionAsync",
+        "callExpression": "performActionAsync",
+        "sourcePath": "src/features/facebookPages/adapters/createFacebookPagesProvider.ts"
+      },
+      {
+        "fromSymbol": "executeStartedOperationAsync",
+        "toSymbol": "isSuccessful",
+        "callExpression": "facebookPagesResponse.isSuccessful",
+        "sourcePath": "src/features/facebookPages/adapters/createFacebookPagesProvider.ts"
+      },
+      {
+        "fromSymbol": "executeStartedOperationAsync",
+        "toSymbol": "saveRejectedAsync",
+        "callExpression": "facebookPagesOperations.saveRejectedAsync",
+        "sourcePath": "src/features/facebookPages/adapters/createFacebookPagesProvider.ts"
+      },
+      {
+        "fromSymbol": "executeStartedOperationAsync",
+        "toSymbol": "getResourceId",
+        "callExpression": "facebookPagesResponse.getResourceId",
+        "sourcePath": "src/features/facebookPages/adapters/createFacebookPagesProvider.ts"
+      },
+      {
+        "fromSymbol": "executeStartedOperationAsync",
+        "toSymbol": "createReceipt",
+        "callExpression": "facebookPagesResponse.createReceipt",
+        "sourcePath": "src/features/facebookPages/adapters/createFacebookPagesProvider.ts"
+      },
+      {
+        "fromSymbol": "executeStartedOperationAsync",
+        "toSymbol": "saveAsync",
+        "callExpression": "input.operations.saveAsync",
+        "sourcePath": "src/features/facebookPages/adapters/createFacebookPagesProvider.ts"
+      },
+      {
+        "fromSymbol": "performActionAsync",
+        "toSymbol": "publishAsync",
+        "callExpression": "publishAsync",
+        "sourcePath": "src/features/facebookPages/adapters/createFacebookPagesProvider.ts"
+      },
+      {
+        "fromSymbol": "performActionAsync",
+        "toSymbol": "lookupPostAsync",
+        "callExpression": "lookupPostAsync",
+        "sourcePath": "src/features/facebookPages/adapters/createFacebookPagesProvider.ts"
+      },
+      {
+        "fromSymbol": "performActionAsync",
+        "toSymbol": "requestAsync",
+        "callExpression": "transport.requestAsync",
+        "sourcePath": "src/features/facebookPages/adapters/createFacebookPagesProvider.ts"
+      },
+      {
+        "fromSymbol": "src/features/facebookPages/adapters/createFacebookPagesProvider.ts",
+        "toSymbol": "uploadMediaAsync",
+        "callExpression": "transport.uploadMediaAsync",
+        "sourcePath": "src/features/facebookPages/adapters/createFacebookPagesProvider.ts"
+      },
+      {
+        "fromSymbol": "src/features/facebookPages/adapters/createFacebookPagesProvider.ts",
+        "toSymbol": "isSuccessful",
+        "callExpression": "facebookPagesResponse.isSuccessful",
+        "sourcePath": "src/features/facebookPages/adapters/createFacebookPagesProvider.ts"
+      },
+      {
+        "fromSymbol": "src/features/facebookPages/adapters/createFacebookPagesProvider.ts",
+        "toSymbol": "getResourceId",
+        "callExpression": "facebookPagesResponse.getResourceId",
+        "sourcePath": "src/features/facebookPages/adapters/createFacebookPagesProvider.ts"
+      },
+      {
+        "fromSymbol": "publishAsync",
+        "toSymbol": "requestAsync",
+        "callExpression": "transport.requestAsync",
+        "sourcePath": "src/features/facebookPages/adapters/createFacebookPagesProvider.ts"
+      },
+      {
+        "fromSymbol": "lookupPostAsync",
+        "toSymbol": "isFacebookPageTarget",
+        "callExpression": "isFacebookPageTarget",
+        "sourcePath": "src/features/facebookPages/adapters/createFacebookPagesProvider.ts"
+      },
+      {
+        "fromSymbol": "lookupPostAsync",
+        "toSymbol": "requestAsync",
+        "callExpression": "transport.requestAsync",
+        "sourcePath": "src/features/facebookPages/adapters/createFacebookPagesProvider.ts"
+      },
+      {
+        "fromSymbol": "lookupPostAsync",
+        "toSymbol": "asFacebookRecord",
+        "callExpression": "asFacebookRecord",
+        "sourcePath": "src/features/facebookPages/adapters/createFacebookPagesProvider.ts"
+      },
+      {
+        "fromSymbol": "lookupPostAsync",
+        "toSymbol": "isSuccessful",
+        "callExpression": "facebookPagesResponse.isSuccessful",
+        "sourcePath": "src/features/facebookPages/adapters/createFacebookPagesProvider.ts"
+      },
+      {
+        "fromSymbol": "getPages",
+        "toSymbol": "asFacebookRecord",
+        "callExpression": "asFacebookRecord",
+        "sourcePath": "src/features/facebookPages/adapters/createFacebookPagesProvider.ts"
+      },
+      {
+        "fromSymbol": "src/features/facebookPages/adapters/createFacebookPagesProvider.ts",
+        "toSymbol": "asFacebookRecord",
+        "callExpression": "asFacebookRecord",
+        "sourcePath": "src/features/facebookPages/adapters/createFacebookPagesProvider.ts"
+      },
+      {
+        "fromSymbol": "reconcileAsync",
+        "toSymbol": "getAsync",
+        "callExpression": "operations.getAsync",
+        "sourcePath": "src/features/facebookPages/adapters/facebookPagesOperations.ts"
+      },
+      {
+        "fromSymbol": "reconcileAsync",
+        "toSymbol": "isMatchingOperation",
+        "callExpression": "isMatchingOperation",
+        "sourcePath": "src/features/facebookPages/adapters/facebookPagesOperations.ts"
+      },
+      {
+        "fromSymbol": "saveRejectedAsync",
+        "toSymbol": "saveAsync",
+        "callExpression": "operations.saveAsync",
+        "sourcePath": "src/features/facebookPages/adapters/facebookPagesOperations.ts"
+      },
+      {
+        "fromSymbol": "saveRejectedAsync",
+        "toSymbol": "mapFailure",
+        "callExpression": "mapFailure",
+        "sourcePath": "src/features/facebookPages/adapters/facebookPagesOperations.ts"
+      },
+      {
+        "fromSymbol": "isMatchingOperation",
+        "toSymbol": "isSameTarget",
+        "callExpression": "isSameTarget",
+        "sourcePath": "src/features/facebookPages/adapters/facebookPagesOperations.ts"
+      },
+      {
+        "fromSymbol": "getResourceId",
+        "toSymbol": "asRecord",
+        "callExpression": "asRecord",
+        "sourcePath": "src/features/facebookPages/adapters/facebookPagesResponse.ts"
+      },
+      {
+        "fromSymbol": "mapFailure",
+        "toSymbol": "getRetryAfterSeconds",
+        "callExpression": "getRetryAfterSeconds",
+        "sourcePath": "src/features/facebookPages/adapters/facebookPagesResponse.ts"
+      },
+      {
+        "fromSymbol": "mapFailure",
+        "toSymbol": "getGraphErrorCode",
+        "callExpression": "getGraphErrorCode",
+        "sourcePath": "src/features/facebookPages/adapters/facebookPagesResponse.ts"
+      },
+      {
+        "fromSymbol": "getGraphErrorCode",
+        "toSymbol": "asRecord",
+        "callExpression": "asRecord",
+        "sourcePath": "src/features/facebookPages/adapters/facebookPagesResponse.ts"
       }
     ],
     "typeReferences": [
@@ -2428,6 +3636,101 @@
         "fromSymbol": "retrieveSocialAnalyticsAsync",
         "toType": "SocialAnalyticsReadInput",
         "sourcePath": "src/features/analytics/domain/retrieveSocialAnalyticsAsync.ts"
+      },
+      {
+        "fromSymbol": "createFacebookPagesProvider",
+        "toType": "FacebookPagesOperationStore",
+        "sourcePath": "src/features/facebookPages/adapters/createFacebookPagesProvider.ts"
+      },
+      {
+        "fromSymbol": "createFacebookPagesProvider",
+        "toType": "FacebookPagesProvider",
+        "sourcePath": "src/features/facebookPages/adapters/createFacebookPagesProvider.ts"
+      },
+      {
+        "fromSymbol": "createFacebookPagesProvider",
+        "toType": "FacebookPagesTransport",
+        "sourcePath": "src/features/facebookPages/adapters/createFacebookPagesProvider.ts"
+      },
+      {
+        "fromSymbol": "FacebookGraphRequest",
+        "toType": "GET",
+        "sourcePath": "src/types/facebookPages.ts"
+      },
+      {
+        "fromSymbol": "FacebookGraphRequest",
+        "toType": "POST",
+        "sourcePath": "src/types/facebookPages.ts"
+      },
+      {
+        "fromSymbol": "FacebookGraphRequest",
+        "toType": "Readonly",
+        "sourcePath": "src/types/facebookPages.ts"
+      },
+      {
+        "fromSymbol": "FacebookGraphRequest",
+        "toType": "SocialTargetRef",
+        "sourcePath": "src/types/facebookPages.ts"
+      },
+      {
+        "fromSymbol": "FacebookGraphResponse",
+        "toType": "Readonly",
+        "sourcePath": "src/types/facebookPages.ts"
+      },
+      {
+        "fromSymbol": "FacebookPageDiscovery",
+        "toType": "SocialTargetRef",
+        "sourcePath": "src/types/facebookPages.ts"
+      },
+      {
+        "fromSymbol": "FacebookPagesMediaUpload",
+        "toType": "SocialTargetRef",
+        "sourcePath": "src/types/facebookPages.ts"
+      },
+      {
+        "fromSymbol": "FacebookPagesOperationStore",
+        "toType": "FacebookPagesOperation",
+        "sourcePath": "src/types/facebookPages.ts"
+      },
+      {
+        "fromSymbol": "FacebookPagesOperationStore",
+        "toType": "SocialActionCommand",
+        "sourcePath": "src/types/facebookPages.ts"
+      },
+      {
+        "fromSymbol": "FacebookPagesProvider",
+        "toType": "FacebookPageDiscovery",
+        "sourcePath": "src/types/facebookPages.ts"
+      },
+      {
+        "fromSymbol": "FacebookPagesProvider",
+        "toType": "SocialAnalyticsAdapter",
+        "sourcePath": "src/types/facebookPages.ts"
+      },
+      {
+        "fromSymbol": "FacebookPagesProvider",
+        "toType": "SocialProviderPort",
+        "sourcePath": "src/types/facebookPages.ts"
+      },
+      {
+        "fromSymbol": "FacebookPagesProvider",
+        "toType": "SocialTargetRef",
+        "sourcePath": "src/types/facebookPages.ts"
+      },
+      {
+        "fromSymbol": "FacebookPagesTransport",
+        "toType": "FacebookGraphRequest",
+        "sourcePath": "src/types/facebookPages.ts"
+      },
+      {
+        "fromSymbol": "FacebookPagesTransport",
+        "toType": "FacebookGraphResponse",
+        "sourcePath": "src/types/facebookPages.ts"
+      },
+      {
+        "fromSymbol": "FacebookPagesTransport",
+        "toType": "FacebookPagesMediaUpload",
+        "sourcePath": "src/types/facebookPages.ts"
       },
       {
         "fromSymbol": "SocialActionCommand",

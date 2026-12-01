@@ -15,6 +15,20 @@ Determines whether two observations have the same tenant-scoped source, provider
   - right: `SocialAnalyticsObservation`
   - returns: `boolean`
 
+## createFacebookPagesProvider
+
+Kind: `value`
+Module: `src/features/facebookPages/adapters/createFacebookPagesProvider.ts`
+Source: `src/features/facebookPages/adapters/createFacebookPagesProvider.ts:26:14`
+
+Creates a Facebook Pages-only Graph adapter with host-owned authentication and durable receipts.
+
+### Signatures
+
+- `(input: { readonly transport: FacebookPagesTransport; readonly operations: FacebookPagesOperationStore; }) => FacebookPagesProvider`
+  - input: `{ readonly transport: FacebookPagesTransport; readonly operations: FacebookPagesOperationStore; }`
+  - returns: `FacebookPagesProvider`
+
 ## executeSocialActionAsync
 
 Kind: `value`
@@ -31,6 +45,132 @@ Preflight, authorize, reconcile, and execute one provider-neutral social effect.
   - mediaPreflight: `SocialMediaPreflightPort`
   - provider: `SocialProviderPort`
   - returns: `Promise<SocialExecutionDecision>`
+
+## FacebookGraphRequest
+
+Kind: `type`
+Module: `src/types/facebookPages.ts`
+Source: `src/types/facebookPages.ts:16:1`
+
+A Graph request whose account binding is resolved only by the trusted host transport.
+
+### Members
+
+| Name             | Kind     | Type                                            | Required | Description |
+| ---------------- | -------- | ----------------------------------------------- | -------- | ----------- |
+| accountId        | property | `string`                                        | yes      |             |
+| authorizationRef | property | `string \| undefined`                           | no       |             |
+| form             | property | `Readonly<Record<string, string>> \| undefined` | no       |             |
+| method           | property | `"GET" \| "POST"`                               | yes      |             |
+| path             | property | `string`                                        | yes      |             |
+| query            | property | `Readonly<Record<string, string>> \| undefined` | no       |             |
+| target           | property | `SocialTargetRef \| undefined`                  | no       |             |
+
+## FacebookGraphResponse
+
+Kind: `type`
+Module: `src/types/facebookPages.ts`
+Source: `src/types/facebookPages.ts:27:1`
+
+A redacted Graph response available to a provider adapter.
+
+### Members
+
+| Name    | Kind     | Type                                            | Required | Description |
+| ------- | -------- | ----------------------------------------------- | -------- | ----------- |
+| body    | property | `unknown`                                       | no       |             |
+| headers | property | `Readonly<Record<string, string>> \| undefined` | no       |             |
+| status  | property | `number`                                        | yes      |             |
+
+## FacebookPageDiscovery
+
+Kind: `type`
+Module: `src/types/facebookPages.ts`
+Source: `src/types/facebookPages.ts:68:1`
+
+One discovered Facebook Page and its current task eligibility.
+
+### Members
+
+| Name     | Kind     | Type                | Required | Description |
+| -------- | -------- | ------------------- | -------- | ----------- |
+| eligible | property | `boolean`           | yes      |             |
+| name     | property | `string`            | yes      |             |
+| target   | property | `SocialTargetRef`   | yes      |             |
+| tasks    | property | `readonly string[]` | yes      |             |
+
+## FacebookPagesMediaUpload
+
+Kind: `type`
+Module: `src/types/facebookPages.ts`
+Source: `src/types/facebookPages.ts:34:1`
+
+An opaque media handoff performed by the host's authenticated media transport.
+
+### Members
+
+| Name             | Kind     | Type                 | Required | Description |
+| ---------------- | -------- | -------------------- | -------- | ----------- |
+| authorizationRef | property | `string`             | yes      |             |
+| contentType      | property | `string`             | yes      |             |
+| kind             | property | `"image" \| "video"` | yes      |             |
+| mediaId          | property | `string`             | yes      |             |
+| target           | property | `SocialTargetRef`    | yes      |             |
+
+## FacebookPagesOperation
+
+Kind: `unknown`
+Module: `src/types/facebookPages.ts`
+Source: `src/types/facebookPages.ts:43:1`
+
+A durable Facebook operation record that prevents a missing receipt from authorizing another effect.
+
+## FacebookPagesOperationStore
+
+Kind: `type`
+Module: `src/types/facebookPages.ts`
+Source: `src/types/facebookPages.ts:62:1`
+
+Stores exact Facebook operation state at the provider boundary before an external effect begins.
+
+### Members
+
+| Name      | Kind     | Type                                                                        | Required | Description |
+| --------- | -------- | --------------------------------------------------------------------------- | -------- | ----------- |
+| getAsync  | property | `(command: SocialActionCommand) => Promise<FacebookPagesOperation \| null>` | yes      |             |
+| saveAsync | property | `(operation: FacebookPagesOperation) => Promise<void>`                      | yes      |             |
+
+## FacebookPagesProvider
+
+Kind: `type`
+Module: `src/types/facebookPages.ts`
+Source: `src/types/facebookPages.ts:76:1`
+
+The public Facebook Pages provider bundle.
+
+### Members
+
+| Name               | Kind     | Type                                                                                                                                                                             | Required | Description |
+| ------------------ | -------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------- | ----------- |
+| analytics          | property | `SocialAnalyticsAdapter`                                                                                                                                                         | yes      |             |
+| discoverPagesAsync | property | `(accountId: string) => Promise<readonly FacebookPageDiscovery[]>`                                                                                                               | yes      |             |
+| lookupPostAsync    | property | `(input: { readonly target: SocialTargetRef; readonly authorizationRef: string; readonly postId: string; }) => Promise<{ readonly id: string; readonly url?: string; } \| null>` | yes      |             |
+| provider           | property | `SocialProviderPort`                                                                                                                                                             | yes      |             |
+
+## FacebookPagesTransport
+
+Kind: `type`
+Module: `src/types/facebookPages.ts`
+Source: `src/types/facebookPages.ts:10:1`
+
+A host-owned authenticated Graph API boundary. It never exposes a token to Social.
+
+### Members
+
+| Name             | Kind     | Type                                                                  | Required | Description |
+| ---------------- | -------- | --------------------------------------------------------------------- | -------- | ----------- |
+| requestAsync     | property | `(request: FacebookGraphRequest) => Promise<FacebookGraphResponse>`   | yes      |             |
+| uploadMediaAsync | property | `(input: FacebookPagesMediaUpload) => Promise<FacebookGraphResponse>` | yes      |             |
 
 ## getSocialAnalyticsCapabilitiesAsync
 
