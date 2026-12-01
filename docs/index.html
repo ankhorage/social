@@ -186,7 +186,8 @@
         <p class="muted">Generated with Paradox</p>
         <h1>Ankhorage Social</h1>
         <p>
-          Provides provider-neutral execution boundaries for publish, comment, and reaction actions.
+          Provides provider-neutral capability, media-preflight, and idempotent execution boundaries
+          for social actions.
         </p>
         <p>
           Give independently released applications a typed social-action dispatch boundary without
@@ -205,16 +206,26 @@
               <button
                 class="nav-button"
                 type="button"
+                data-target="src/features/actions/application/executeSocialActionAsync.test.ts"
+              >
+                src/features/actions/application/executeSocialActionAsync.test.ts
+                <small>1 function</small>
+              </button>
+            </li>
+            <li>
+              <button
+                class="nav-button"
+                type="button"
                 data-target="src/features/actions/application/executeSocialActionAsync.ts"
               >
                 src/features/actions/application/executeSocialActionAsync.ts
-                <small>2 functions</small>
+                <small>22 functions</small>
               </button>
             </li>
             <li>
               <button class="nav-button" type="button" data-target="src/index.test.ts">
                 src/index.test.ts
-                <small>4 functions</small>
+                <small>13 functions</small>
               </button>
             </li>
           </ul>
@@ -225,9 +236,9 @@
           <section class="panel">
             <h2>Package overview</h2>
             <div class="summary">
-              <div><strong>8</strong><span class="muted">public exports</span></div>
+              <div><strong>18</strong><span class="muted">public exports</span></div>
               <div><strong>0</strong><span class="muted">components</span></div>
-              <div><strong>4</strong><span class="muted">modules</span></div>
+              <div><strong>5</strong><span class="muted">modules</span></div>
               <div><strong>1</strong><span class="muted">entrypoints</span></div>
             </div>
             <h3>Entrypoints</h3>
@@ -242,6 +253,15 @@
           </section>
           <section class="panel">
             <h2>Modules</h2>
+            <article
+              class="item"
+              data-search="src/features/actions/application/executeSocialActionAsync.test.ts src/index.ts"
+            >
+              <h3>src/features/actions/application/executeSocialActionAsync.test.ts</h3>
+              <p class="muted">Referenced module</p>
+              <p><strong>Dependencies:</strong> <code>src/index.ts</code></p>
+              <p><strong>Exports:</strong> <span class="empty">None</span></p>
+            </article>
             <article
               class="item"
               data-search="src/features/actions/application/executeSocialActionAsync.ts src/types/social.ts executeSocialActionAsync"
@@ -259,31 +279,41 @@
             </article>
             <article
               class="item"
-              data-search="src/index.ts executeSocialActionAsync SocialAction SocialActionCommand SocialAuthorizationDecision SocialAuthorizationPort SocialExecutionDecision SocialProviderPort SocialReceipt"
+              data-search="src/index.ts executeSocialActionAsync SocialAction SocialActionCapability SocialActionCommand SocialAuthorizationDecision SocialAuthorizationPort SocialContentType SocialDiagnostic SocialExecutionDecision SocialMediaCapability SocialMediaPreflightPort SocialMediaRef SocialProviderCapability SocialProviderExecutionDecision SocialProviderPort SocialReceipt SocialReconciliationDecision SocialTargetRef"
             >
               <h3>src/index.ts</h3>
               <p class="muted">Configured entrypoint</p>
               <p><strong>Dependencies:</strong> <span class="empty">None</span></p>
               <p>
                 <strong>Exports:</strong> <code>executeSocialActionAsync</code>,
-                <code>SocialAction</code>, <code>SocialActionCommand</code>,
-                <code>SocialAuthorizationDecision</code>, <code>SocialAuthorizationPort</code>,
-                <code>SocialExecutionDecision</code>, <code>SocialProviderPort</code>,
-                <code>SocialReceipt</code>
+                <code>SocialAction</code>, <code>SocialActionCapability</code>,
+                <code>SocialActionCommand</code>, <code>SocialAuthorizationDecision</code>,
+                <code>SocialAuthorizationPort</code>, <code>SocialContentType</code>,
+                <code>SocialDiagnostic</code>, <code>SocialExecutionDecision</code>,
+                <code>SocialMediaCapability</code>, <code>SocialMediaPreflightPort</code>,
+                <code>SocialMediaRef</code>, <code>SocialProviderCapability</code>,
+                <code>SocialProviderExecutionDecision</code>, <code>SocialProviderPort</code>,
+                <code>SocialReceipt</code>, <code>SocialReconciliationDecision</code>,
+                <code>SocialTargetRef</code>
               </p>
             </article>
             <article
               class="item"
-              data-search="src/types/social.ts SocialAction SocialActionCommand SocialAuthorizationDecision SocialAuthorizationPort SocialExecutionDecision SocialProviderPort SocialReceipt"
+              data-search="src/types/social.ts SocialAction SocialActionCapability SocialActionCommand SocialAuthorizationDecision SocialAuthorizationPort SocialContentType SocialDiagnostic SocialExecutionDecision SocialMediaCapability SocialMediaPreflightPort SocialMediaRef SocialProviderCapability SocialProviderExecutionDecision SocialProviderPort SocialReceipt SocialReconciliationDecision SocialTargetRef"
             >
               <h3>src/types/social.ts</h3>
               <p class="muted">Referenced module</p>
               <p><strong>Dependencies:</strong> <span class="empty">None</span></p>
               <p>
                 <strong>Exports:</strong> <code>SocialAction</code>,
-                <code>SocialActionCommand</code>, <code>SocialAuthorizationDecision</code>,
-                <code>SocialAuthorizationPort</code>, <code>SocialExecutionDecision</code>,
-                <code>SocialProviderPort</code>, <code>SocialReceipt</code>
+                <code>SocialActionCapability</code>, <code>SocialActionCommand</code>,
+                <code>SocialAuthorizationDecision</code>, <code>SocialAuthorizationPort</code>,
+                <code>SocialContentType</code>, <code>SocialDiagnostic</code>,
+                <code>SocialExecutionDecision</code>, <code>SocialMediaCapability</code>,
+                <code>SocialMediaPreflightPort</code>, <code>SocialMediaRef</code>,
+                <code>SocialProviderCapability</code>, <code>SocialProviderExecutionDecision</code>,
+                <code>SocialProviderPort</code>, <code>SocialReceipt</code>,
+                <code>SocialReconciliationDecision</code>, <code>SocialTargetRef</code>
               </p>
             </article>
           </section>
@@ -295,15 +325,17 @@
               <article
                 class="item"
                 id="symbol-executesocialactionasync"
-                data-search="executeSocialActionAsync  value src/features/actions/application/executeSocialActionAsync.ts Validate and execute a social action through an explicit provider boundary. SocialActionCommand SocialAuthorizationPort SocialExecutionDecision SocialProviderPort (command: SocialActionCommand, authorization: SocialAuthorizationPort, provider: SocialProviderPort) =&gt; Promise&lt;SocialExecutionDecision&gt;"
+                data-search="executeSocialActionAsync  value src/features/actions/application/executeSocialActionAsync.ts Preflight, authorize, reconcile, and execute one provider-neutral social effect. SocialActionCommand SocialAuthorizationPort SocialExecutionDecision SocialMediaPreflightPort SocialProviderPort (command: SocialActionCommand, authorization: SocialAuthorizationPort, mediaPreflight: SocialMediaPreflightPort, provider: SocialProviderPort) =&gt; Promise&lt;SocialExecutionDecision&gt;"
               >
                 <h4>executeSocialActionAsync</h4>
 
                 <p class="muted">
                   value •
-                  <code>src/features/actions/application/executeSocialActionAsync.ts:10:14</code>
+                  <code>src/features/actions/application/executeSocialActionAsync.ts:18:14</code>
                 </p>
-                <p>Validate and execute a social action through an explicit provider boundary.</p>
+                <p>
+                  Preflight, authorize, reconcile, and execute one provider-neutral social effect.
+                </p>
 
                 <p><strong>Export paths:</strong> <code>src/index.ts</code></p>
                 <div>
@@ -312,13 +344,14 @@
                     <li class="chip">SocialActionCommand</li>
                     <li class="chip">SocialAuthorizationPort</li>
                     <li class="chip">SocialExecutionDecision</li>
+                    <li class="chip">SocialMediaPreflightPort</li>
                     <li class="chip">SocialProviderPort</li>
                   </ul>
                 </div>
                 <div>
                   <h5>Signature</h5>
                   <pre>
-(command: SocialActionCommand, authorization: SocialAuthorizationPort, provider: SocialProviderPort) =&gt; Promise&lt;SocialExecutionDecision&gt;</pre>
+(command: SocialActionCommand, authorization: SocialAuthorizationPort, mediaPreflight: SocialMediaPreflightPort, provider: SocialProviderPort) =&gt; Promise&lt;SocialExecutionDecision&gt;</pre>
                   <table>
                     <thead>
                       <tr>
@@ -338,6 +371,12 @@
                       <tr>
                         <td><code>command</code></td>
                         <td><code>SocialActionCommand</code></td>
+                        <td>yes</td>
+                        <td></td>
+                      </tr>
+                      <tr>
+                        <td><code>mediaPreflight</code></td>
+                        <td><code>SocialMediaPreflightPort</code></td>
                         <td>yes</td>
                         <td></td>
                       </tr>
@@ -364,7 +403,7 @@
               >
                 <h4>SocialAction</h4>
 
-                <p class="muted">unknown • <code>src/types/social.ts:2:1</code></p>
+                <p class="muted">unknown • <code>src/types/social.ts:19:1</code></p>
                 <p>
                   Provider-neutral social operations; provider-specific payloads belong in adapters.
                 </p>
@@ -374,14 +413,61 @@
               </article>
               <article
                 class="item"
+                id="symbol-socialactioncapability"
+                data-search="SocialActionCapability  type src/types/social.ts The scopes currently required for one provider action."
+              >
+                <h4>SocialActionCapability</h4>
+
+                <p class="muted">type • <code>src/types/social.ts:43:1</code></p>
+                <p>The scopes currently required for one provider action.</p>
+
+                <p><strong>Export paths:</strong> <code>src/index.ts</code></p>
+                <div><strong>Related symbols:</strong> <span class="empty">None</span></div>
+
+                <table>
+                  <thead>
+                    <tr>
+                      <th>Member</th>
+                      <th>Kind</th>
+                      <th>Type</th>
+                      <th>Required</th>
+                      <th>Description</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td><code>kind</code></td>
+                      <td>property</td>
+                      <td>
+                        <code
+                          >&quot;publish&quot; | &quot;comment&quot; | &quot;reply&quot; |
+                          &quot;react&quot; | &quot;repost&quot;</code
+                        >
+                      </td>
+                      <td>yes</td>
+                      <td></td>
+                    </tr>
+                    <tr>
+                      <td><code>requiredScopes</code></td>
+                      <td>property</td>
+                      <td><code>readonly string[]</code></td>
+                      <td>yes</td>
+                      <td></td>
+                    </tr>
+                  </tbody>
+                </table>
+              </article>
+              <article
+                class="item"
                 id="symbol-socialactioncommand"
-                data-search="SocialActionCommand  type src/types/social.ts One idempotent social operation dispatched to an explicitly selected provider. SocialAction"
+                data-search="SocialActionCommand  type src/types/social.ts One stable social effect that must be authorized and reconciled against its exact target. SocialAction SocialTargetRef"
               >
                 <h4>SocialActionCommand</h4>
 
-                <p class="muted">type • <code>src/types/social.ts:8:1</code></p>
+                <p class="muted">type • <code>src/types/social.ts:31:1</code></p>
                 <p>
-                  One idempotent social operation dispatched to an explicitly selected provider.
+                  One stable social effect that must be authorized and reconciled against its exact
+                  target.
                 </p>
 
                 <p><strong>Export paths:</strong> <code>src/index.ts</code></p>
@@ -389,6 +475,7 @@
                   <strong>Related symbols:</strong>
                   <ul class="chips">
                     <li class="chip">SocialAction</li>
+                    <li class="chip">SocialTargetRef</li>
                   </ul>
                 </div>
 
@@ -411,21 +498,28 @@
                       <td></td>
                     </tr>
                     <tr>
-                      <td><code>authorizationRef</code></td>
+                      <td><code>actorId</code></td>
                       <td>property</td>
                       <td><code>string</code></td>
                       <td>yes</td>
                       <td></td>
                     </tr>
                     <tr>
-                      <td><code>idempotencyKey</code></td>
+                      <td><code>operationKey</code></td>
                       <td>property</td>
                       <td><code>string</code></td>
                       <td>yes</td>
                       <td></td>
                     </tr>
                     <tr>
-                      <td><code>provider</code></td>
+                      <td><code>target</code></td>
+                      <td>property</td>
+                      <td><code>SocialTargetRef</code></td>
+                      <td>yes</td>
+                      <td></td>
+                    </tr>
+                    <tr>
+                      <td><code>tenantId</code></td>
                       <td>property</td>
                       <td><code>string</code></td>
                       <td>yes</td>
@@ -437,14 +531,13 @@
               <article
                 class="item"
                 id="symbol-socialauthorizationdecision"
-                data-search="SocialAuthorizationDecision  unknown src/types/social.ts Authorization result that reveals no credential or provider-specific authorization details."
+                data-search="SocialAuthorizationDecision  unknown src/types/social.ts A trusted decision that proves authorization for exactly one operation and target."
               >
                 <h4>SocialAuthorizationDecision</h4>
 
-                <p class="muted">unknown • <code>src/types/social.ts:35:1</code></p>
+                <p class="muted">unknown • <code>src/types/social.ts:76:1</code></p>
                 <p>
-                  Authorization result that reveals no credential or provider-specific authorization
-                  details.
+                  A trusted decision that proves authorization for exactly one operation and target.
                 </p>
 
                 <p><strong>Export paths:</strong> <code>src/index.ts</code></p>
@@ -453,15 +546,12 @@
               <article
                 class="item"
                 id="symbol-socialauthorizationport"
-                data-search="SocialAuthorizationPort  type src/types/social.ts Trusted host boundary for verifying an opaque authorization reference before social effects. SocialActionCommand SocialAuthorizationDecision"
+                data-search="SocialAuthorizationPort  type src/types/social.ts A current authorization check owned by the host and trusted by Social. SocialActionCommand SocialAuthorizationDecision"
               >
                 <h4>SocialAuthorizationPort</h4>
 
-                <p class="muted">type • <code>src/types/social.ts:30:1</code></p>
-                <p>
-                  Trusted host boundary for verifying an opaque authorization reference before
-                  social effects.
-                </p>
+                <p class="muted">type • <code>src/types/social.ts:93:1</code></p>
+                <p>A current authorization check owned by the host and trusted by Social.</p>
 
                 <p><strong>Export paths:</strong> <code>src/index.ts</code></p>
                 <div>
@@ -484,7 +574,7 @@
                   </thead>
                   <tbody>
                     <tr>
-                      <td><code>verifyAsync</code></td>
+                      <td><code>authorizeAsync</code></td>
                       <td>property</td>
                       <td>
                         <code
@@ -500,15 +590,344 @@
               </article>
               <article
                 class="item"
+                id="symbol-socialcontenttype"
+                data-search="SocialContentType  unknown src/types/social.ts A provider-declared content class used by capability preflight."
+              >
+                <h4>SocialContentType</h4>
+
+                <p class="muted">unknown • <code>src/types/social.ts:40:1</code></p>
+                <p>A provider-declared content class used by capability preflight.</p>
+
+                <p><strong>Export paths:</strong> <code>src/index.ts</code></p>
+                <div><strong>Related symbols:</strong> <span class="empty">None</span></div>
+              </article>
+              <article
+                class="item"
+                id="symbol-socialdiagnostic"
+                data-search="SocialDiagnostic  type src/types/social.ts A diagnostic intentionally limited to a stable code and optional retry delay."
+              >
+                <h4>SocialDiagnostic</h4>
+
+                <p class="muted">type • <code>src/types/social.ts:70:1</code></p>
+                <p>A diagnostic intentionally limited to a stable code and optional retry delay.</p>
+
+                <p><strong>Export paths:</strong> <code>src/index.ts</code></p>
+                <div><strong>Related symbols:</strong> <span class="empty">None</span></div>
+
+                <table>
+                  <thead>
+                    <tr>
+                      <th>Member</th>
+                      <th>Kind</th>
+                      <th>Type</th>
+                      <th>Required</th>
+                      <th>Description</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td><code>code</code></td>
+                      <td>property</td>
+                      <td><code>string</code></td>
+                      <td>yes</td>
+                      <td></td>
+                    </tr>
+                    <tr>
+                      <td><code>retryAfterSeconds</code></td>
+                      <td>property</td>
+                      <td><code>number | undefined</code></td>
+                      <td>no</td>
+                      <td></td>
+                    </tr>
+                  </tbody>
+                </table>
+              </article>
+              <article
+                class="item"
                 id="symbol-socialexecutiondecision"
-                data-search="SocialExecutionDecision  unknown src/types/social.ts The dispatch decision does not conceal provider execution errors or imply a durable receipt."
+                data-search="SocialExecutionDecision  unknown src/types/social.ts The dispatch decision never exposes provider response bodies or implies exactly-once delivery."
               >
                 <h4>SocialExecutionDecision</h4>
 
-                <p class="muted">unknown • <code>src/types/social.ts:39:1</code></p>
+                <p class="muted">unknown • <code>src/types/social.ts:152:1</code></p>
                 <p>
-                  The dispatch decision does not conceal provider execution errors or imply a
-                  durable receipt.
+                  The dispatch decision never exposes provider response bodies or implies
+                  exactly-once delivery.
+                </p>
+
+                <p><strong>Export paths:</strong> <code>src/index.ts</code></p>
+                <div><strong>Related symbols:</strong> <span class="empty">None</span></div>
+              </article>
+              <article
+                class="item"
+                id="symbol-socialmediacapability"
+                data-search="SocialMediaCapability  type src/types/social.ts Supported media shape and maximum bytes for one provider capability."
+              >
+                <h4>SocialMediaCapability</h4>
+
+                <p class="muted">type • <code>src/types/social.ts:49:1</code></p>
+                <p>Supported media shape and maximum bytes for one provider capability.</p>
+
+                <p><strong>Export paths:</strong> <code>src/index.ts</code></p>
+                <div><strong>Related symbols:</strong> <span class="empty">None</span></div>
+
+                <table>
+                  <thead>
+                    <tr>
+                      <th>Member</th>
+                      <th>Kind</th>
+                      <th>Type</th>
+                      <th>Required</th>
+                      <th>Description</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td><code>contentTypes</code></td>
+                      <td>property</td>
+                      <td><code>readonly string[]</code></td>
+                      <td>yes</td>
+                      <td></td>
+                    </tr>
+                    <tr>
+                      <td><code>kind</code></td>
+                      <td>property</td>
+                      <td><code>&quot;image&quot; | &quot;video&quot;</code></td>
+                      <td>yes</td>
+                      <td></td>
+                    </tr>
+                    <tr>
+                      <td><code>maxByteLength</code></td>
+                      <td>property</td>
+                      <td><code>number</code></td>
+                      <td>yes</td>
+                      <td></td>
+                    </tr>
+                  </tbody>
+                </table>
+              </article>
+              <article
+                class="item"
+                id="symbol-socialmediapreflightport"
+                data-search="SocialMediaPreflightPort  type src/types/social.ts An outer media boundary that validates media references without accepting URLs or blobs. SocialActionCommand SocialDiagnostic SocialMediaRef"
+              >
+                <h4>SocialMediaPreflightPort</h4>
+
+                <p class="muted">type • <code>src/types/social.ts:98:1</code></p>
+                <p>
+                  An outer media boundary that validates media references without accepting URLs or
+                  blobs.
+                </p>
+
+                <p><strong>Export paths:</strong> <code>src/index.ts</code></p>
+                <div>
+                  <strong>Related symbols:</strong>
+                  <ul class="chips">
+                    <li class="chip">SocialActionCommand</li>
+                    <li class="chip">SocialDiagnostic</li>
+                    <li class="chip">SocialMediaRef</li>
+                  </ul>
+                </div>
+
+                <table>
+                  <thead>
+                    <tr>
+                      <th>Member</th>
+                      <th>Kind</th>
+                      <th>Type</th>
+                      <th>Required</th>
+                      <th>Description</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td><code>preflightAsync</code></td>
+                      <td>property</td>
+                      <td>
+                        <code
+                          >(command: SocialActionCommand, media: readonly SocialMediaRef[]) =&gt;
+                          Promise&lt;{ readonly accepted: true; } | { readonly accepted: false;
+                          readonly diagnostic?: SocialDiagnostic; }&gt;</code
+                        >
+                      </td>
+                      <td>yes</td>
+                      <td></td>
+                    </tr>
+                  </tbody>
+                </table>
+              </article>
+              <article
+                class="item"
+                id="symbol-socialmediaref"
+                data-search="SocialMediaRef  type src/types/social.ts A media reference accepted only after an outer media boundary has validated its source."
+              >
+                <h4>SocialMediaRef</h4>
+
+                <p class="muted">type • <code>src/types/social.ts:11:1</code></p>
+                <p>
+                  A media reference accepted only after an outer media boundary has validated its
+                  source.
+                </p>
+
+                <p><strong>Export paths:</strong> <code>src/index.ts</code></p>
+                <div><strong>Related symbols:</strong> <span class="empty">None</span></div>
+
+                <table>
+                  <thead>
+                    <tr>
+                      <th>Member</th>
+                      <th>Kind</th>
+                      <th>Type</th>
+                      <th>Required</th>
+                      <th>Description</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td><code>byteLength</code></td>
+                      <td>property</td>
+                      <td><code>number</code></td>
+                      <td>yes</td>
+                      <td></td>
+                    </tr>
+                    <tr>
+                      <td><code>contentType</code></td>
+                      <td>property</td>
+                      <td><code>string</code></td>
+                      <td>yes</td>
+                      <td></td>
+                    </tr>
+                    <tr>
+                      <td><code>kind</code></td>
+                      <td>property</td>
+                      <td><code>&quot;image&quot; | &quot;video&quot;</code></td>
+                      <td>yes</td>
+                      <td></td>
+                    </tr>
+                    <tr>
+                      <td><code>mediaId</code></td>
+                      <td>property</td>
+                      <td><code>string</code></td>
+                      <td>yes</td>
+                      <td></td>
+                    </tr>
+                  </tbody>
+                </table>
+              </article>
+              <article
+                class="item"
+                id="symbol-socialprovidercapability"
+                data-search="SocialProviderCapability  type src/types/social.ts Current provider capability for one account type and destination type. SocialActionCapability SocialContentType SocialMediaCapability"
+              >
+                <h4>SocialProviderCapability</h4>
+
+                <p class="muted">type • <code>src/types/social.ts:56:1</code></p>
+                <p>Current provider capability for one account type and destination type.</p>
+
+                <p><strong>Export paths:</strong> <code>src/index.ts</code></p>
+                <div>
+                  <strong>Related symbols:</strong>
+                  <ul class="chips">
+                    <li class="chip">SocialActionCapability</li>
+                    <li class="chip">SocialContentType</li>
+                    <li class="chip">SocialMediaCapability</li>
+                  </ul>
+                </div>
+
+                <table>
+                  <thead>
+                    <tr>
+                      <th>Member</th>
+                      <th>Kind</th>
+                      <th>Type</th>
+                      <th>Required</th>
+                      <th>Description</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td><code>accountType</code></td>
+                      <td>property</td>
+                      <td><code>string</code></td>
+                      <td>yes</td>
+                      <td></td>
+                    </tr>
+                    <tr>
+                      <td><code>actions</code></td>
+                      <td>property</td>
+                      <td><code>readonly SocialActionCapability[]</code></td>
+                      <td>yes</td>
+                      <td></td>
+                    </tr>
+                    <tr>
+                      <td><code>contentTypes</code></td>
+                      <td>property</td>
+                      <td><code>readonly SocialContentType[]</code></td>
+                      <td>yes</td>
+                      <td></td>
+                    </tr>
+                    <tr>
+                      <td><code>destinationType</code></td>
+                      <td>property</td>
+                      <td><code>string</code></td>
+                      <td>yes</td>
+                      <td></td>
+                    </tr>
+                    <tr>
+                      <td><code>enabled</code></td>
+                      <td>property</td>
+                      <td><code>boolean</code></td>
+                      <td>yes</td>
+                      <td></td>
+                    </tr>
+                    <tr>
+                      <td><code>maxMediaItems</code></td>
+                      <td>property</td>
+                      <td><code>number | undefined</code></td>
+                      <td>no</td>
+                      <td></td>
+                    </tr>
+                    <tr>
+                      <td><code>maxTextLength</code></td>
+                      <td>property</td>
+                      <td><code>number | undefined</code></td>
+                      <td>no</td>
+                      <td></td>
+                    </tr>
+                    <tr>
+                      <td><code>media</code></td>
+                      <td>property</td>
+                      <td><code>readonly SocialMediaCapability[]</code></td>
+                      <td>yes</td>
+                      <td></td>
+                    </tr>
+                    <tr>
+                      <td><code>provider</code></td>
+                      <td>property</td>
+                      <td><code>string</code></td>
+                      <td>yes</td>
+                      <td></td>
+                    </tr>
+                    <tr>
+                      <td><code>publishingAllowed</code></td>
+                      <td>property</td>
+                      <td><code>boolean</code></td>
+                      <td>yes</td>
+                      <td></td>
+                    </tr>
+                  </tbody>
+                </table>
+              </article>
+              <article
+                class="item"
+                id="symbol-socialproviderexecutiondecision"
+                data-search="SocialProviderExecutionDecision  unknown src/types/social.ts One provider execution outcome, with ambiguity deliberately distinct from failure."
+              >
+                <h4>SocialProviderExecutionDecision</h4>
+
+                <p class="muted">unknown • <code>src/types/social.ts:127:1</code></p>
+                <p>
+                  One provider execution outcome, with ambiguity deliberately distinct from failure.
                 </p>
 
                 <p><strong>Export paths:</strong> <code>src/index.ts</code></p>
@@ -517,13 +936,14 @@
               <article
                 class="item"
                 id="symbol-socialproviderport"
-                data-search="SocialProviderPort  type src/types/social.ts Provider adapter contract; adapters own authorization and enforce platform rules. SocialActionCommand SocialReceipt"
+                data-search="SocialProviderPort  type src/types/social.ts Provider adapter contract; adapters own concrete capability discovery, reconciliation, and execution. SocialActionCommand SocialProviderCapability SocialProviderExecutionDecision SocialReconciliationDecision SocialTargetRef"
               >
                 <h4>SocialProviderPort</h4>
 
-                <p class="muted">type • <code>src/types/social.ts:23:1</code></p>
+                <p class="muted">type • <code>src/types/social.ts:136:1</code></p>
                 <p>
-                  Provider adapter contract; adapters own authorization and enforce platform rules.
+                  Provider adapter contract; adapters own concrete capability discovery,
+                  reconciliation, and execution.
                 </p>
 
                 <p><strong>Export paths:</strong> <code>src/index.ts</code></p>
@@ -531,7 +951,10 @@
                   <strong>Related symbols:</strong>
                   <ul class="chips">
                     <li class="chip">SocialActionCommand</li>
-                    <li class="chip">SocialReceipt</li>
+                    <li class="chip">SocialProviderCapability</li>
+                    <li class="chip">SocialProviderExecutionDecision</li>
+                    <li class="chip">SocialReconciliationDecision</li>
+                    <li class="chip">SocialTargetRef</li>
                   </ul>
                 </div>
 
@@ -551,7 +974,20 @@
                       <td>property</td>
                       <td>
                         <code
-                          >(command: SocialActionCommand) =&gt; Promise&lt;SocialReceipt&gt;</code
+                          >(command: SocialActionCommand, authorizationRef: string) =&gt;
+                          Promise&lt;SocialProviderExecutionDecision&gt;</code
+                        >
+                      </td>
+                      <td>yes</td>
+                      <td></td>
+                    </tr>
+                    <tr>
+                      <td><code>getCapabilityAsync</code></td>
+                      <td>property</td>
+                      <td>
+                        <code
+                          >(target: SocialTargetRef) =&gt; Promise&lt;SocialProviderCapability |
+                          null&gt;</code
                         >
                       </td>
                       <td>yes</td>
@@ -565,12 +1001,12 @@
                       <td></td>
                     </tr>
                     <tr>
-                      <td><code>supportedActions</code></td>
+                      <td><code>reconcileAsync</code></td>
                       <td>property</td>
                       <td>
                         <code
-                          >readonly (&quot;publish&quot; | &quot;comment&quot; |
-                          &quot;react&quot;)[]</code
+                          >(command: SocialActionCommand, authorizationRef: string) =&gt;
+                          Promise&lt;SocialReconciliationDecision&gt;</code
                         >
                       </td>
                       <td>yes</td>
@@ -582,18 +1018,23 @@
               <article
                 class="item"
                 id="symbol-socialreceipt"
-                data-search="SocialReceipt  type src/types/social.ts Receipt supplied by the provider adapter; persistence and deduplication stay adapter-owned."
+                data-search="SocialReceipt  type src/types/social.ts A receipt whose operation and target identity are stable across execution and reconciliation. SocialTargetRef"
               >
                 <h4>SocialReceipt</h4>
 
-                <p class="muted">type • <code>src/types/social.ts:16:1</code></p>
+                <p class="muted">type • <code>src/types/social.ts:109:1</code></p>
                 <p>
-                  Receipt supplied by the provider adapter; persistence and deduplication stay
-                  adapter-owned.
+                  A receipt whose operation and target identity are stable across execution and
+                  reconciliation.
                 </p>
 
                 <p><strong>Export paths:</strong> <code>src/index.ts</code></p>
-                <div><strong>Related symbols:</strong> <span class="empty">None</span></div>
+                <div>
+                  <strong>Related symbols:</strong>
+                  <ul class="chips">
+                    <li class="chip">SocialTargetRef</li>
+                  </ul>
+                </div>
 
                 <table>
                   <thead>
@@ -606,6 +1047,27 @@
                     </tr>
                   </thead>
                   <tbody>
+                    <tr>
+                      <td><code>actorId</code></td>
+                      <td>property</td>
+                      <td><code>string</code></td>
+                      <td>yes</td>
+                      <td></td>
+                    </tr>
+                    <tr>
+                      <td><code>authorizationRef</code></td>
+                      <td>property</td>
+                      <td><code>string</code></td>
+                      <td>yes</td>
+                      <td></td>
+                    </tr>
+                    <tr>
+                      <td><code>operationKey</code></td>
+                      <td>property</td>
+                      <td><code>string</code></td>
+                      <td>yes</td>
+                      <td></td>
+                    </tr>
                     <tr>
                       <td><code>receiptId</code></td>
                       <td>property</td>
@@ -625,6 +1087,98 @@
                       <td>property</td>
                       <td><code>string | undefined</code></td>
                       <td>no</td>
+                      <td></td>
+                    </tr>
+                    <tr>
+                      <td><code>target</code></td>
+                      <td>property</td>
+                      <td><code>SocialTargetRef</code></td>
+                      <td>yes</td>
+                      <td></td>
+                    </tr>
+                    <tr>
+                      <td><code>tenantId</code></td>
+                      <td>property</td>
+                      <td><code>string</code></td>
+                      <td>yes</td>
+                      <td></td>
+                    </tr>
+                  </tbody>
+                </table>
+              </article>
+              <article
+                class="item"
+                id="symbol-socialreconciliationdecision"
+                data-search="SocialReconciliationDecision  unknown src/types/social.ts Durable reconciliation state owned by the concrete provider adapter."
+              >
+                <h4>SocialReconciliationDecision</h4>
+
+                <p class="muted">unknown • <code>src/types/social.ts:121:1</code></p>
+                <p>Durable reconciliation state owned by the concrete provider adapter.</p>
+
+                <p><strong>Export paths:</strong> <code>src/index.ts</code></p>
+                <div><strong>Related symbols:</strong> <span class="empty">None</span></div>
+              </article>
+              <article
+                class="item"
+                id="symbol-socialtargetref"
+                data-search="SocialTargetRef  type src/types/social.ts A provider account and destination that must be bound by authorization and receipts."
+              >
+                <h4>SocialTargetRef</h4>
+
+                <p class="muted">type • <code>src/types/social.ts:2:1</code></p>
+                <p>
+                  A provider account and destination that must be bound by authorization and
+                  receipts.
+                </p>
+
+                <p><strong>Export paths:</strong> <code>src/index.ts</code></p>
+                <div><strong>Related symbols:</strong> <span class="empty">None</span></div>
+
+                <table>
+                  <thead>
+                    <tr>
+                      <th>Member</th>
+                      <th>Kind</th>
+                      <th>Type</th>
+                      <th>Required</th>
+                      <th>Description</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td><code>accountId</code></td>
+                      <td>property</td>
+                      <td><code>string</code></td>
+                      <td>yes</td>
+                      <td></td>
+                    </tr>
+                    <tr>
+                      <td><code>accountType</code></td>
+                      <td>property</td>
+                      <td><code>string</code></td>
+                      <td>yes</td>
+                      <td></td>
+                    </tr>
+                    <tr>
+                      <td><code>destinationId</code></td>
+                      <td>property</td>
+                      <td><code>string</code></td>
+                      <td>yes</td>
+                      <td></td>
+                    </tr>
+                    <tr>
+                      <td><code>destinationType</code></td>
+                      <td>property</td>
+                      <td><code>string</code></td>
+                      <td>yes</td>
+                      <td></td>
+                    </tr>
+                    <tr>
+                      <td><code>provider</code></td>
+                      <td>property</td>
+                      <td><code>string</code></td>
+                      <td>yes</td>
                       <td></td>
                     </tr>
                   </tbody>
@@ -648,6 +1202,11 @@
                 graph TD package__ankhorage_social[&quot;Ankhorage Social&quot;]
                 entrypoint_src_index_ts[&quot;src/index.ts&quot;] package__ankhorage_social --&gt;
                 entrypoint_src_index_ts
+                module_src_features_actions_application_executeSocialActionAsync_test_ts[&quot;src/features/actions/application/executeSocialActionAsync.test.ts&quot;]
+                package__ankhorage_social -.-&gt;
+                module_src_features_actions_application_executeSocialActionAsync_test_ts
+                module_src_features_actions_application_executeSocialActionAsync_test_ts --&gt;
+                module_src_index_ts
                 module_src_features_actions_application_executeSocialActionAsync_ts[&quot;src/features/actions/application/executeSocialActionAsync.ts&quot;]
                 package__ankhorage_social -.-&gt;
                 module_src_features_actions_application_executeSocialActionAsync_ts
@@ -665,6 +1224,9 @@ graph TD
   package__ankhorage_social[&quot;Ankhorage Social&quot;]
   entrypoint_src_index_ts[&quot;src/index.ts&quot;]
   package__ankhorage_social --&gt; entrypoint_src_index_ts
+  module_src_features_actions_application_executeSocialActionAsync_test_ts[&quot;src/features/actions/application/executeSocialActionAsync.test.ts&quot;]
+  package__ankhorage_social -.-&gt; module_src_features_actions_application_executeSocialActionAsync_test_ts
+  module_src_features_actions_application_executeSocialActionAsync_test_ts --&gt; module_src_index_ts
   module_src_features_actions_application_executeSocialActionAsync_ts[&quot;src/features/actions/application/executeSocialActionAsync.ts&quot;]
   package__ankhorage_social -.-&gt; module_src_features_actions_application_executeSocialActionAsync_ts
   module_src_features_actions_application_executeSocialActionAsync_ts --&gt; module_src_types_social_ts
@@ -685,10 +1247,13 @@ graph TD
               <p class="muted"><code>diagrams/module-relationships.mmd</code></p>
               <div class="mermaid">
                 graph LR
+                module_src_features_actions_application_executeSocialActionAsync_test_ts[&quot;src/features/actions/application/executeSocialActionAsync.test.ts&quot;]
                 module_src_features_actions_application_executeSocialActionAsync_ts[&quot;src/features/actions/application/executeSocialActionAsync.ts&quot;]
                 module_src_index_test_ts[&quot;src/index.test.ts&quot;]
                 module_src_index_ts[&quot;src/index.ts&quot;]
                 module_src_types_social_ts[&quot;src/types/social.ts&quot;]
+                module_src_features_actions_application_executeSocialActionAsync_test_ts --&gt;
+                module_src_index_ts
                 module_src_features_actions_application_executeSocialActionAsync_ts --&gt;
                 module_src_types_social_ts module_src_index_test_ts --&gt; module_src_index_ts
               </div>
@@ -696,10 +1261,12 @@ graph TD
                 <summary>View Mermaid source</summary>
                 <pre>
 graph LR
+  module_src_features_actions_application_executeSocialActionAsync_test_ts[&quot;src/features/actions/application/executeSocialActionAsync.test.ts&quot;]
   module_src_features_actions_application_executeSocialActionAsync_ts[&quot;src/features/actions/application/executeSocialActionAsync.ts&quot;]
   module_src_index_test_ts[&quot;src/index.test.ts&quot;]
   module_src_index_ts[&quot;src/index.ts&quot;]
   module_src_types_social_ts[&quot;src/types/social.ts&quot;]
+  module_src_features_actions_application_executeSocialActionAsync_test_ts --&gt; module_src_index_ts
   module_src_features_actions_application_executeSocialActionAsync_ts --&gt; module_src_types_social_ts
   module_src_index_test_ts --&gt; module_src_index_ts
 </pre>
@@ -710,6 +1277,7 @@ graph LR
               <p class="muted"><code>diagrams/export-graph.mmd</code></p>
               <div class="mermaid">
                 graph LR
+                module_src_features_actions_application_executeSocialActionAsync_test_ts[&quot;src/features/actions/application/executeSocialActionAsync.test.ts&quot;]
                 module_src_features_actions_application_executeSocialActionAsync_ts[&quot;src/features/actions/application/executeSocialActionAsync.ts&quot;]
                 module_src_index_test_ts[&quot;src/index.test.ts&quot;]
                 module_src_index_ts[&quot;src/index.ts&quot;]
@@ -720,29 +1288,62 @@ graph LR
                 export_SocialActionCommand export_executeSocialActionAsync -.-&gt;
                 export_SocialAuthorizationPort export_executeSocialActionAsync -.-&gt;
                 export_SocialExecutionDecision export_executeSocialActionAsync -.-&gt;
+                export_SocialMediaPreflightPort export_executeSocialActionAsync -.-&gt;
                 export_SocialProviderPort export_SocialAction[&quot;SocialAction&quot;]
                 module_src_types_social_ts --&gt; export_SocialAction
+                export_SocialActionCapability[&quot;SocialActionCapability&quot;]
+                module_src_types_social_ts --&gt; export_SocialActionCapability
                 export_SocialActionCommand[&quot;SocialActionCommand&quot;]
                 module_src_types_social_ts --&gt; export_SocialActionCommand
-                export_SocialActionCommand -.-&gt; export_SocialAction
+                export_SocialActionCommand -.-&gt; export_SocialAction export_SocialActionCommand
+                -.-&gt; export_SocialTargetRef
                 export_SocialAuthorizationDecision[&quot;SocialAuthorizationDecision&quot;]
                 module_src_types_social_ts --&gt; export_SocialAuthorizationDecision
                 export_SocialAuthorizationPort[&quot;SocialAuthorizationPort&quot;]
                 module_src_types_social_ts --&gt; export_SocialAuthorizationPort
                 export_SocialAuthorizationPort -.-&gt; export_SocialActionCommand
                 export_SocialAuthorizationPort -.-&gt; export_SocialAuthorizationDecision
+                export_SocialContentType[&quot;SocialContentType&quot;] module_src_types_social_ts
+                --&gt; export_SocialContentType
+                export_SocialDiagnostic[&quot;SocialDiagnostic&quot;] module_src_types_social_ts
+                --&gt; export_SocialDiagnostic
                 export_SocialExecutionDecision[&quot;SocialExecutionDecision&quot;]
                 module_src_types_social_ts --&gt; export_SocialExecutionDecision
+                export_SocialMediaCapability[&quot;SocialMediaCapability&quot;]
+                module_src_types_social_ts --&gt; export_SocialMediaCapability
+                export_SocialMediaPreflightPort[&quot;SocialMediaPreflightPort&quot;]
+                module_src_types_social_ts --&gt; export_SocialMediaPreflightPort
+                export_SocialMediaPreflightPort -.-&gt; export_SocialActionCommand
+                export_SocialMediaPreflightPort -.-&gt; export_SocialDiagnostic
+                export_SocialMediaPreflightPort -.-&gt; export_SocialMediaRef
+                export_SocialMediaRef[&quot;SocialMediaRef&quot;] module_src_types_social_ts --&gt;
+                export_SocialMediaRef
+                export_SocialProviderCapability[&quot;SocialProviderCapability&quot;]
+                module_src_types_social_ts --&gt; export_SocialProviderCapability
+                export_SocialProviderCapability -.-&gt; export_SocialActionCapability
+                export_SocialProviderCapability -.-&gt; export_SocialContentType
+                export_SocialProviderCapability -.-&gt; export_SocialMediaCapability
+                export_SocialProviderExecutionDecision[&quot;SocialProviderExecutionDecision&quot;]
+                module_src_types_social_ts --&gt; export_SocialProviderExecutionDecision
                 export_SocialProviderPort[&quot;SocialProviderPort&quot;] module_src_types_social_ts
                 --&gt; export_SocialProviderPort export_SocialProviderPort -.-&gt;
-                export_SocialActionCommand export_SocialProviderPort -.-&gt; export_SocialReceipt
-                export_SocialReceipt[&quot;SocialReceipt&quot;] module_src_types_social_ts --&gt;
-                export_SocialReceipt
+                export_SocialActionCommand export_SocialProviderPort -.-&gt;
+                export_SocialProviderCapability export_SocialProviderPort -.-&gt;
+                export_SocialProviderExecutionDecision export_SocialProviderPort -.-&gt;
+                export_SocialReconciliationDecision export_SocialProviderPort -.-&gt;
+                export_SocialTargetRef export_SocialReceipt[&quot;SocialReceipt&quot;]
+                module_src_types_social_ts --&gt; export_SocialReceipt export_SocialReceipt -.-&gt;
+                export_SocialTargetRef
+                export_SocialReconciliationDecision[&quot;SocialReconciliationDecision&quot;]
+                module_src_types_social_ts --&gt; export_SocialReconciliationDecision
+                export_SocialTargetRef[&quot;SocialTargetRef&quot;] module_src_types_social_ts
+                --&gt; export_SocialTargetRef
               </div>
               <details>
                 <summary>View Mermaid source</summary>
                 <pre>
 graph LR
+  module_src_features_actions_application_executeSocialActionAsync_test_ts[&quot;src/features/actions/application/executeSocialActionAsync.test.ts&quot;]
   module_src_features_actions_application_executeSocialActionAsync_ts[&quot;src/features/actions/application/executeSocialActionAsync.ts&quot;]
   module_src_index_test_ts[&quot;src/index.test.ts&quot;]
   module_src_index_ts[&quot;src/index.ts&quot;]
@@ -752,64 +1353,58 @@ graph LR
   export_executeSocialActionAsync -.-&gt; export_SocialActionCommand
   export_executeSocialActionAsync -.-&gt; export_SocialAuthorizationPort
   export_executeSocialActionAsync -.-&gt; export_SocialExecutionDecision
+  export_executeSocialActionAsync -.-&gt; export_SocialMediaPreflightPort
   export_executeSocialActionAsync -.-&gt; export_SocialProviderPort
   export_SocialAction[&quot;SocialAction&quot;]
   module_src_types_social_ts --&gt; export_SocialAction
+  export_SocialActionCapability[&quot;SocialActionCapability&quot;]
+  module_src_types_social_ts --&gt; export_SocialActionCapability
   export_SocialActionCommand[&quot;SocialActionCommand&quot;]
   module_src_types_social_ts --&gt; export_SocialActionCommand
   export_SocialActionCommand -.-&gt; export_SocialAction
+  export_SocialActionCommand -.-&gt; export_SocialTargetRef
   export_SocialAuthorizationDecision[&quot;SocialAuthorizationDecision&quot;]
   module_src_types_social_ts --&gt; export_SocialAuthorizationDecision
   export_SocialAuthorizationPort[&quot;SocialAuthorizationPort&quot;]
   module_src_types_social_ts --&gt; export_SocialAuthorizationPort
   export_SocialAuthorizationPort -.-&gt; export_SocialActionCommand
   export_SocialAuthorizationPort -.-&gt; export_SocialAuthorizationDecision
+  export_SocialContentType[&quot;SocialContentType&quot;]
+  module_src_types_social_ts --&gt; export_SocialContentType
+  export_SocialDiagnostic[&quot;SocialDiagnostic&quot;]
+  module_src_types_social_ts --&gt; export_SocialDiagnostic
   export_SocialExecutionDecision[&quot;SocialExecutionDecision&quot;]
   module_src_types_social_ts --&gt; export_SocialExecutionDecision
+  export_SocialMediaCapability[&quot;SocialMediaCapability&quot;]
+  module_src_types_social_ts --&gt; export_SocialMediaCapability
+  export_SocialMediaPreflightPort[&quot;SocialMediaPreflightPort&quot;]
+  module_src_types_social_ts --&gt; export_SocialMediaPreflightPort
+  export_SocialMediaPreflightPort -.-&gt; export_SocialActionCommand
+  export_SocialMediaPreflightPort -.-&gt; export_SocialDiagnostic
+  export_SocialMediaPreflightPort -.-&gt; export_SocialMediaRef
+  export_SocialMediaRef[&quot;SocialMediaRef&quot;]
+  module_src_types_social_ts --&gt; export_SocialMediaRef
+  export_SocialProviderCapability[&quot;SocialProviderCapability&quot;]
+  module_src_types_social_ts --&gt; export_SocialProviderCapability
+  export_SocialProviderCapability -.-&gt; export_SocialActionCapability
+  export_SocialProviderCapability -.-&gt; export_SocialContentType
+  export_SocialProviderCapability -.-&gt; export_SocialMediaCapability
+  export_SocialProviderExecutionDecision[&quot;SocialProviderExecutionDecision&quot;]
+  module_src_types_social_ts --&gt; export_SocialProviderExecutionDecision
   export_SocialProviderPort[&quot;SocialProviderPort&quot;]
   module_src_types_social_ts --&gt; export_SocialProviderPort
   export_SocialProviderPort -.-&gt; export_SocialActionCommand
-  export_SocialProviderPort -.-&gt; export_SocialReceipt
+  export_SocialProviderPort -.-&gt; export_SocialProviderCapability
+  export_SocialProviderPort -.-&gt; export_SocialProviderExecutionDecision
+  export_SocialProviderPort -.-&gt; export_SocialReconciliationDecision
+  export_SocialProviderPort -.-&gt; export_SocialTargetRef
   export_SocialReceipt[&quot;SocialReceipt&quot;]
   module_src_types_social_ts --&gt; export_SocialReceipt
-</pre>
-              </details>
-            </article>
-            <article
-              class="item"
-              data-search="executeSocialActionAsync sequence diagrams/sequences/execute-social-action-async.mmd"
-            >
-              <h3>executeSocialActionAsync sequence</h3>
-              <p class="muted"><code>diagrams/sequences/execute-social-action-async.mmd</code></p>
-              <div class="mermaid">
-                sequenceDiagram participant participant_executeAsync as executeAsync participant
-                participant_executeSocialActionAsync as executeSocialActionAsync participant
-                participant_isValidSocialAction as isValidSocialAction participant
-                participant_verifyAsync as verifyAsync
-                participant_executeSocialActionAsync-&gt;&gt;participant_isValidSocialAction:
-                isValidSocialAction()
-                participant_isValidSocialAction--&gt;&gt;participant_executeSocialActionAsync:
-                return participant_executeSocialActionAsync-&gt;&gt;participant_verifyAsync:
-                authorization.verifyAsync()
-                participant_verifyAsync--&gt;&gt;participant_executeSocialActionAsync: return
-                participant_executeSocialActionAsync-&gt;&gt;participant_executeAsync:
-                provider.executeAsync()
-                participant_executeAsync--&gt;&gt;participant_executeSocialActionAsync: return
-              </div>
-              <details>
-                <summary>View Mermaid source</summary>
-                <pre>
-sequenceDiagram
-  participant participant_executeAsync as executeAsync
-  participant participant_executeSocialActionAsync as executeSocialActionAsync
-  participant participant_isValidSocialAction as isValidSocialAction
-  participant participant_verifyAsync as verifyAsync
-  participant_executeSocialActionAsync-&gt;&gt;participant_isValidSocialAction: isValidSocialAction()
-  participant_isValidSocialAction--&gt;&gt;participant_executeSocialActionAsync: return
-  participant_executeSocialActionAsync-&gt;&gt;participant_verifyAsync: authorization.verifyAsync()
-  participant_verifyAsync--&gt;&gt;participant_executeSocialActionAsync: return
-  participant_executeSocialActionAsync-&gt;&gt;participant_executeAsync: provider.executeAsync()
-  participant_executeAsync--&gt;&gt;participant_executeSocialActionAsync: return
+  export_SocialReceipt -.-&gt; export_SocialTargetRef
+  export_SocialReconciliationDecision[&quot;SocialReconciliationDecision&quot;]
+  module_src_types_social_ts --&gt; export_SocialReconciliationDecision
+  export_SocialTargetRef[&quot;SocialTargetRef&quot;]
+  module_src_types_social_ts --&gt; export_SocialTargetRef
 </pre>
               </details>
             </article>
@@ -818,6 +1413,29 @@ sequenceDiagram
             <h2>Donation</h2>
             <p>If this project is useful to you, you can support its continued development.</p>
             <p><a href="https://github.com/sponsors/ankhorage">Support @ankhorage</a></p>
+          </section>
+        </section>
+        <section
+          id="view-src-features-actions-application-executesocialactionasync-test-ts"
+          class="view"
+          data-view="src/features/actions/application/executeSocialActionAsync.test.ts"
+          hidden
+        >
+          <section class="panel">
+            <h2>src/features/actions/application/executeSocialActionAsync.test.ts</h2>
+            <article
+              class="item"
+              data-search="createReconciledProvider src/features/actions/application/executeSocialActionAsync.test.ts Create a provider port that returns a same-key receipt with one untrusted identity binding."
+            >
+              <h3>createReconciledProvider</h3>
+              <p class="muted">
+                <code>src/features/actions/application/executeSocialActionAsync.test.ts:65:1</code>
+              </p>
+              <p>
+                Create a provider port that returns a same-key receipt with one untrusted identity
+                binding.
+              </p>
+            </article>
           </section>
         </section>
         <section
@@ -830,23 +1448,260 @@ sequenceDiagram
             <h2>src/features/actions/application/executeSocialActionAsync.ts</h2>
             <article
               class="item"
-              data-search="executeSocialActionAsync src/features/actions/application/executeSocialActionAsync.ts Validate and execute a social action through an explicit provider boundary."
+              data-search="executeSocialActionAsync src/features/actions/application/executeSocialActionAsync.ts Preflight, authorize, reconcile, and execute one provider-neutral social effect."
             >
               <h3>executeSocialActionAsync</h3>
               <p class="muted">
-                <code>src/features/actions/application/executeSocialActionAsync.ts:10:14</code>
+                <code>src/features/actions/application/executeSocialActionAsync.ts:18:14</code>
               </p>
-              <p>Validate and execute a social action through an explicit provider boundary.</p>
+              <p>
+                Preflight, authorize, reconcile, and execute one provider-neutral social effect.
+              </p>
             </article>
             <article
               class="item"
-              data-search="isValidSocialAction src/features/actions/application/executeSocialActionAsync.ts Reject empty content before invoking an external provider."
+              data-search="getPreflightedCapabilityAsync src/features/actions/application/executeSocialActionAsync.ts Read the current provider capability and turn every unsupported state into a fail-closed decision."
+            >
+              <h3>getPreflightedCapabilityAsync</h3>
+              <p class="muted">
+                <code>src/features/actions/application/executeSocialActionAsync.ts:59:7</code>
+              </p>
+              <p>
+                Read the current provider capability and turn every unsupported state into a
+                fail-closed decision.
+              </p>
+            </article>
+            <article
+              class="item"
+              data-search="preflightMediaAsync src/features/actions/application/executeSocialActionAsync.ts Ask the outer media boundary to resolve opaque media references before authorization."
+            >
+              <h3>preflightMediaAsync</h3>
+              <p class="muted">
+                <code>src/features/actions/application/executeSocialActionAsync.ts:77:7</code>
+              </p>
+              <p>
+                Ask the outer media boundary to resolve opaque media references before
+                authorization.
+              </p>
+            </article>
+            <article
+              class="item"
+              data-search="reconcileAndExecuteAsync src/features/actions/application/executeSocialActionAsync.ts Reconcile a stable operation before the one allowed provider execution attempt."
+            >
+              <h3>reconcileAndExecuteAsync</h3>
+              <p class="muted">
+                <code>src/features/actions/application/executeSocialActionAsync.ts:92:7</code>
+              </p>
+              <p>Reconcile a stable operation before the one allowed provider execution attempt.</p>
+            </article>
+            <article
+              class="item"
+              data-search="isValidCommand src/features/actions/application/executeSocialActionAsync.ts Validate caller-owned identifiers and action content before invoking any port."
+            >
+              <h3>isValidCommand</h3>
+              <p class="muted">
+                <code>src/features/actions/application/executeSocialActionAsync.ts:114:7</code>
+              </p>
+              <p>Validate caller-owned identifiers and action content before invoking any port.</p>
+            </article>
+            <article
+              class="item"
+              data-search="isValidTarget src/features/actions/application/executeSocialActionAsync.ts Validate the account and destination reference that an external effect would target."
+            >
+              <h3>isValidTarget</h3>
+              <p class="muted">
+                <code>src/features/actions/application/executeSocialActionAsync.ts:122:7</code>
+              </p>
+              <p>
+                Validate the account and destination reference that an external effect would target.
+              </p>
+            </article>
+            <article
+              class="item"
+              data-search="isValidSocialAction src/features/actions/application/executeSocialActionAsync.ts Validate action-local inputs while deliberately accepting only opaque media references."
             >
               <h3>isValidSocialAction</h3>
               <p class="muted">
-                <code>src/features/actions/application/executeSocialActionAsync.ts:44:7</code>
+                <code>src/features/actions/application/executeSocialActionAsync.ts:130:7</code>
               </p>
-              <p>Reject empty content before invoking an external provider.</p>
+              <p>
+                Validate action-local inputs while deliberately accepting only opaque media
+                references.
+              </p>
+            </article>
+            <article
+              class="item"
+              data-search="isValidPublishAction src/features/actions/application/executeSocialActionAsync.ts Validate publish content without allowing empty text, arbitrary media payloads, or insecure links."
+            >
+              <h3>isValidPublishAction</h3>
+              <p class="muted">
+                <code>src/features/actions/application/executeSocialActionAsync.ts:145:7</code>
+              </p>
+              <p>
+                Validate publish content without allowing empty text, arbitrary media payloads, or
+                insecure links.
+              </p>
+            </article>
+            <article
+              class="item"
+              data-search="isValidMediaRef src/features/actions/application/executeSocialActionAsync.ts Reject malformed media metadata before the outer media boundary resolves its opaque ID."
+            >
+              <h3>isValidMediaRef</h3>
+              <p class="muted">
+                <code>src/features/actions/application/executeSocialActionAsync.ts:154:7</code>
+              </p>
+              <p>
+                Reject malformed media metadata before the outer media boundary resolves its opaque
+                ID.
+              </p>
+            </article>
+            <article
+              class="item"
+              data-search="preflightCapability src/features/actions/application/executeSocialActionAsync.ts Apply the current provider capability matrix before requesting or using a grant."
+            >
+              <h3>preflightCapability</h3>
+              <p class="muted">
+                <code>src/features/actions/application/executeSocialActionAsync.ts:158:7</code>
+              </p>
+              <p>
+                Apply the current provider capability matrix before requesting or using a grant.
+              </p>
+            </article>
+            <article
+              class="item"
+              data-search="supportsContent src/features/actions/application/executeSocialActionAsync.ts Ensure the current capability admits every content class in the action."
+            >
+              <h3>supportsContent</h3>
+              <p class="muted">
+                <code>src/features/actions/application/executeSocialActionAsync.ts:187:7</code>
+              </p>
+              <p>Ensure the current capability admits every content class in the action.</p>
+            </article>
+            <article
+              class="item"
+              data-search="supportsMedia src/features/actions/application/executeSocialActionAsync.ts Ensure each media reference fits the current provider limit and supported content type."
+            >
+              <h3>supportsMedia</h3>
+              <p class="muted">
+                <code>src/features/actions/application/executeSocialActionAsync.ts:198:7</code>
+              </p>
+              <p>
+                Ensure each media reference fits the current provider limit and supported content
+                type.
+              </p>
+            </article>
+            <article
+              class="item"
+              data-search="getContentTypes src/features/actions/application/executeSocialActionAsync.ts Derive provider-neutral content classes without leaking provider payload formats."
+            >
+              <h3>getContentTypes</h3>
+              <p class="muted">
+                <code>src/features/actions/application/executeSocialActionAsync.ts:217:7</code>
+              </p>
+              <p>
+                Derive provider-neutral content classes without leaking provider payload formats.
+              </p>
+            </article>
+            <article
+              class="item"
+              data-search="getText src/features/actions/application/executeSocialActionAsync.ts Obtain the text subject to a provider character limit."
+            >
+              <h3>getText</h3>
+              <p class="muted">
+                <code>src/features/actions/application/executeSocialActionAsync.ts:232:7</code>
+              </p>
+              <p>Obtain the text subject to a provider character limit.</p>
+            </article>
+            <article
+              class="item"
+              data-search="validateAuthorization src/features/actions/application/executeSocialActionAsync.ts Verify a trusted authorization response binds every caller-visible security identity."
+            >
+              <h3>validateAuthorization</h3>
+              <p class="muted">
+                <code>src/features/actions/application/executeSocialActionAsync.ts:240:7</code>
+              </p>
+              <p>
+                Verify a trusted authorization response binds every caller-visible security
+                identity.
+              </p>
+            </article>
+            <article
+              class="item"
+              data-search="isMatchingReceipt src/features/actions/application/executeSocialActionAsync.ts Match a trusted receipt to the complete operation identity and authorization that it proves."
+            >
+              <h3>isMatchingReceipt</h3>
+              <p class="muted">
+                <code>src/features/actions/application/executeSocialActionAsync.ts:260:7</code>
+              </p>
+              <p>
+                Match a trusted receipt to the complete operation identity and authorization that it
+                proves.
+              </p>
+            </article>
+            <article
+              class="item"
+              data-search="completeExecution src/features/actions/application/executeSocialActionAsync.ts Preserve completed receipts only when they prove the requested operation and target."
+            >
+              <h3>completeExecution</h3>
+              <p class="muted">
+                <code>src/features/actions/application/executeSocialActionAsync.ts:273:7</code>
+              </p>
+              <p>
+                Preserve completed receipts only when they prove the requested operation and target.
+              </p>
+            </article>
+            <article
+              class="item"
+              data-search="failedExecution src/features/actions/application/executeSocialActionAsync.ts Map provider outcomes into redacted, retry-safe execution decisions."
+            >
+              <h3>failedExecution</h3>
+              <p class="muted">
+                <code>src/features/actions/application/executeSocialActionAsync.ts:283:7</code>
+              </p>
+              <p>Map provider outcomes into redacted, retry-safe execution decisions.</p>
+            </article>
+            <article
+              class="item"
+              data-search="providerFailed src/features/actions/application/executeSocialActionAsync.ts Create a redacted provider failure without exposing provider responses."
+            >
+              <h3>providerFailed</h3>
+              <p class="muted">
+                <code>src/features/actions/application/executeSocialActionAsync.ts:292:7</code>
+              </p>
+              <p>Create a redacted provider failure without exposing provider responses.</p>
+            </article>
+            <article
+              class="item"
+              data-search="isSameTarget src/features/actions/application/executeSocialActionAsync.ts Compare every target component so a syntactically valid target never becomes a grant."
+            >
+              <h3>isSameTarget</h3>
+              <p class="muted">
+                <code>src/features/actions/application/executeSocialActionAsync.ts:299:7</code>
+              </p>
+              <p>
+                Compare every target component so a syntactically valid target never becomes a
+                grant.
+              </p>
+            </article>
+            <article
+              class="item"
+              data-search="hasText src/features/actions/application/executeSocialActionAsync.ts Require non-blank identifiers and textual content."
+            >
+              <h3>hasText</h3>
+              <p class="muted">
+                <code>src/features/actions/application/executeSocialActionAsync.ts:307:7</code>
+              </p>
+              <p>Require non-blank identifiers and textual content.</p>
+            </article>
+            <article
+              class="item"
+              data-search="isHttpsUrl src/features/actions/application/executeSocialActionAsync.ts Permit only explicit HTTPS links in provider-neutral social content."
+            >
+              <h3>isHttpsUrl</h3>
+              <p class="muted">
+                <code>src/features/actions/application/executeSocialActionAsync.ts:310:7</code>
+              </p>
+              <p>Permit only explicit HTTPS links in provider-neutral social content.</p>
             </article>
           </section>
         </section>
@@ -855,35 +1710,80 @@ sequenceDiagram
             <h2>src/index.test.ts</h2>
             <article
               class="item"
-              data-search="registerSuccessfulDispatchTests src/index.test.ts Register unit tests for provider-approved social actions."
+              data-search="registerSuccessfulExecutionTests src/index.test.ts Register unit tests for an authorized action with preflighted media."
             >
-              <h3>registerSuccessfulDispatchTests</h3>
-              <p class="muted"><code>src/index.test.ts:28:1</code></p>
-              <p>Register unit tests for provider-approved social actions.</p>
+              <h3>registerSuccessfulExecutionTests</h3>
+              <p class="muted"><code>src/index.test.ts:39:1</code></p>
+              <p>Register unit tests for an authorized action with preflighted media.</p>
+            </article>
+            <article class="item" data-search="registerPreflightRejectionTests src/index.test.ts ">
+              <h3>registerPreflightRejectionTests</h3>
+              <p class="muted"><code>src/index.test.ts:59:1</code></p>
+              <p class="empty">No description available.</p>
             </article>
             <article
               class="item"
-              data-search="registerRejectionTests src/index.test.ts Register unit tests for dispatch rejections made before provider execution."
+              data-search="registerInvalidMediaRejectionTest src/index.test.ts "
             >
-              <h3>registerRejectionTests</h3>
-              <p class="muted"><code>src/index.test.ts:74:1</code></p>
-              <p>Register unit tests for dispatch rejections made before provider execution.</p>
+              <h3>registerInvalidMediaRejectionTest</h3>
+              <p class="muted"><code>src/index.test.ts:80:1</code></p>
+              <p class="empty">No description available.</p>
             </article>
             <article
               class="item"
-              data-search="registerInvalidCommandTest src/index.test.ts Register a unit test for malformed action commands."
+              data-search="registerChangedCapabilityRejectionTest src/index.test.ts "
             >
-              <h3>registerInvalidCommandTest</h3>
-              <p class="muted"><code>src/index.test.ts:105:1</code></p>
-              <p>Register a unit test for malformed action commands.</p>
+              <h3>registerChangedCapabilityRejectionTest</h3>
+              <p class="muted"><code>src/index.test.ts:102:1</code></p>
+              <p class="empty">No description available.</p>
             </article>
             <article
               class="item"
-              data-search="registerAuthorizationRejectionTest src/index.test.ts Register a unit test for authorization rejection before provider execution."
+              data-search="registerAuthorizationBindingTests src/index.test.ts "
             >
-              <h3>registerAuthorizationRejectionTest</h3>
-              <p class="muted"><code>src/index.test.ts:134:1</code></p>
-              <p>Register a unit test for authorization rejection before provider execution.</p>
+              <h3>registerAuthorizationBindingTests</h3>
+              <p class="muted"><code>src/index.test.ts:121:1</code></p>
+              <p class="empty">No description available.</p>
+            </article>
+            <article class="item" data-search="registerIdempotencyTests src/index.test.ts ">
+              <h3>registerIdempotencyTests</h3>
+              <p class="muted"><code>src/index.test.ts:160:1</code></p>
+              <p class="empty">No description available.</p>
+            </article>
+            <article class="item" data-search="registerProviderFailureTests src/index.test.ts ">
+              <h3>registerProviderFailureTests</h3>
+              <p class="muted"><code>src/index.test.ts:196:1</code></p>
+              <p class="empty">No description available.</p>
+            </article>
+            <article class="item" data-search="createAuthorization src/index.test.ts ">
+              <h3>createAuthorization</h3>
+              <p class="muted"><code>src/index.test.ts:238:1</code></p>
+              <p class="empty">No description available.</p>
+            </article>
+            <article class="item" data-search="createAcceptedMediaPreflight src/index.test.ts ">
+              <h3>createAcceptedMediaPreflight</h3>
+              <p class="muted"><code>src/index.test.ts:263:1</code></p>
+              <p class="empty">No description available.</p>
+            </article>
+            <article class="item" data-search="createProvider src/index.test.ts ">
+              <h3>createProvider</h3>
+              <p class="muted"><code>src/index.test.ts:269:1</code></p>
+              <p class="empty">No description available.</p>
+            </article>
+            <article class="item" data-search="createCapability src/index.test.ts ">
+              <h3>createCapability</h3>
+              <p class="muted"><code>src/index.test.ts:293:1</code></p>
+              <p class="empty">No description available.</p>
+            </article>
+            <article class="item" data-search="createReceipt src/index.test.ts ">
+              <h3>createReceipt</h3>
+              <p class="muted"><code>src/index.test.ts:314:1</code></p>
+              <p class="empty">No description available.</p>
+            </article>
+            <article class="item" data-search="createExecution src/index.test.ts ">
+              <h3>createExecution</h3>
+              <p class="muted"><code>src/index.test.ts:329:1</code></p>
+              <p class="empty">No description available.</p>
             </article>
           </section>
         </section>

@@ -2,7 +2,7 @@
   {
     "name": "executeSocialActionAsync",
     "title": null,
-    "description": "Validate and execute a social action through an explicit provider boundary.",
+    "description": "Preflight, authorize, reconcile, and execute one provider-neutral social effect.",
     "isReadme": false,
     "see": [],
     "security": [],
@@ -10,7 +10,7 @@
     "modulePath": "src/features/actions/application/executeSocialActionAsync.ts",
     "sourceLocation": {
       "filePath": "src/features/actions/application/executeSocialActionAsync.ts",
-      "line": 10,
+      "line": 18,
       "column": 14
     },
     "exportPaths": ["src/index.ts"],
@@ -18,11 +18,12 @@
       "SocialActionCommand",
       "SocialAuthorizationPort",
       "SocialExecutionDecision",
+      "SocialMediaPreflightPort",
       "SocialProviderPort"
     ],
     "signatures": [
       {
-        "label": "(command: SocialActionCommand, authorization: SocialAuthorizationPort, provider: SocialProviderPort) => Promise<SocialExecutionDecision>",
+        "label": "(command: SocialActionCommand, authorization: SocialAuthorizationPort, mediaPreflight: SocialMediaPreflightPort, provider: SocialProviderPort) => Promise<SocialExecutionDecision>",
         "parameters": [
           {
             "name": "authorization",
@@ -33,6 +34,12 @@
           {
             "name": "command",
             "type": "SocialActionCommand",
+            "required": true,
+            "description": null
+          },
+          {
+            "name": "mediaPreflight",
+            "type": "SocialMediaPreflightPort",
             "required": true,
             "description": null
           },
@@ -61,7 +68,7 @@
     "modulePath": "src/types/social.ts",
     "sourceLocation": {
       "filePath": "src/types/social.ts",
-      "line": 2,
+      "line": 19,
       "column": 1
     },
     "exportPaths": ["src/index.ts"],
@@ -71,9 +78,9 @@
     "structuredRows": []
   },
   {
-    "name": "SocialActionCommand",
+    "name": "SocialActionCapability",
     "title": null,
-    "description": "One idempotent social operation dispatched to an explicitly selected provider.",
+    "description": "The scopes currently required for one provider action.",
     "isReadme": false,
     "see": [],
     "security": [],
@@ -81,11 +88,46 @@
     "modulePath": "src/types/social.ts",
     "sourceLocation": {
       "filePath": "src/types/social.ts",
-      "line": 8,
+      "line": 43,
       "column": 1
     },
     "exportPaths": ["src/index.ts"],
-    "relatedSymbols": ["SocialAction"],
+    "relatedSymbols": [],
+    "signatures": [],
+    "members": [
+      {
+        "name": "kind",
+        "kind": "property",
+        "type": "\"publish\" | \"comment\" | \"reply\" | \"react\" | \"repost\"",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "requiredScopes",
+        "kind": "property",
+        "type": "readonly string[]",
+        "required": true,
+        "description": null
+      }
+    ],
+    "structuredRows": []
+  },
+  {
+    "name": "SocialActionCommand",
+    "title": null,
+    "description": "One stable social effect that must be authorized and reconciled against its exact target.",
+    "isReadme": false,
+    "see": [],
+    "security": [],
+    "kind": "type",
+    "modulePath": "src/types/social.ts",
+    "sourceLocation": {
+      "filePath": "src/types/social.ts",
+      "line": 31,
+      "column": 1
+    },
+    "exportPaths": ["src/index.ts"],
+    "relatedSymbols": ["SocialAction", "SocialTargetRef"],
     "signatures": [],
     "members": [
       {
@@ -96,21 +138,28 @@
         "description": null
       },
       {
-        "name": "authorizationRef",
+        "name": "actorId",
         "kind": "property",
         "type": "string",
         "required": true,
         "description": null
       },
       {
-        "name": "idempotencyKey",
+        "name": "operationKey",
         "kind": "property",
         "type": "string",
         "required": true,
         "description": null
       },
       {
-        "name": "provider",
+        "name": "target",
+        "kind": "property",
+        "type": "SocialTargetRef",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "tenantId",
         "kind": "property",
         "type": "string",
         "required": true,
@@ -122,7 +171,7 @@
   {
     "name": "SocialAuthorizationDecision",
     "title": null,
-    "description": "Authorization result that reveals no credential or provider-specific authorization details.",
+    "description": "A trusted decision that proves authorization for exactly one operation and target.",
     "isReadme": false,
     "see": [],
     "security": [],
@@ -130,7 +179,7 @@
     "modulePath": "src/types/social.ts",
     "sourceLocation": {
       "filePath": "src/types/social.ts",
-      "line": 35,
+      "line": 76,
       "column": 1
     },
     "exportPaths": ["src/index.ts"],
@@ -142,7 +191,7 @@
   {
     "name": "SocialAuthorizationPort",
     "title": null,
-    "description": "Trusted host boundary for verifying an opaque authorization reference before social effects.",
+    "description": "A current authorization check owned by the host and trusted by Social.",
     "isReadme": false,
     "see": [],
     "security": [],
@@ -150,7 +199,7 @@
     "modulePath": "src/types/social.ts",
     "sourceLocation": {
       "filePath": "src/types/social.ts",
-      "line": 30,
+      "line": 93,
       "column": 1
     },
     "exportPaths": ["src/index.ts"],
@@ -158,7 +207,7 @@
     "signatures": [],
     "members": [
       {
-        "name": "verifyAsync",
+        "name": "authorizeAsync",
         "kind": "property",
         "type": "(command: SocialActionCommand) => Promise<SocialAuthorizationDecision>",
         "required": true,
@@ -168,9 +217,9 @@
     "structuredRows": []
   },
   {
-    "name": "SocialExecutionDecision",
+    "name": "SocialContentType",
     "title": null,
-    "description": "The dispatch decision does not conceal provider execution errors or imply a durable receipt.",
+    "description": "A provider-declared content class used by capability preflight.",
     "isReadme": false,
     "see": [],
     "security": [],
@@ -178,7 +227,7 @@
     "modulePath": "src/types/social.ts",
     "sourceLocation": {
       "filePath": "src/types/social.ts",
-      "line": 39,
+      "line": 40,
       "column": 1
     },
     "exportPaths": ["src/index.ts"],
@@ -188,9 +237,9 @@
     "structuredRows": []
   },
   {
-    "name": "SocialProviderPort",
+    "name": "SocialDiagnostic",
     "title": null,
-    "description": "Provider adapter contract; adapters own authorization and enforce platform rules.",
+    "description": "A diagnostic intentionally limited to a stable code and optional retry delay.",
     "isReadme": false,
     "see": [],
     "security": [],
@@ -198,17 +247,240 @@
     "modulePath": "src/types/social.ts",
     "sourceLocation": {
       "filePath": "src/types/social.ts",
-      "line": 23,
+      "line": 70,
       "column": 1
     },
     "exportPaths": ["src/index.ts"],
-    "relatedSymbols": ["SocialActionCommand", "SocialReceipt"],
+    "relatedSymbols": [],
     "signatures": [],
     "members": [
       {
-        "name": "executeAsync",
+        "name": "code",
         "kind": "property",
-        "type": "(command: SocialActionCommand) => Promise<SocialReceipt>",
+        "type": "string",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "retryAfterSeconds",
+        "kind": "property",
+        "type": "number | undefined",
+        "required": false,
+        "description": null
+      }
+    ],
+    "structuredRows": []
+  },
+  {
+    "name": "SocialExecutionDecision",
+    "title": null,
+    "description": "The dispatch decision never exposes provider response bodies or implies exactly-once delivery.",
+    "isReadme": false,
+    "see": [],
+    "security": [],
+    "kind": "unknown",
+    "modulePath": "src/types/social.ts",
+    "sourceLocation": {
+      "filePath": "src/types/social.ts",
+      "line": 152,
+      "column": 1
+    },
+    "exportPaths": ["src/index.ts"],
+    "relatedSymbols": [],
+    "signatures": [],
+    "members": [],
+    "structuredRows": []
+  },
+  {
+    "name": "SocialMediaCapability",
+    "title": null,
+    "description": "Supported media shape and maximum bytes for one provider capability.",
+    "isReadme": false,
+    "see": [],
+    "security": [],
+    "kind": "type",
+    "modulePath": "src/types/social.ts",
+    "sourceLocation": {
+      "filePath": "src/types/social.ts",
+      "line": 49,
+      "column": 1
+    },
+    "exportPaths": ["src/index.ts"],
+    "relatedSymbols": [],
+    "signatures": [],
+    "members": [
+      {
+        "name": "contentTypes",
+        "kind": "property",
+        "type": "readonly string[]",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "kind",
+        "kind": "property",
+        "type": "\"image\" | \"video\"",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "maxByteLength",
+        "kind": "property",
+        "type": "number",
+        "required": true,
+        "description": null
+      }
+    ],
+    "structuredRows": []
+  },
+  {
+    "name": "SocialMediaPreflightPort",
+    "title": null,
+    "description": "An outer media boundary that validates media references without accepting URLs or blobs.",
+    "isReadme": false,
+    "see": [],
+    "security": [],
+    "kind": "type",
+    "modulePath": "src/types/social.ts",
+    "sourceLocation": {
+      "filePath": "src/types/social.ts",
+      "line": 98,
+      "column": 1
+    },
+    "exportPaths": ["src/index.ts"],
+    "relatedSymbols": ["SocialActionCommand", "SocialDiagnostic", "SocialMediaRef"],
+    "signatures": [],
+    "members": [
+      {
+        "name": "preflightAsync",
+        "kind": "property",
+        "type": "(command: SocialActionCommand, media: readonly SocialMediaRef[]) => Promise<{ readonly accepted: true; } | { readonly accepted: false; readonly diagnostic?: SocialDiagnostic; }>",
+        "required": true,
+        "description": null
+      }
+    ],
+    "structuredRows": []
+  },
+  {
+    "name": "SocialMediaRef",
+    "title": null,
+    "description": "A media reference accepted only after an outer media boundary has validated its source.",
+    "isReadme": false,
+    "see": [],
+    "security": [],
+    "kind": "type",
+    "modulePath": "src/types/social.ts",
+    "sourceLocation": {
+      "filePath": "src/types/social.ts",
+      "line": 11,
+      "column": 1
+    },
+    "exportPaths": ["src/index.ts"],
+    "relatedSymbols": [],
+    "signatures": [],
+    "members": [
+      {
+        "name": "byteLength",
+        "kind": "property",
+        "type": "number",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "contentType",
+        "kind": "property",
+        "type": "string",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "kind",
+        "kind": "property",
+        "type": "\"image\" | \"video\"",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "mediaId",
+        "kind": "property",
+        "type": "string",
+        "required": true,
+        "description": null
+      }
+    ],
+    "structuredRows": []
+  },
+  {
+    "name": "SocialProviderCapability",
+    "title": null,
+    "description": "Current provider capability for one account type and destination type.",
+    "isReadme": false,
+    "see": [],
+    "security": [],
+    "kind": "type",
+    "modulePath": "src/types/social.ts",
+    "sourceLocation": {
+      "filePath": "src/types/social.ts",
+      "line": 56,
+      "column": 1
+    },
+    "exportPaths": ["src/index.ts"],
+    "relatedSymbols": ["SocialActionCapability", "SocialContentType", "SocialMediaCapability"],
+    "signatures": [],
+    "members": [
+      {
+        "name": "accountType",
+        "kind": "property",
+        "type": "string",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "actions",
+        "kind": "property",
+        "type": "readonly SocialActionCapability[]",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "contentTypes",
+        "kind": "property",
+        "type": "readonly SocialContentType[]",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "destinationType",
+        "kind": "property",
+        "type": "string",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "enabled",
+        "kind": "property",
+        "type": "boolean",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "maxMediaItems",
+        "kind": "property",
+        "type": "number | undefined",
+        "required": false,
+        "description": null
+      },
+      {
+        "name": "maxTextLength",
+        "kind": "property",
+        "type": "number | undefined",
+        "required": false,
+        "description": null
+      },
+      {
+        "name": "media",
+        "kind": "property",
+        "type": "readonly SocialMediaCapability[]",
         "required": true,
         "description": null
       },
@@ -220,9 +492,84 @@
         "description": null
       },
       {
-        "name": "supportedActions",
+        "name": "publishingAllowed",
         "kind": "property",
-        "type": "readonly (\"publish\" | \"comment\" | \"react\")[]",
+        "type": "boolean",
+        "required": true,
+        "description": null
+      }
+    ],
+    "structuredRows": []
+  },
+  {
+    "name": "SocialProviderExecutionDecision",
+    "title": null,
+    "description": "One provider execution outcome, with ambiguity deliberately distinct from failure.",
+    "isReadme": false,
+    "see": [],
+    "security": [],
+    "kind": "unknown",
+    "modulePath": "src/types/social.ts",
+    "sourceLocation": {
+      "filePath": "src/types/social.ts",
+      "line": 127,
+      "column": 1
+    },
+    "exportPaths": ["src/index.ts"],
+    "relatedSymbols": [],
+    "signatures": [],
+    "members": [],
+    "structuredRows": []
+  },
+  {
+    "name": "SocialProviderPort",
+    "title": null,
+    "description": "Provider adapter contract; adapters own concrete capability discovery, reconciliation, and execution.",
+    "isReadme": false,
+    "see": [],
+    "security": [],
+    "kind": "type",
+    "modulePath": "src/types/social.ts",
+    "sourceLocation": {
+      "filePath": "src/types/social.ts",
+      "line": 136,
+      "column": 1
+    },
+    "exportPaths": ["src/index.ts"],
+    "relatedSymbols": [
+      "SocialActionCommand",
+      "SocialProviderCapability",
+      "SocialProviderExecutionDecision",
+      "SocialReconciliationDecision",
+      "SocialTargetRef"
+    ],
+    "signatures": [],
+    "members": [
+      {
+        "name": "executeAsync",
+        "kind": "property",
+        "type": "(command: SocialActionCommand, authorizationRef: string) => Promise<SocialProviderExecutionDecision>",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "getCapabilityAsync",
+        "kind": "property",
+        "type": "(target: SocialTargetRef) => Promise<SocialProviderCapability | null>",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "provider",
+        "kind": "property",
+        "type": "string",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "reconcileAsync",
+        "kind": "property",
+        "type": "(command: SocialActionCommand, authorizationRef: string) => Promise<SocialReconciliationDecision>",
         "required": true,
         "description": null
       }
@@ -232,7 +579,7 @@
   {
     "name": "SocialReceipt",
     "title": null,
-    "description": "Receipt supplied by the provider adapter; persistence and deduplication stay adapter-owned.",
+    "description": "A receipt whose operation and target identity are stable across execution and reconciliation.",
     "isReadme": false,
     "see": [],
     "security": [],
@@ -240,13 +587,34 @@
     "modulePath": "src/types/social.ts",
     "sourceLocation": {
       "filePath": "src/types/social.ts",
-      "line": 16,
+      "line": 109,
       "column": 1
     },
     "exportPaths": ["src/index.ts"],
-    "relatedSymbols": [],
+    "relatedSymbols": ["SocialTargetRef"],
     "signatures": [],
     "members": [
+      {
+        "name": "actorId",
+        "kind": "property",
+        "type": "string",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "authorizationRef",
+        "kind": "property",
+        "type": "string",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "operationKey",
+        "kind": "property",
+        "type": "string",
+        "required": true,
+        "description": null
+      },
       {
         "name": "receiptId",
         "kind": "property",
@@ -266,6 +634,96 @@
         "kind": "property",
         "type": "string | undefined",
         "required": false,
+        "description": null
+      },
+      {
+        "name": "target",
+        "kind": "property",
+        "type": "SocialTargetRef",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "tenantId",
+        "kind": "property",
+        "type": "string",
+        "required": true,
+        "description": null
+      }
+    ],
+    "structuredRows": []
+  },
+  {
+    "name": "SocialReconciliationDecision",
+    "title": null,
+    "description": "Durable reconciliation state owned by the concrete provider adapter.",
+    "isReadme": false,
+    "see": [],
+    "security": [],
+    "kind": "unknown",
+    "modulePath": "src/types/social.ts",
+    "sourceLocation": {
+      "filePath": "src/types/social.ts",
+      "line": 121,
+      "column": 1
+    },
+    "exportPaths": ["src/index.ts"],
+    "relatedSymbols": [],
+    "signatures": [],
+    "members": [],
+    "structuredRows": []
+  },
+  {
+    "name": "SocialTargetRef",
+    "title": null,
+    "description": "A provider account and destination that must be bound by authorization and receipts.",
+    "isReadme": false,
+    "see": [],
+    "security": [],
+    "kind": "type",
+    "modulePath": "src/types/social.ts",
+    "sourceLocation": {
+      "filePath": "src/types/social.ts",
+      "line": 2,
+      "column": 1
+    },
+    "exportPaths": ["src/index.ts"],
+    "relatedSymbols": [],
+    "signatures": [],
+    "members": [
+      {
+        "name": "accountId",
+        "kind": "property",
+        "type": "string",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "accountType",
+        "kind": "property",
+        "type": "string",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "destinationId",
+        "kind": "property",
+        "type": "string",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "destinationType",
+        "kind": "property",
+        "type": "string",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "provider",
+        "kind": "property",
+        "type": "string",
+        "required": true,
         "description": null
       }
     ],

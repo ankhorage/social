@@ -2,6 +2,9 @@ graph TD
   package__ankhorage_social["Ankhorage Social"]
   entrypoint_src_index_ts["src/index.ts"]
   package__ankhorage_social --> entrypoint_src_index_ts
+  module_src_features_actions_application_executeSocialActionAsync_test_ts["src/features/actions/application/executeSocialActionAsync.test.ts"]
+  package__ankhorage_social -.-> module_src_features_actions_application_executeSocialActionAsync_test_ts
+  module_src_features_actions_application_executeSocialActionAsync_test_ts --> module_src_index_ts
   module_src_features_actions_application_executeSocialActionAsync_ts["src/features/actions/application/executeSocialActionAsync.ts"]
   package__ankhorage_social -.-> module_src_features_actions_application_executeSocialActionAsync_ts
   module_src_features_actions_application_executeSocialActionAsync_ts --> module_src_types_social_ts

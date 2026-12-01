@@ -1,4 +1,5 @@
 graph LR
+  module_src_features_actions_application_executeSocialActionAsync_test_ts["src/features/actions/application/executeSocialActionAsync.test.ts"]
   module_src_features_actions_application_executeSocialActionAsync_ts["src/features/actions/application/executeSocialActionAsync.ts"]
   module_src_index_test_ts["src/index.test.ts"]
   module_src_index_ts["src/index.ts"]
@@ -8,23 +9,55 @@ graph LR
   export_executeSocialActionAsync -.-> export_SocialActionCommand
   export_executeSocialActionAsync -.-> export_SocialAuthorizationPort
   export_executeSocialActionAsync -.-> export_SocialExecutionDecision
+  export_executeSocialActionAsync -.-> export_SocialMediaPreflightPort
   export_executeSocialActionAsync -.-> export_SocialProviderPort
   export_SocialAction["SocialAction"]
   module_src_types_social_ts --> export_SocialAction
+  export_SocialActionCapability["SocialActionCapability"]
+  module_src_types_social_ts --> export_SocialActionCapability
   export_SocialActionCommand["SocialActionCommand"]
   module_src_types_social_ts --> export_SocialActionCommand
   export_SocialActionCommand -.-> export_SocialAction
+  export_SocialActionCommand -.-> export_SocialTargetRef
   export_SocialAuthorizationDecision["SocialAuthorizationDecision"]
   module_src_types_social_ts --> export_SocialAuthorizationDecision
   export_SocialAuthorizationPort["SocialAuthorizationPort"]
   module_src_types_social_ts --> export_SocialAuthorizationPort
   export_SocialAuthorizationPort -.-> export_SocialActionCommand
   export_SocialAuthorizationPort -.-> export_SocialAuthorizationDecision
+  export_SocialContentType["SocialContentType"]
+  module_src_types_social_ts --> export_SocialContentType
+  export_SocialDiagnostic["SocialDiagnostic"]
+  module_src_types_social_ts --> export_SocialDiagnostic
   export_SocialExecutionDecision["SocialExecutionDecision"]
   module_src_types_social_ts --> export_SocialExecutionDecision
+  export_SocialMediaCapability["SocialMediaCapability"]
+  module_src_types_social_ts --> export_SocialMediaCapability
+  export_SocialMediaPreflightPort["SocialMediaPreflightPort"]
+  module_src_types_social_ts --> export_SocialMediaPreflightPort
+  export_SocialMediaPreflightPort -.-> export_SocialActionCommand
+  export_SocialMediaPreflightPort -.-> export_SocialDiagnostic
+  export_SocialMediaPreflightPort -.-> export_SocialMediaRef
+  export_SocialMediaRef["SocialMediaRef"]
+  module_src_types_social_ts --> export_SocialMediaRef
+  export_SocialProviderCapability["SocialProviderCapability"]
+  module_src_types_social_ts --> export_SocialProviderCapability
+  export_SocialProviderCapability -.-> export_SocialActionCapability
+  export_SocialProviderCapability -.-> export_SocialContentType
+  export_SocialProviderCapability -.-> export_SocialMediaCapability
+  export_SocialProviderExecutionDecision["SocialProviderExecutionDecision"]
+  module_src_types_social_ts --> export_SocialProviderExecutionDecision
   export_SocialProviderPort["SocialProviderPort"]
   module_src_types_social_ts --> export_SocialProviderPort
   export_SocialProviderPort -.-> export_SocialActionCommand
-  export_SocialProviderPort -.-> export_SocialReceipt
+  export_SocialProviderPort -.-> export_SocialProviderCapability
+  export_SocialProviderPort -.-> export_SocialProviderExecutionDecision
+  export_SocialProviderPort -.-> export_SocialReconciliationDecision
+  export_SocialProviderPort -.-> export_SocialTargetRef
   export_SocialReceipt["SocialReceipt"]
   module_src_types_social_ts --> export_SocialReceipt
+  export_SocialReceipt -.-> export_SocialTargetRef
+  export_SocialReconciliationDecision["SocialReconciliationDecision"]
+  module_src_types_social_ts --> export_SocialReconciliationDecision
+  export_SocialTargetRef["SocialTargetRef"]
+  module_src_types_social_ts --> export_SocialTargetRef

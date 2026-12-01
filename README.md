@@ -3,9 +3,9 @@
 
 # Ankhorage Social
 
-![license: MIT](././docs/badges/license.svg) ![npm: v0.1.0](././docs/badges/npm.svg) ![runtime: bun](././docs/badges/runtime.svg) ![typescript: strict](././docs/badges/typescript.svg) ![eslint: checked](././docs/badges/eslint.svg) ![prettier: checked](././docs/badges/prettier.svg) ![build: checked](././docs/badges/build.svg) ![tests: configured](././docs/badges/tests.svg) ![paradox: canonical](././docs/badges/docs.svg)
+![license: MIT](././docs/badges/license.svg) ![npm: v0.2.0](././docs/badges/npm.svg) ![runtime: bun](././docs/badges/runtime.svg) ![typescript: strict](././docs/badges/typescript.svg) ![eslint: checked](././docs/badges/eslint.svg) ![prettier: checked](././docs/badges/prettier.svg) ![build: checked](././docs/badges/build.svg) ![tests: configured](././docs/badges/tests.svg) ![paradox: canonical](././docs/badges/docs.svg)
 
-Provides provider-neutral execution boundaries for publish, comment, and reaction actions.
+Provides provider-neutral capability, media-preflight, and idempotent execution boundaries for social actions.
 
 Give independently released applications a typed social-action dispatch boundary without coupling workflows to Connection, Flow, OAuth, credential storage, or provider SDKs.
 
