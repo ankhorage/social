@@ -31,7 +31,10 @@ export const createPinterestProvider = (options: PinterestProviderOptions): Pint
   discoverDestinationsAsync: async ({ accountId, authorizationRef }) =>
     discoverDestinationsAsync(accountId, authorizationRef, options),
   getCapabilitiesAsync: getPinterestAnalyticsCapabilitiesAsync,
-  retrieveAsync: (query) => unavailablePinterestAnalyticsAsync(query, options.now()),
+  retrieveAsync: (query) =>
+    query.window !== undefined && query.authorizationRef !== undefined
+      ? retrievePinterestAnalyticsAsync(query, query.authorizationRef, query.window, options)
+      : unavailablePinterestAnalyticsAsync(query, options.now()),
   retrievePinterestAnalyticsAsync: async ({ query, authorizationRef, window }) =>
     retrievePinterestAnalyticsAsync(query, authorizationRef, window, options),
 });

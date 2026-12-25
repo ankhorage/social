@@ -56,6 +56,10 @@ export type SocialAnalyticsObservation = SocialAnalyticsRetrieval & {
 export interface SocialAnalyticsQuery {
   provenance: SocialAnalyticsProvenance;
   providerMetricIds: readonly string[];
+  /*** Requested reporting window, for providers that measure over a caller-selected period. */
+  window?: SocialAnalyticsWindow;
+  /*** Opaque host-owned grant reference for providers that require one to read; never a credential. */
+  authorizationRef?: string;
 }
 
 export interface SocialAnalyticsAdapter {
