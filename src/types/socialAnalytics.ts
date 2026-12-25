@@ -23,7 +23,12 @@ export interface SocialAnalyticsMetricDefinition {
 }
 
 export type SocialAnalyticsAvailability =
-  | { kind: 'available'; value: number }
+  | {
+      kind: 'available';
+      value: number;
+      /*** Set only when the provider establishes it; absence does not mean measured. */
+      basis?: 'measured' | 'estimated';
+    }
   | { kind: 'unsupported' }
   | {
       kind: 'unavailable';
@@ -58,7 +63,12 @@ export interface SocialAnalyticsQuery {
   providerMetricIds: readonly string[];
   /*** Requested reporting window, for providers that measure over a caller-selected period. */
   window?: SocialAnalyticsWindow;
-  /*** Opaque host-owned grant reference for providers that require one to read; never a credential. */
+  /***
+   * Opaque host-owned grant reference for providers that require one to read; never a credential.
+   *
+   * @security Resolve it server-side from trusted authorization bound to this tenant and account.
+   * Never accept it from a client.
+   */
   authorizationRef?: string;
 }
 

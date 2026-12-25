@@ -34,7 +34,7 @@ it('retrieves account totals over the window and never turns a missing value int
   const observations = await observeAsync(fixture.provider, accountQuery);
 
   expect(observations.map(({ availability }) => availability)).toEqual([
-    { kind: 'available', value: 0 },
+    { kind: 'available', value: 0, basis: 'estimated' },
     { kind: 'unavailable', reason: 'provider-unavailable' },
     { kind: 'unsupported' },
   ]);
@@ -72,7 +72,7 @@ it('retrieves creator media lifetime values with native units as a retrieval-tim
 
   expect(likes?.availability).toEqual({ kind: 'available', value: 7 });
   expect(watchTime?.availability).toEqual({ kind: 'available', value: 2860 });
-  expect(watchTime?.metric.unit).toBe('duration-ms');
+  expect(watchTime?.metric.unit).toBe('provider-defined');
   expect(shares?.availability).toEqual({ kind: 'unavailable', reason: 'provider-unavailable' });
   expect(likes?.window).toEqual({
     startedAt: likes?.retrievedAt ?? '',
@@ -84,6 +84,17 @@ it('retrieves creator media lifetime values with native units as a retrieval-tim
       query: { metric: 'likes,ig_reels_avg_watch_time,shares' },
     }),
   );
+});
+
+it('never reports a series point as the account total for the window', async () => {
+  const fixture = createFixture({
+    status: 200,
+    body: { data: [{ name: 'views', period: 'day', values: [{ value: 3 }, { value: 9 }] }] },
+  });
+
+  const [, views] = await observeAsync(fixture.provider, accountQuery);
+
+  expect(views?.availability).toEqual({ kind: 'unavailable', reason: 'provider-unavailable' });
 });
 
 it('does not request account totals without a reporting window', async () => {

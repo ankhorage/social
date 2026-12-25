@@ -51,8 +51,9 @@ export const instagramProfessionalAnalytics = {
       path: `/${encodeURIComponent(source)}/insights`,
       query: parameters,
     });
+    const level = query.provenance.contentId === undefined ? 'account' : 'media';
     return retrievals(query, (providerMetricId) =>
-      readInstagramInsightAvailability(response, providerMetricId, access.scope),
+      readInstagramInsightAvailability(response, providerMetricId, access.scope, level),
     );
   },
 } as const;

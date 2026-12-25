@@ -29,12 +29,16 @@ const mediaMetrics = new Map<string, Definition>([
   ['saved', count('Lifetime saves of the media.')],
   ['follows', count('Lifetime follows from the media.')],
   ['profile_visits', count('Lifetime profile visits from the media.')],
-  ['ig_reels_avg_watch_time', duration('Lifetime average time spent playing the Reel.')],
-  ['ig_reels_video_view_total_time', duration('Lifetime total time the Reel was played.')],
+  ['ig_reels_avg_watch_time', unestablishedUnit('Lifetime average time spent playing the Reel.')],
+  ['ig_reels_video_view_total_time', unestablishedUnit('Lifetime total time the Reel was played.')],
 ]);
+
+/*** Meta documents these values as estimates at both source levels. */
+const estimatedMetrics: ReadonlySet<string> = new Set(['reach', 'accounts_engaged']);
 
 /*** Own the provider-native Instagram metric catalog for account and media sources. */
 export const instagramProfessionalMetrics = {
+  isEstimated: (providerMetricId: string): boolean => estimatedMetrics.has(providerMetricId),
   isSupported: (providerMetricId: string, contentId: string | undefined): boolean =>
     catalog(contentId).has(providerMetricId),
   define: (
@@ -58,7 +62,7 @@ function count(meaning: string): Definition {
   return { meaning, unit: 'count' };
 }
 
-/*** Define a native Instagram duration, which the API reports in milliseconds. */
-function duration(meaning: string): Definition {
-  return { meaning, unit: 'duration-ms' };
+/*** Define a native Instagram metric whose unit Meta's references do not reliably establish. */
+function unestablishedUnit(meaning: string): Definition {
+  return { meaning, unit: 'provider-defined' };
 }

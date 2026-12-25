@@ -36,7 +36,7 @@ it('retrieves organic account values through the neutral port without inventing 
   });
 
   expect(observations.map(({ availability }) => availability)).toEqual([
-    { kind: 'available', value: 240 },
+    { kind: 'available', value: 240, basis: 'measured' },
     { kind: 'unavailable', reason: 'provider-unavailable' },
     { kind: 'unsupported' },
   ]);
@@ -72,6 +72,30 @@ it('withholds values Pinterest has not measured', async () => {
       reason,
     });
   }
+});
+
+it('marks totals as estimated and withholds totals without day statuses', async () => {
+  const summary_metrics = { IMPRESSION: 12 };
+  const estimated = createFixture({
+    status: 200,
+    body: {
+      all: {
+        daily_metrics: [{ data_status: 'READY' }, { data_status: 'ESTIMATE' }],
+        summary_metrics,
+      },
+    },
+  });
+  const unstated = createFixture({ status: 200, body: { all: { summary_metrics } } });
+
+  expect((await estimated.provider.retrieveAsync(query))[0]?.availability).toEqual({
+    kind: 'available',
+    value: 12,
+    basis: 'estimated',
+  });
+  expect((await unstated.provider.retrieveAsync(query))[0]?.availability).toEqual({
+    kind: 'unavailable',
+    reason: 'provider-unavailable',
+  });
 });
 
 it('reports Pin read scopes and requires both a window and an authorization reference', async () => {
