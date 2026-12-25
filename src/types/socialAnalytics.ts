@@ -66,8 +66,8 @@ export interface SocialAnalyticsQuery {
   /***
    * Opaque host-owned grant reference for providers that require one to read; never a credential.
    *
-   * @security Resolve it server-side from trusted authorization bound to this tenant and account.
-   * Never accept it from a client.
+   * Resolve it server-side from trusted authorization bound to this tenant and account. Never
+   * accept it from a client.
    */
   authorizationRef?: string;
 }
