@@ -781,7 +781,7 @@ One stable social effect that must be authorized and reconciled against its exac
 
 Kind: `type`
 Module: `src/types/socialAnalytics.ts`
-Source: `src/types/socialAnalytics.ts:61:1`
+Source: `src/types/socialAnalytics.ts:75:1`
 
 ### Members
 
@@ -800,7 +800,7 @@ Source: `src/types/socialAnalytics.ts:25:1`
 
 Kind: `type`
 Module: `src/types/socialAnalytics.ts`
-Source: `src/types/socialAnalytics.ts:34:1`
+Source: `src/types/socialAnalytics.ts:39:1`
 
 ### Members
 
@@ -814,7 +814,7 @@ Source: `src/types/socialAnalytics.ts:34:1`
 
 Kind: `unknown`
 Module: `src/types/socialAnalytics.ts`
-Source: `src/types/socialAnalytics.ts:50:1`
+Source: `src/types/socialAnalytics.ts:55:1`
 
 ## SocialAnalyticsMetricDefinition
 
@@ -834,7 +834,7 @@ Source: `src/types/socialAnalytics.ts:19:1`
 
 Kind: `unknown`
 Module: `src/types/socialAnalytics.ts`
-Source: `src/types/socialAnalytics.ts:52:1`
+Source: `src/types/socialAnalytics.ts:57:1`
 
 ## SocialAnalyticsProvenance
 
@@ -862,20 +862,25 @@ Source: `src/types/socialAnalytics.ts:1:1`
 
 Kind: `type`
 Module: `src/types/socialAnalytics.ts`
-Source: `src/types/socialAnalytics.ts:56:1`
+Source: `src/types/socialAnalytics.ts:61:1`
 
 ### Members
 
-| Name              | Kind     | Type                        | Required | Description |
-| ----------------- | -------- | --------------------------- | -------- | ----------- |
-| provenance        | property | `SocialAnalyticsProvenance` | yes      |             |
-| providerMetricIds | property | `readonly string[]`         | yes      |             |
+| Name             | Kind     | Type                  | Required | Description                                                                                   |
+| ---------------- | -------- | --------------------- | -------- | --------------------------------------------------------------------------------------------- |
+| authorizationRef | property | `string \| undefined` | no       | Opaque host-owned grant reference for providers that require one to read; never a credential. |
+
+Resolve it server-side from trusted authorization bound to this tenant and account. Never
+accept it from a client. |
+| provenance | property | `SocialAnalyticsProvenance` | yes | |
+| providerMetricIds | property | `readonly string[]` | yes | |
+| window | property | `SocialAnalyticsWindow \| undefined` | no | Requested reporting window, for providers that measure over a caller-selected period. |
 
 ## SocialAnalyticsReadInput
 
 Kind: `type`
 Module: `src/types/socialAnalytics.ts`
-Source: `src/types/socialAnalytics.ts:68:1`
+Source: `src/types/socialAnalytics.ts:82:1`
 
 ### Members
 
@@ -890,7 +895,7 @@ Source: `src/types/socialAnalytics.ts:68:1`
 
 Kind: `type`
 Module: `src/types/socialAnalytics.ts`
-Source: `src/types/socialAnalytics.ts:42:1`
+Source: `src/types/socialAnalytics.ts:47:1`
 
 ### Members
 

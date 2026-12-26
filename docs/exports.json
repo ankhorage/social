@@ -2176,7 +2176,7 @@
     "modulePath": "src/types/socialAnalytics.ts",
     "sourceLocation": {
       "filePath": "src/types/socialAnalytics.ts",
-      "line": 61,
+      "line": 75,
       "column": 1
     },
     "exportPaths": ["src/index.ts"],
@@ -2235,7 +2235,7 @@
     "modulePath": "src/types/socialAnalytics.ts",
     "sourceLocation": {
       "filePath": "src/types/socialAnalytics.ts",
-      "line": 34,
+      "line": 39,
       "column": 1
     },
     "exportPaths": ["src/index.ts"],
@@ -2277,7 +2277,7 @@
     "modulePath": "src/types/socialAnalytics.ts",
     "sourceLocation": {
       "filePath": "src/types/socialAnalytics.ts",
-      "line": 50,
+      "line": 55,
       "column": 1
     },
     "exportPaths": ["src/index.ts"],
@@ -2339,7 +2339,7 @@
     "modulePath": "src/types/socialAnalytics.ts",
     "sourceLocation": {
       "filePath": "src/types/socialAnalytics.ts",
-      "line": 52,
+      "line": 57,
       "column": 1
     },
     "exportPaths": ["src/index.ts"],
@@ -2435,13 +2435,20 @@
     "modulePath": "src/types/socialAnalytics.ts",
     "sourceLocation": {
       "filePath": "src/types/socialAnalytics.ts",
-      "line": 56,
+      "line": 61,
       "column": 1
     },
     "exportPaths": ["src/index.ts"],
-    "relatedSymbols": ["SocialAnalyticsProvenance"],
+    "relatedSymbols": ["SocialAnalyticsProvenance", "SocialAnalyticsWindow"],
     "signatures": [],
     "members": [
+      {
+        "name": "authorizationRef",
+        "kind": "property",
+        "type": "string | undefined",
+        "required": false,
+        "description": "Opaque host-owned grant reference for providers that require one to read; never a credential.\n\nResolve it server-side from trusted authorization bound to this tenant and account. Never\naccept it from a client."
+      },
       {
         "name": "provenance",
         "kind": "property",
@@ -2455,6 +2462,13 @@
         "type": "readonly string[]",
         "required": true,
         "description": null
+      },
+      {
+        "name": "window",
+        "kind": "property",
+        "type": "SocialAnalyticsWindow | undefined",
+        "required": false,
+        "description": "Requested reporting window, for providers that measure over a caller-selected period."
       }
     ],
     "structuredRows": []
@@ -2470,7 +2484,7 @@
     "modulePath": "src/types/socialAnalytics.ts",
     "sourceLocation": {
       "filePath": "src/types/socialAnalytics.ts",
-      "line": 68,
+      "line": 82,
       "column": 1
     },
     "exportPaths": ["src/index.ts"],
@@ -2519,7 +2533,7 @@
     "modulePath": "src/types/socialAnalytics.ts",
     "sourceLocation": {
       "filePath": "src/types/socialAnalytics.ts",
-      "line": 42,
+      "line": 47,
       "column": 1
     },
     "exportPaths": ["src/index.ts"],

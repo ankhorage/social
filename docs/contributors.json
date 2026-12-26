@@ -9,6 +9,10 @@
       "id": 323340348
     },
     {
+      "login": "claude",
+      "id": 81847
+    },
+    {
       "login": "github-actions[bot]",
       "id": 41898282
     }

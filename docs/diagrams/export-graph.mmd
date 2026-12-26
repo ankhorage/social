@@ -15,10 +15,13 @@ graph LR
   module_src_features_instagram_adapters_createInstagramProfessionalProvider_test_ts["src/features/instagram/adapters/createInstagramProfessionalProvider.test.ts"]
   module_src_features_instagram_adapters_createInstagramProfessionalProvider_ts["src/features/instagram/adapters/createInstagramProfessionalProvider.ts"]
   module_src_features_instagram_adapters_instagramProfessionalAccount_ts["src/features/instagram/adapters/instagramProfessionalAccount.ts"]
+  module_src_features_instagram_adapters_instagramProfessionalAnalytics_test_ts["src/features/instagram/adapters/instagramProfessionalAnalytics.test.ts"]
   module_src_features_instagram_adapters_instagramProfessionalAnalytics_ts["src/features/instagram/adapters/instagramProfessionalAnalytics.ts"]
+  module_src_features_instagram_adapters_instagramProfessionalMetrics_ts["src/features/instagram/adapters/instagramProfessionalMetrics.ts"]
   module_src_features_instagram_adapters_instagramProfessionalOperations_ts["src/features/instagram/adapters/instagramProfessionalOperations.ts"]
   module_src_features_instagram_adapters_instagramProfessionalPublishing_ts["src/features/instagram/adapters/instagramProfessionalPublishing.ts"]
   module_src_features_instagram_adapters_instagramProfessionalResponse_ts["src/features/instagram/adapters/instagramProfessionalResponse.ts"]
+  module_src_features_instagram_adapters_readInstagramInsightAvailability_ts["src/features/instagram/adapters/readInstagramInsightAvailability.ts"]
   module_src_features_linkedin_adapters_createLinkedinProviderAdapter_test_ts["src/features/linkedin/adapters/createLinkedinProviderAdapter.test.ts"]
   module_src_features_linkedin_adapters_createLinkedinProviderAdapter_ts["src/features/linkedin/adapters/createLinkedinProviderAdapter.ts"]
   module_src_features_linkedin_adapters_linkedinActions_ts["src/features/linkedin/adapters/linkedinActions.ts"]
@@ -29,9 +32,11 @@ graph LR
   module_src_features_pinterest_adapters_createPinterestProvider_test_ts["src/features/pinterest/adapters/createPinterestProvider.test.ts"]
   module_src_features_pinterest_adapters_createPinterestProvider_ts["src/features/pinterest/adapters/createPinterestProvider.ts"]
   module_src_features_pinterest_adapters_isEligiblePinterestDestinationAsync_ts["src/features/pinterest/adapters/isEligiblePinterestDestinationAsync.ts"]
+  module_src_features_pinterest_adapters_pinterestAnalytics_test_ts["src/features/pinterest/adapters/pinterestAnalytics.test.ts"]
   module_src_features_pinterest_adapters_pinterestAnalytics_ts["src/features/pinterest/adapters/pinterestAnalytics.ts"]
   module_src_features_pinterest_adapters_pinterestOperations_ts["src/features/pinterest/adapters/pinterestOperations.ts"]
   module_src_features_pinterest_adapters_pinterestResponse_ts["src/features/pinterest/adapters/pinterestResponse.ts"]
+  module_src_features_pinterest_adapters_readPinterestMetricAvailability_ts["src/features/pinterest/adapters/readPinterestMetricAvailability.ts"]
   module_src_index_ts["src/index.ts"]
   module_src_types_facebookPages_ts["src/types/facebookPages.ts"]
   module_src_types_instagramProfessional_ts["src/types/instagramProfessional.ts"]
@@ -260,6 +265,7 @@ graph LR
   export_SocialAnalyticsQuery["SocialAnalyticsQuery"]
   module_src_types_socialAnalytics_ts --> export_SocialAnalyticsQuery
   export_SocialAnalyticsQuery -.-> export_SocialAnalyticsProvenance
+  export_SocialAnalyticsQuery -.-> export_SocialAnalyticsWindow
   export_SocialAnalyticsReadInput["SocialAnalyticsReadInput"]
   module_src_types_socialAnalytics_ts --> export_SocialAnalyticsReadInput
   export_SocialAnalyticsReadInput -.-> export_SocialAnalyticsAdapter

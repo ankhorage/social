@@ -18,7 +18,7 @@
     {
       "id": "npm",
       "label": "npm",
-      "value": "v0.7.0",
+      "value": "v0.8.0",
       "color": "cb3837"
     },
     {
@@ -191,16 +191,30 @@
       "exports": ["instagramProfessionalAccount"]
     },
     {
+      "path": "src/features/instagram/adapters/instagramProfessionalAnalytics.test.ts",
+      "isEntrypoint": false,
+      "dependencies": ["src/index.ts"],
+      "exports": []
+    },
+    {
       "path": "src/features/instagram/adapters/instagramProfessionalAnalytics.ts",
       "isEntrypoint": false,
       "dependencies": [
         "src/features/instagram/adapters/instagramProfessionalAccount.ts",
+        "src/features/instagram/adapters/instagramProfessionalMetrics.ts",
         "src/features/instagram/adapters/instagramProfessionalResponse.ts",
+        "src/features/instagram/adapters/readInstagramInsightAvailability.ts",
         "src/types/instagramProfessional.ts",
         "src/types/social.ts",
         "src/types/socialAnalytics.ts"
       ],
       "exports": ["instagramProfessionalAnalytics"]
+    },
+    {
+      "path": "src/features/instagram/adapters/instagramProfessionalMetrics.ts",
+      "isEntrypoint": false,
+      "dependencies": ["src/types/socialAnalytics.ts"],
+      "exports": ["instagramProfessionalMetrics"]
     },
     {
       "path": "src/features/instagram/adapters/instagramProfessionalOperations.ts",
@@ -229,6 +243,16 @@
       "isEntrypoint": false,
       "dependencies": ["src/types/instagramProfessional.ts", "src/types/social.ts"],
       "exports": ["instagramProfessionalResponse"]
+    },
+    {
+      "path": "src/features/instagram/adapters/readInstagramInsightAvailability.ts",
+      "isEntrypoint": false,
+      "dependencies": [
+        "src/features/instagram/adapters/instagramProfessionalMetrics.ts",
+        "src/types/instagramProfessional.ts",
+        "src/types/socialAnalytics.ts"
+      ],
+      "exports": ["readInstagramInsightAvailability"]
     },
     {
       "path": "src/features/linkedin/adapters/createLinkedinProviderAdapter.test.ts",
@@ -309,9 +333,19 @@
       "exports": ["isEligiblePinterestDestinationAsync"]
     },
     {
+      "path": "src/features/pinterest/adapters/pinterestAnalytics.test.ts",
+      "isEntrypoint": false,
+      "dependencies": ["src/index.ts"],
+      "exports": []
+    },
+    {
       "path": "src/features/pinterest/adapters/pinterestAnalytics.ts",
       "isEntrypoint": false,
-      "dependencies": ["src/types/pinterest.ts", "src/types/socialAnalytics.ts"],
+      "dependencies": [
+        "src/features/pinterest/adapters/readPinterestMetricAvailability.ts",
+        "src/types/pinterest.ts",
+        "src/types/socialAnalytics.ts"
+      ],
       "exports": [
         "getPinterestAnalyticsCapabilitiesAsync",
         "retrievePinterestAnalyticsAsync",
@@ -329,6 +363,12 @@
       "isEntrypoint": false,
       "dependencies": ["src/types/pinterest.ts", "src/types/social.ts"],
       "exports": ["pinterestResponse"]
+    },
+    {
+      "path": "src/features/pinterest/adapters/readPinterestMetricAvailability.ts",
+      "isEntrypoint": false,
+      "dependencies": ["src/types/socialAnalytics.ts"],
+      "exports": ["readPinterestMetricAvailability"]
     },
     {
       "path": "src/index.ts",
@@ -2718,7 +2758,7 @@
       "modulePath": "src/types/socialAnalytics.ts",
       "sourceLocation": {
         "filePath": "src/types/socialAnalytics.ts",
-        "line": 61,
+        "line": 75,
         "column": 1
       },
       "exportPaths": ["src/index.ts"],
@@ -2777,7 +2817,7 @@
       "modulePath": "src/types/socialAnalytics.ts",
       "sourceLocation": {
         "filePath": "src/types/socialAnalytics.ts",
-        "line": 34,
+        "line": 39,
         "column": 1
       },
       "exportPaths": ["src/index.ts"],
@@ -2819,7 +2859,7 @@
       "modulePath": "src/types/socialAnalytics.ts",
       "sourceLocation": {
         "filePath": "src/types/socialAnalytics.ts",
-        "line": 50,
+        "line": 55,
         "column": 1
       },
       "exportPaths": ["src/index.ts"],
@@ -2881,7 +2921,7 @@
       "modulePath": "src/types/socialAnalytics.ts",
       "sourceLocation": {
         "filePath": "src/types/socialAnalytics.ts",
-        "line": 52,
+        "line": 57,
         "column": 1
       },
       "exportPaths": ["src/index.ts"],
@@ -2977,13 +3017,20 @@
       "modulePath": "src/types/socialAnalytics.ts",
       "sourceLocation": {
         "filePath": "src/types/socialAnalytics.ts",
-        "line": 56,
+        "line": 61,
         "column": 1
       },
       "exportPaths": ["src/index.ts"],
-      "relatedSymbols": ["SocialAnalyticsProvenance"],
+      "relatedSymbols": ["SocialAnalyticsProvenance", "SocialAnalyticsWindow"],
       "signatures": [],
       "members": [
+        {
+          "name": "authorizationRef",
+          "kind": "property",
+          "type": "string | undefined",
+          "required": false,
+          "description": "Opaque host-owned grant reference for providers that require one to read; never a credential.\n\nResolve it server-side from trusted authorization bound to this tenant and account. Never\naccept it from a client."
+        },
         {
           "name": "provenance",
           "kind": "property",
@@ -2997,6 +3044,13 @@
           "type": "readonly string[]",
           "required": true,
           "description": null
+        },
+        {
+          "name": "window",
+          "kind": "property",
+          "type": "SocialAnalyticsWindow | undefined",
+          "required": false,
+          "description": "Requested reporting window, for providers that measure over a caller-selected period."
         }
       ],
       "structuredRows": []
@@ -3012,7 +3066,7 @@
       "modulePath": "src/types/socialAnalytics.ts",
       "sourceLocation": {
         "filePath": "src/types/socialAnalytics.ts",
-        "line": 68,
+        "line": 82,
         "column": 1
       },
       "exportPaths": ["src/index.ts"],
@@ -3061,7 +3115,7 @@
       "modulePath": "src/types/socialAnalytics.ts",
       "sourceLocation": {
         "filePath": "src/types/socialAnalytics.ts",
-        "line": 42,
+        "line": 47,
         "column": 1
       },
       "exportPaths": ["src/index.ts"],
@@ -4523,25 +4577,146 @@
       }
     },
     {
-      "name": "analyticsTarget",
-      "description": "Preserve the Social target shape when analytics deliberately contains no actor or credential data.",
+      "name": "observeAsync",
+      "description": "Read observations through the public boundary so provider output is also validated.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/instagram/adapters/instagramProfessionalAnalytics.test.ts",
+        "line": 139,
+        "column": 1
+      }
+    },
+    {
+      "name": "createFixture",
+      "description": "Compose a provider with a host-owned account binding and a no-network transport.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/instagram/adapters/instagramProfessionalAnalytics.test.ts",
+        "line": 152,
+        "column": 1
+      }
+    },
+    {
+      "name": "accessAsync",
+      "description": "Resolve the bound professional account, whether business or creator, and its insights grant.",
       "see": [],
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/instagram/adapters/instagramProfessionalAnalytics.ts",
+        "line": 62,
+        "column": 7
+      }
+    },
+    {
+      "name": "insightsScope",
+      "description": "Name the documented insights permission for the account's login mode.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/instagram/adapters/instagramProfessionalAnalytics.ts",
+        "line": 84,
+        "column": 7
+      }
+    },
+    {
+      "name": "missingPermission",
+      "description": "Build an explicit permission gap for the selected login mode.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/instagram/adapters/instagramProfessionalAnalytics.ts",
+        "line": 90,
+        "column": 7
+      }
+    },
+    {
+      "name": "isSupported",
+      "description": "Check a metric against the catalog for the requested account or media source.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/instagram/adapters/instagramProfessionalAnalytics.ts",
+        "line": 97,
+        "column": 7
+      }
+    },
+    {
+      "name": "requestParameters",
+      "description": "Build Meta parameters, or nothing when no metric or required account window exists.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/instagram/adapters/instagramProfessionalAnalytics.ts",
+        "line": 101,
+        "column": 7
+      }
+    },
+    {
+      "name": "accountWindow",
+      "description": "Accept only an ordered, parseable reporting window for account totals.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/instagram/adapters/instagramProfessionalAnalytics.ts",
+        "line": 121,
+        "column": 7
+      }
+    },
+    {
+      "name": "unixSeconds",
+      "description": "Convert an ISO timestamp to the Unix seconds Meta expects.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/instagram/adapters/instagramProfessionalAnalytics.ts",
+        "line": 128,
+        "column": 7
+      }
+    },
+    {
+      "name": "retrievals",
+      "description": "Preserve source identity; account totals keep their window and media totals are snapshots.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/instagram/adapters/instagramProfessionalAnalytics.ts",
+        "line": 131,
+        "column": 7
+      }
+    },
+    {
+      "name": "catalog",
+      "description": "Select the catalog that matches the requested source level.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/instagram/adapters/instagramProfessionalMetrics.ts",
         "line": 57,
         "column": 7
       }
     },
     {
-      "name": "unavailableMetrics",
-      "description": "Return stable unavailable analytics responses rather than exposing provider response bodies.",
+      "name": "count",
+      "description": "Define a native Instagram count.",
       "see": [],
       "security": [],
       "sourceLocation": {
-        "filePath": "src/features/instagram/adapters/instagramProfessionalAnalytics.ts",
+        "filePath": "src/features/instagram/adapters/instagramProfessionalMetrics.ts",
+        "line": 61,
+        "column": 1
+      }
+    },
+    {
+      "name": "unestablishedUnit",
+      "description": "Define a native Instagram metric whose unit Meta's references do not reliably establish.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/instagram/adapters/instagramProfessionalMetrics.ts",
         "line": 66,
-        "column": 7
+        "column": 1
       }
     },
     {
@@ -4827,6 +5002,50 @@
       "sourceLocation": {
         "filePath": "src/features/instagram/adapters/instagramProfessionalResponse.ts",
         "line": 101,
+        "column": 7
+      }
+    },
+    {
+      "name": "readInstagramInsightAvailability",
+      "description": "Read one metric from a Meta Insights response without exposing provider bodies or inventing zeros.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/instagram/adapters/readInstagramInsightAvailability.ts",
+        "line": 6,
+        "column": 14
+      }
+    },
+    {
+      "name": "isPermissionFailure",
+      "description": "Recognize HTTP and Graph error codes that mean the grant cannot read insights.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/instagram/adapters/readInstagramInsightAvailability.ts",
+        "line": 26,
+        "column": 7
+      }
+    },
+    {
+      "name": "insightValue",
+      "description": "Read `total_value.value` for the exactly named metric. Only a media lifetime response may instead\ncarry a single `values[]` entry; a series point never stands for an account reporting window.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/instagram/adapters/readInstagramInsightAvailability.ts",
+        "line": 36,
+        "column": 7
+      }
+    },
+    {
+      "name": "record",
+      "description": "Narrow opaque provider data before reading documented response fields.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/instagram/adapters/readInstagramInsightAvailability.ts",
+        "line": 52,
         "column": 7
       }
     },
@@ -5178,7 +5397,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/pinterest/adapters/createPinterestProvider.ts",
-        "line": 40,
+        "line": 43,
         "column": 7
       }
     },
@@ -5189,7 +5408,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/pinterest/adapters/createPinterestProvider.ts",
-        "line": 67,
+        "line": 70,
         "column": 7
       }
     },
@@ -5200,7 +5419,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/pinterest/adapters/createPinterestProvider.ts",
-        "line": 96,
+        "line": 99,
         "column": 7
       }
     },
@@ -5211,7 +5430,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/pinterest/adapters/createPinterestProvider.ts",
-        "line": 104,
+        "line": 107,
         "column": 7
       }
     },
@@ -5222,7 +5441,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/pinterest/adapters/createPinterestProvider.ts",
-        "line": 128,
+        "line": 131,
         "column": 7
       }
     },
@@ -5233,7 +5452,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/pinterest/adapters/createPinterestProvider.ts",
-        "line": 162,
+        "line": 165,
         "column": 7
       }
     },
@@ -5244,7 +5463,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/pinterest/adapters/createPinterestProvider.ts",
-        "line": 208,
+        "line": 211,
         "column": 7
       }
     },
@@ -5255,7 +5474,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/pinterest/adapters/createPinterestProvider.ts",
-        "line": 251,
+        "line": 254,
         "column": 7
       }
     },
@@ -5266,7 +5485,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/pinterest/adapters/createPinterestProvider.ts",
-        "line": 256,
+        "line": 259,
         "column": 7
       }
     },
@@ -5277,7 +5496,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/pinterest/adapters/createPinterestProvider.ts",
-        "line": 260,
+        "line": 263,
         "column": 7
       }
     },
@@ -5288,7 +5507,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/pinterest/adapters/createPinterestProvider.ts",
-        "line": 262,
+        "line": 265,
         "column": 7
       }
     },
@@ -5299,7 +5518,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/pinterest/adapters/createPinterestProvider.ts",
-        "line": 269,
+        "line": 272,
         "column": 7
       }
     },
@@ -5310,7 +5529,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/pinterest/adapters/createPinterestProvider.ts",
-        "line": 283,
+        "line": 286,
         "column": 7
       }
     },
@@ -5321,7 +5540,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/pinterest/adapters/createPinterestProvider.ts",
-        "line": 294,
+        "line": 297,
         "column": 7
       }
     },
@@ -5332,7 +5551,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/pinterest/adapters/createPinterestProvider.ts",
-        "line": 298,
+        "line": 301,
         "column": 7
       }
     },
@@ -5343,7 +5562,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/pinterest/adapters/createPinterestProvider.ts",
-        "line": 300,
+        "line": 303,
         "column": 7
       }
     },
@@ -5354,7 +5573,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/pinterest/adapters/createPinterestProvider.ts",
-        "line": 302,
+        "line": 305,
         "column": 7
       }
     },
@@ -5365,7 +5584,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/pinterest/adapters/createPinterestProvider.ts",
-        "line": 310,
+        "line": 313,
         "column": 7
       }
     },
@@ -5376,7 +5595,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/pinterest/adapters/createPinterestProvider.ts",
-        "line": 312,
+        "line": 315,
         "column": 7
       }
     },
@@ -5403,90 +5622,112 @@
       }
     },
     {
+      "name": "createFixture",
+      "description": "Compose a Pinterest provider with a deterministic clock and a no-network transport.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/pinterest/adapters/pinterestAnalytics.test.ts",
+        "line": 121,
+        "column": 1
+      }
+    },
+    {
       "name": "getPinterestAnalyticsCapabilitiesAsync",
-      "description": "Declares only Pinterest's eligible organic impression, save, and outbound-click measures.",
+      "description": "Declares only Pinterest's eligible impression, save, and outbound-click measures.",
       "see": [],
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/pinterest/adapters/pinterestAnalytics.ts",
-        "line": 12,
+        "line": 15,
         "column": 14
       }
     },
     {
       "name": "unavailablePinterestAnalyticsAsync",
-      "description": "Fails closed when the provider-neutral analytics port has no Pinterest reporting window or grant.",
+      "description": "Fails closed when a query lacks the Pinterest reporting window or authorization reference.",
       "see": [],
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/pinterest/adapters/pinterestAnalytics.ts",
-        "line": 26,
+        "line": 29,
         "column": 14
       }
     },
     {
       "name": "retrievePinterestAnalyticsAsync",
-      "description": "Retrieves Pinterest account or Pin organic metrics through the host-authenticated transport.",
+      "description": "Retrieves Pinterest account or Pin metrics through the host-authenticated transport.",
       "see": [],
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/pinterest/adapters/pinterestAnalytics.ts",
-        "line": 35,
+        "line": 42,
         "column": 14
       }
     },
     {
-      "name": "unavailable",
-      "description": null,
+      "name": "retrievals",
+      "description": "Builds one retrieval per requested metric, keeping unsupported metrics explicit.",
       "see": [],
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/pinterest/adapters/pinterestAnalytics.ts",
-        "line": 63,
+        "line": 82,
         "column": 7
       }
     },
     {
       "name": "metric",
-      "description": null,
+      "description": "Names the native metric; only account reads are filtered to organic activity.",
       "see": [],
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/pinterest/adapters/pinterestAnalytics.ts",
-        "line": 74,
+        "line": 99,
         "column": 7
       }
     },
     {
-      "name": "isOrganicMetric",
-      "description": null,
+      "name": "isSupportedMetric",
+      "description": "Restricts requests to the metrics this adapter has declared.",
       "see": [],
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/pinterest/adapters/pinterestAnalytics.ts",
-        "line": 79,
+        "line": 106,
+        "column": 7
+      }
+    },
+    {
+      "name": "reportingDays",
+      "description": "Converts a reporting window to the whole UTC days Pinterest measures.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/pinterest/adapters/pinterestAnalytics.ts",
+        "line": 110,
         "column": 7
       }
     },
     {
       "name": "availability",
-      "description": null,
+      "description": "Maps the provider HTTP outcome before reading any measured value.",
       "see": [],
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/pinterest/adapters/pinterestAnalytics.ts",
-        "line": 81,
+        "line": 122,
         "column": 7
       }
     },
     {
-      "name": "metricValue",
-      "description": null,
+      "name": "missingPermission",
+      "description": "Reports the documented read scopes for the requested account or Pin source.",
       "see": [],
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/pinterest/adapters/pinterestAnalytics.ts",
-        "line": 93,
+        "line": 134,
         "column": 7
       }
     },
@@ -5531,6 +5772,39 @@
       "sourceLocation": {
         "filePath": "src/features/pinterest/adapters/pinterestResponse.ts",
         "line": 46,
+        "column": 7
+      }
+    },
+    {
+      "name": "readPinterestMetricAvailability",
+      "description": "Reads one summary metric from an unsplit Pinterest v5 analytics response without inventing zeros.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/pinterest/adapters/readPinterestMetricAvailability.ts",
+        "line": 7,
+        "column": 14
+      }
+    },
+    {
+      "name": "isCovered",
+      "description": "Requires reported days, tolerating only days before the measured source existed.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/pinterest/adapters/readPinterestMetricAvailability.ts",
+        "line": 23,
+        "column": 7
+      }
+    },
+    {
+      "name": "record",
+      "description": "Narrows opaque provider data before reading documented response fields.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/pinterest/adapters/readPinterestMetricAvailability.ts",
+        "line": 30,
         "column": 7
       }
     }
@@ -5864,6 +6138,11 @@
         "sourcePath": "src/features/instagram/adapters/instagramProfessionalAccount.ts"
       },
       {
+        "fromPath": "src/features/instagram/adapters/instagramProfessionalAnalytics.test.ts",
+        "toPath": "src/index.ts",
+        "sourcePath": "src/features/instagram/adapters/instagramProfessionalAnalytics.test.ts"
+      },
+      {
         "fromPath": "src/features/instagram/adapters/instagramProfessionalAnalytics.ts",
         "toPath": "src/types/instagramProfessional.ts",
         "sourcePath": "src/features/instagram/adapters/instagramProfessionalAnalytics.ts"
@@ -5885,8 +6164,23 @@
       },
       {
         "fromPath": "src/features/instagram/adapters/instagramProfessionalAnalytics.ts",
+        "toPath": "src/features/instagram/adapters/instagramProfessionalMetrics.ts",
+        "sourcePath": "src/features/instagram/adapters/instagramProfessionalAnalytics.ts"
+      },
+      {
+        "fromPath": "src/features/instagram/adapters/instagramProfessionalAnalytics.ts",
         "toPath": "src/features/instagram/adapters/instagramProfessionalResponse.ts",
         "sourcePath": "src/features/instagram/adapters/instagramProfessionalAnalytics.ts"
+      },
+      {
+        "fromPath": "src/features/instagram/adapters/instagramProfessionalAnalytics.ts",
+        "toPath": "src/features/instagram/adapters/readInstagramInsightAvailability.ts",
+        "sourcePath": "src/features/instagram/adapters/instagramProfessionalAnalytics.ts"
+      },
+      {
+        "fromPath": "src/features/instagram/adapters/instagramProfessionalMetrics.ts",
+        "toPath": "src/types/socialAnalytics.ts",
+        "sourcePath": "src/features/instagram/adapters/instagramProfessionalMetrics.ts"
       },
       {
         "fromPath": "src/features/instagram/adapters/instagramProfessionalOperations.ts",
@@ -5937,6 +6231,21 @@
         "fromPath": "src/features/instagram/adapters/instagramProfessionalResponse.ts",
         "toPath": "src/types/social.ts",
         "sourcePath": "src/features/instagram/adapters/instagramProfessionalResponse.ts"
+      },
+      {
+        "fromPath": "src/features/instagram/adapters/readInstagramInsightAvailability.ts",
+        "toPath": "src/types/instagramProfessional.ts",
+        "sourcePath": "src/features/instagram/adapters/readInstagramInsightAvailability.ts"
+      },
+      {
+        "fromPath": "src/features/instagram/adapters/readInstagramInsightAvailability.ts",
+        "toPath": "src/types/socialAnalytics.ts",
+        "sourcePath": "src/features/instagram/adapters/readInstagramInsightAvailability.ts"
+      },
+      {
+        "fromPath": "src/features/instagram/adapters/readInstagramInsightAvailability.ts",
+        "toPath": "src/features/instagram/adapters/instagramProfessionalMetrics.ts",
+        "sourcePath": "src/features/instagram/adapters/readInstagramInsightAvailability.ts"
       },
       {
         "fromPath": "src/features/linkedin/adapters/createLinkedinProviderAdapter.test.ts",
@@ -6084,6 +6393,11 @@
         "sourcePath": "src/features/pinterest/adapters/isEligiblePinterestDestinationAsync.ts"
       },
       {
+        "fromPath": "src/features/pinterest/adapters/pinterestAnalytics.test.ts",
+        "toPath": "src/index.ts",
+        "sourcePath": "src/features/pinterest/adapters/pinterestAnalytics.test.ts"
+      },
+      {
         "fromPath": "src/features/pinterest/adapters/pinterestAnalytics.ts",
         "toPath": "src/types/pinterest.ts",
         "sourcePath": "src/features/pinterest/adapters/pinterestAnalytics.ts"
@@ -6094,6 +6408,11 @@
         "sourcePath": "src/features/pinterest/adapters/pinterestAnalytics.ts"
       },
       {
+        "fromPath": "src/features/pinterest/adapters/pinterestAnalytics.ts",
+        "toPath": "src/features/pinterest/adapters/readPinterestMetricAvailability.ts",
+        "sourcePath": "src/features/pinterest/adapters/pinterestAnalytics.ts"
+      },
+      {
         "fromPath": "src/features/pinterest/adapters/pinterestOperations.ts",
         "toPath": "src/types/pinterest.ts",
         "sourcePath": "src/features/pinterest/adapters/pinterestOperations.ts"
@@ -6112,6 +6431,11 @@
         "fromPath": "src/features/pinterest/adapters/pinterestResponse.ts",
         "toPath": "src/types/social.ts",
         "sourcePath": "src/features/pinterest/adapters/pinterestResponse.ts"
+      },
+      {
+        "fromPath": "src/features/pinterest/adapters/readPinterestMetricAvailability.ts",
+        "toPath": "src/types/socialAnalytics.ts",
+        "sourcePath": "src/features/pinterest/adapters/readPinterestMetricAvailability.ts"
       }
     ],
     "calls": [
@@ -7028,45 +7352,99 @@
         "sourcePath": "src/features/instagram/adapters/instagramProfessionalAccount.ts"
       },
       {
-        "fromSymbol": "getCapabilitiesAsync",
-        "toSymbol": "analyticsTarget",
-        "callExpression": "analyticsTarget",
-        "sourcePath": "src/features/instagram/adapters/instagramProfessionalAnalytics.ts"
+        "fromSymbol": "src/features/instagram/adapters/instagramProfessionalAnalytics.test.ts",
+        "toSymbol": "it",
+        "callExpression": "it",
+        "sourcePath": "src/features/instagram/adapters/instagramProfessionalAnalytics.test.ts"
+      },
+      {
+        "fromSymbol": "src/features/instagram/adapters/instagramProfessionalAnalytics.test.ts",
+        "toSymbol": "createFixture",
+        "callExpression": "createFixture",
+        "sourcePath": "src/features/instagram/adapters/instagramProfessionalAnalytics.test.ts"
+      },
+      {
+        "fromSymbol": "src/features/instagram/adapters/instagramProfessionalAnalytics.test.ts",
+        "toSymbol": "observeAsync",
+        "callExpression": "observeAsync",
+        "sourcePath": "src/features/instagram/adapters/instagramProfessionalAnalytics.test.ts"
+      },
+      {
+        "fromSymbol": "src/features/instagram/adapters/instagramProfessionalAnalytics.test.ts",
+        "toSymbol": "expect",
+        "callExpression": "expect",
+        "sourcePath": "src/features/instagram/adapters/instagramProfessionalAnalytics.test.ts"
+      },
+      {
+        "fromSymbol": "src/features/instagram/adapters/instagramProfessionalAnalytics.test.ts",
+        "toSymbol": "retrieveAsync",
+        "callExpression": "denied.provider.retrieveAsync",
+        "sourcePath": "src/features/instagram/adapters/instagramProfessionalAnalytics.test.ts"
+      },
+      {
+        "fromSymbol": "src/features/instagram/adapters/instagramProfessionalAnalytics.test.ts",
+        "toSymbol": "retrieveAsync",
+        "callExpression": "limited.provider.retrieveAsync",
+        "sourcePath": "src/features/instagram/adapters/instagramProfessionalAnalytics.test.ts"
+      },
+      {
+        "fromSymbol": "observeAsync",
+        "toSymbol": "retrieveSocialAnalyticsAsync",
+        "callExpression": "retrieveSocialAnalyticsAsync",
+        "sourcePath": "src/features/instagram/adapters/instagramProfessionalAnalytics.test.ts"
+      },
+      {
+        "fromSymbol": "createFixture",
+        "toSymbol": "mock",
+        "callExpression": "mock",
+        "sourcePath": "src/features/instagram/adapters/instagramProfessionalAnalytics.test.ts"
+      },
+      {
+        "fromSymbol": "createFixture",
+        "toSymbol": "createInstagramProfessionalProvider",
+        "callExpression": "createInstagramProfessionalProvider",
+        "sourcePath": "src/features/instagram/adapters/instagramProfessionalAnalytics.test.ts"
       },
       {
         "fromSymbol": "getCapabilitiesAsync",
-        "toSymbol": "getAccountAsync",
-        "callExpression": "options.account.getAccountAsync",
+        "toSymbol": "accessAsync",
+        "callExpression": "accessAsync",
         "sourcePath": "src/features/instagram/adapters/instagramProfessionalAnalytics.ts"
       },
       {
         "fromSymbol": "src/features/instagram/adapters/instagramProfessionalAnalytics.ts",
-        "toSymbol": "isEligibleTarget",
-        "callExpression": "instagramProfessionalAccount.isEligibleTarget",
+        "toSymbol": "define",
+        "callExpression": "instagramProfessionalMetrics.define",
+        "sourcePath": "src/features/instagram/adapters/instagramProfessionalAnalytics.ts"
+      },
+      {
+        "fromSymbol": "src/features/instagram/adapters/instagramProfessionalAnalytics.ts",
+        "toSymbol": "isSupported",
+        "callExpression": "isSupported",
+        "sourcePath": "src/features/instagram/adapters/instagramProfessionalAnalytics.ts"
+      },
+      {
+        "fromSymbol": "src/features/instagram/adapters/instagramProfessionalAnalytics.ts",
+        "toSymbol": "missingPermission",
+        "callExpression": "missingPermission",
         "sourcePath": "src/features/instagram/adapters/instagramProfessionalAnalytics.ts"
       },
       {
         "fromSymbol": "retrieveAsync",
-        "toSymbol": "analyticsTarget",
-        "callExpression": "analyticsTarget",
+        "toSymbol": "accessAsync",
+        "callExpression": "accessAsync",
         "sourcePath": "src/features/instagram/adapters/instagramProfessionalAnalytics.ts"
       },
       {
         "fromSymbol": "retrieveAsync",
-        "toSymbol": "getAccountAsync",
-        "callExpression": "options.account.getAccountAsync",
+        "toSymbol": "retrievals",
+        "callExpression": "retrievals",
         "sourcePath": "src/features/instagram/adapters/instagramProfessionalAnalytics.ts"
       },
       {
         "fromSymbol": "retrieveAsync",
-        "toSymbol": "isEligibleTarget",
-        "callExpression": "instagramProfessionalAccount.isEligibleTarget",
-        "sourcePath": "src/features/instagram/adapters/instagramProfessionalAnalytics.ts"
-      },
-      {
-        "fromSymbol": "retrieveAsync",
-        "toSymbol": "unavailableMetrics",
-        "callExpression": "unavailableMetrics",
+        "toSymbol": "requestParameters",
+        "callExpression": "requestParameters",
         "sourcePath": "src/features/instagram/adapters/instagramProfessionalAnalytics.ts"
       },
       {
@@ -7074,6 +7452,84 @@
         "toSymbol": "requestAsync",
         "callExpression": "instagramProfessionalResponse.requestAsync",
         "sourcePath": "src/features/instagram/adapters/instagramProfessionalAnalytics.ts"
+      },
+      {
+        "fromSymbol": "src/features/instagram/adapters/instagramProfessionalAnalytics.ts",
+        "toSymbol": "readInstagramInsightAvailability",
+        "callExpression": "readInstagramInsightAvailability",
+        "sourcePath": "src/features/instagram/adapters/instagramProfessionalAnalytics.ts"
+      },
+      {
+        "fromSymbol": "accessAsync",
+        "toSymbol": "getAccountAsync",
+        "callExpression": "options.account.getAccountAsync",
+        "sourcePath": "src/features/instagram/adapters/instagramProfessionalAnalytics.ts"
+      },
+      {
+        "fromSymbol": "accessAsync",
+        "toSymbol": "insightsScope",
+        "callExpression": "insightsScope",
+        "sourcePath": "src/features/instagram/adapters/instagramProfessionalAnalytics.ts"
+      },
+      {
+        "fromSymbol": "accessAsync",
+        "toSymbol": "isEligibleTarget",
+        "callExpression": "instagramProfessionalAccount.isEligibleTarget",
+        "sourcePath": "src/features/instagram/adapters/instagramProfessionalAnalytics.ts"
+      },
+      {
+        "fromSymbol": "isSupported",
+        "toSymbol": "isSupported",
+        "callExpression": "instagramProfessionalMetrics.isSupported",
+        "sourcePath": "src/features/instagram/adapters/instagramProfessionalAnalytics.ts"
+      },
+      {
+        "fromSymbol": "requestParameters",
+        "toSymbol": "accountWindow",
+        "callExpression": "accountWindow",
+        "sourcePath": "src/features/instagram/adapters/instagramProfessionalAnalytics.ts"
+      },
+      {
+        "fromSymbol": "requestParameters",
+        "toSymbol": "unixSeconds",
+        "callExpression": "unixSeconds",
+        "sourcePath": "src/features/instagram/adapters/instagramProfessionalAnalytics.ts"
+      },
+      {
+        "fromSymbol": "retrievals",
+        "toSymbol": "accountWindow",
+        "callExpression": "accountWindow",
+        "sourcePath": "src/features/instagram/adapters/instagramProfessionalAnalytics.ts"
+      },
+      {
+        "fromSymbol": "src/features/instagram/adapters/instagramProfessionalAnalytics.ts",
+        "toSymbol": "read",
+        "callExpression": "read",
+        "sourcePath": "src/features/instagram/adapters/instagramProfessionalAnalytics.ts"
+      },
+      {
+        "fromSymbol": "src/features/instagram/adapters/instagramProfessionalMetrics.ts",
+        "toSymbol": "count",
+        "callExpression": "count",
+        "sourcePath": "src/features/instagram/adapters/instagramProfessionalMetrics.ts"
+      },
+      {
+        "fromSymbol": "src/features/instagram/adapters/instagramProfessionalMetrics.ts",
+        "toSymbol": "unestablishedUnit",
+        "callExpression": "unestablishedUnit",
+        "sourcePath": "src/features/instagram/adapters/instagramProfessionalMetrics.ts"
+      },
+      {
+        "fromSymbol": "isSupported",
+        "toSymbol": "catalog",
+        "callExpression": "catalog",
+        "sourcePath": "src/features/instagram/adapters/instagramProfessionalMetrics.ts"
+      },
+      {
+        "fromSymbol": "define",
+        "toSymbol": "catalog",
+        "callExpression": "catalog",
+        "sourcePath": "src/features/instagram/adapters/instagramProfessionalMetrics.ts"
       },
       {
         "fromSymbol": "reconcileAsync",
@@ -7542,6 +7998,42 @@
         "toSymbol": "failed",
         "callExpression": "failed",
         "sourcePath": "src/features/instagram/adapters/instagramProfessionalResponse.ts"
+      },
+      {
+        "fromSymbol": "readInstagramInsightAvailability",
+        "toSymbol": "isPermissionFailure",
+        "callExpression": "isPermissionFailure",
+        "sourcePath": "src/features/instagram/adapters/readInstagramInsightAvailability.ts"
+      },
+      {
+        "fromSymbol": "readInstagramInsightAvailability",
+        "toSymbol": "insightValue",
+        "callExpression": "insightValue",
+        "sourcePath": "src/features/instagram/adapters/readInstagramInsightAvailability.ts"
+      },
+      {
+        "fromSymbol": "readInstagramInsightAvailability",
+        "toSymbol": "isEstimated",
+        "callExpression": "instagramProfessionalMetrics.isEstimated",
+        "sourcePath": "src/features/instagram/adapters/readInstagramInsightAvailability.ts"
+      },
+      {
+        "fromSymbol": "isPermissionFailure",
+        "toSymbol": "record",
+        "callExpression": "record",
+        "sourcePath": "src/features/instagram/adapters/readInstagramInsightAvailability.ts"
+      },
+      {
+        "fromSymbol": "insightValue",
+        "toSymbol": "record",
+        "callExpression": "record",
+        "sourcePath": "src/features/instagram/adapters/readInstagramInsightAvailability.ts"
+      },
+      {
+        "fromSymbol": "src/features/instagram/adapters/readInstagramInsightAvailability.ts",
+        "toSymbol": "record",
+        "callExpression": "record",
+        "sourcePath": "src/features/instagram/adapters/readInstagramInsightAvailability.ts"
       },
       {
         "fromSymbol": "src/features/linkedin/adapters/createLinkedinProviderAdapter.test.ts",
@@ -8043,6 +8535,12 @@
       },
       {
         "fromSymbol": "retrieveAsync",
+        "toSymbol": "retrievePinterestAnalyticsAsync",
+        "callExpression": "retrievePinterestAnalyticsAsync",
+        "sourcePath": "src/features/pinterest/adapters/createPinterestProvider.ts"
+      },
+      {
+        "fromSymbol": "retrieveAsync",
         "toSymbol": "unavailablePinterestAnalyticsAsync",
         "callExpression": "unavailablePinterestAnalyticsAsync",
         "sourcePath": "src/features/pinterest/adapters/createPinterestProvider.ts"
@@ -8288,6 +8786,60 @@
         "sourcePath": "src/features/pinterest/adapters/isEligiblePinterestDestinationAsync.ts"
       },
       {
+        "fromSymbol": "src/features/pinterest/adapters/pinterestAnalytics.test.ts",
+        "toSymbol": "it",
+        "callExpression": "it",
+        "sourcePath": "src/features/pinterest/adapters/pinterestAnalytics.test.ts"
+      },
+      {
+        "fromSymbol": "src/features/pinterest/adapters/pinterestAnalytics.test.ts",
+        "toSymbol": "createFixture",
+        "callExpression": "createFixture",
+        "sourcePath": "src/features/pinterest/adapters/pinterestAnalytics.test.ts"
+      },
+      {
+        "fromSymbol": "src/features/pinterest/adapters/pinterestAnalytics.test.ts",
+        "toSymbol": "retrieveSocialAnalyticsAsync",
+        "callExpression": "retrieveSocialAnalyticsAsync",
+        "sourcePath": "src/features/pinterest/adapters/pinterestAnalytics.test.ts"
+      },
+      {
+        "fromSymbol": "src/features/pinterest/adapters/pinterestAnalytics.test.ts",
+        "toSymbol": "expect",
+        "callExpression": "expect",
+        "sourcePath": "src/features/pinterest/adapters/pinterestAnalytics.test.ts"
+      },
+      {
+        "fromSymbol": "src/features/pinterest/adapters/pinterestAnalytics.test.ts",
+        "toSymbol": "retrieveAsync",
+        "callExpression": "fixture.provider.retrieveAsync",
+        "sourcePath": "src/features/pinterest/adapters/pinterestAnalytics.test.ts"
+      },
+      {
+        "fromSymbol": "src/features/pinterest/adapters/pinterestAnalytics.test.ts",
+        "toSymbol": "retrieveAsync",
+        "callExpression": "estimated.provider.retrieveAsync",
+        "sourcePath": "src/features/pinterest/adapters/pinterestAnalytics.test.ts"
+      },
+      {
+        "fromSymbol": "src/features/pinterest/adapters/pinterestAnalytics.test.ts",
+        "toSymbol": "retrieveAsync",
+        "callExpression": "unstated.provider.retrieveAsync",
+        "sourcePath": "src/features/pinterest/adapters/pinterestAnalytics.test.ts"
+      },
+      {
+        "fromSymbol": "createFixture",
+        "toSymbol": "mock",
+        "callExpression": "mock",
+        "sourcePath": "src/features/pinterest/adapters/pinterestAnalytics.test.ts"
+      },
+      {
+        "fromSymbol": "createFixture",
+        "toSymbol": "createPinterestProvider",
+        "callExpression": "createPinterestProvider",
+        "sourcePath": "src/features/pinterest/adapters/pinterestAnalytics.test.ts"
+      },
+      {
         "fromSymbol": "src/features/pinterest/adapters/pinterestAnalytics.ts",
         "toSymbol": "metric",
         "callExpression": "metric",
@@ -8295,14 +8847,38 @@
       },
       {
         "fromSymbol": "src/features/pinterest/adapters/pinterestAnalytics.ts",
-        "toSymbol": "isOrganicMetric",
-        "callExpression": "isOrganicMetric",
+        "toSymbol": "isSupportedMetric",
+        "callExpression": "isSupportedMetric",
+        "sourcePath": "src/features/pinterest/adapters/pinterestAnalytics.ts"
+      },
+      {
+        "fromSymbol": "unavailablePinterestAnalyticsAsync",
+        "toSymbol": "retrievals",
+        "callExpression": "retrievals",
         "sourcePath": "src/features/pinterest/adapters/pinterestAnalytics.ts"
       },
       {
         "fromSymbol": "src/features/pinterest/adapters/pinterestAnalytics.ts",
-        "toSymbol": "unavailable",
-        "callExpression": "unavailable",
+        "toSymbol": "missingPermission",
+        "callExpression": "missingPermission",
+        "sourcePath": "src/features/pinterest/adapters/pinterestAnalytics.ts"
+      },
+      {
+        "fromSymbol": "retrievePinterestAnalyticsAsync",
+        "toSymbol": "reportingDays",
+        "callExpression": "reportingDays",
+        "sourcePath": "src/features/pinterest/adapters/pinterestAnalytics.ts"
+      },
+      {
+        "fromSymbol": "retrievePinterestAnalyticsAsync",
+        "toSymbol": "now",
+        "callExpression": "options.now",
+        "sourcePath": "src/features/pinterest/adapters/pinterestAnalytics.ts"
+      },
+      {
+        "fromSymbol": "retrievePinterestAnalyticsAsync",
+        "toSymbol": "retrievals",
+        "callExpression": "retrievals",
         "sourcePath": "src/features/pinterest/adapters/pinterestAnalytics.ts"
       },
       {
@@ -8313,32 +8889,26 @@
       },
       {
         "fromSymbol": "src/features/pinterest/adapters/pinterestAnalytics.ts",
-        "toSymbol": "now",
-        "callExpression": "options.now",
-        "sourcePath": "src/features/pinterest/adapters/pinterestAnalytics.ts"
-      },
-      {
-        "fromSymbol": "src/features/pinterest/adapters/pinterestAnalytics.ts",
         "toSymbol": "availability",
         "callExpression": "availability",
         "sourcePath": "src/features/pinterest/adapters/pinterestAnalytics.ts"
       },
       {
-        "fromSymbol": "unavailable",
-        "toSymbol": "metric",
-        "callExpression": "metric",
+        "fromSymbol": "src/features/pinterest/adapters/pinterestAnalytics.ts",
+        "toSymbol": "read",
+        "callExpression": "read",
         "sourcePath": "src/features/pinterest/adapters/pinterestAnalytics.ts"
       },
       {
         "fromSymbol": "availability",
-        "toSymbol": "isOrganicMetric",
-        "callExpression": "isOrganicMetric",
+        "toSymbol": "missingPermission",
+        "callExpression": "missingPermission",
         "sourcePath": "src/features/pinterest/adapters/pinterestAnalytics.ts"
       },
       {
         "fromSymbol": "availability",
-        "toSymbol": "metricValue",
-        "callExpression": "metricValue",
+        "toSymbol": "readPinterestMetricAvailability",
+        "callExpression": "readPinterestMetricAvailability",
         "sourcePath": "src/features/pinterest/adapters/pinterestAnalytics.ts"
       },
       {
@@ -8382,6 +8952,24 @@
         "toSymbol": "rateLimit",
         "callExpression": "pinterestResponse.rateLimit",
         "sourcePath": "src/features/pinterest/adapters/pinterestResponse.ts"
+      },
+      {
+        "fromSymbol": "readPinterestMetricAvailability",
+        "toSymbol": "record",
+        "callExpression": "record",
+        "sourcePath": "src/features/pinterest/adapters/readPinterestMetricAvailability.ts"
+      },
+      {
+        "fromSymbol": "src/features/pinterest/adapters/readPinterestMetricAvailability.ts",
+        "toSymbol": "record",
+        "callExpression": "record",
+        "sourcePath": "src/features/pinterest/adapters/readPinterestMetricAvailability.ts"
+      },
+      {
+        "fromSymbol": "readPinterestMetricAvailability",
+        "toSymbol": "isCovered",
+        "callExpression": "isCovered",
+        "sourcePath": "src/features/pinterest/adapters/readPinterestMetricAvailability.ts"
       }
     ],
     "typeReferences": [
@@ -9038,6 +9626,11 @@
       {
         "fromSymbol": "SocialAnalyticsQuery",
         "toType": "SocialAnalyticsProvenance",
+        "sourcePath": "src/types/socialAnalytics.ts"
+      },
+      {
+        "fromSymbol": "SocialAnalyticsQuery",
+        "toType": "SocialAnalyticsWindow",
         "sourcePath": "src/types/socialAnalytics.ts"
       },
       {
